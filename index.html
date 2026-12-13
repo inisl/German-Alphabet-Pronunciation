@@ -1,0 +1,2904 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abjad &amp; Pelafalan Bahasa Jerman</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-hover: #eff6ff;
+      --header-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --text: #0f172a;
+      --heading: #0f172a;
+      --muted: #475569;
+      --muted-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-btn-bg: #1d4ed8;
+      --primary-btn-hover: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --primary-text-strong: #1e3a8a;
+
+      --badge-bg: #e0e7ff;
+      --badge-text: #1d4ed8;
+      --accent: #eab308;
+
+      --success: #15803d;
+      --success-btn-bg: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+
+      --highlight-bg: #fffbeb;
+      --highlight-border: #fde68a;
+      --special-bg: #fefce8;
+      --special-border: #fde047;
+      --special-text: #b45309;
+
+      --dialogue-bg: #ffffff;
+      --dialogue-speaking-bg: #fef3c7;
+      --dialogue-speaking-border: #f59e0b;
+
+      --tag-bg: #f1f5f9;
+      --tag-text: #475569;
+      --ex-tag-bg: #e2e8f0;
+      --ex-tag-text: #334155;
+      --ex-long-bg: #dbeafe;
+      --ex-long-text: #1e40af;
+      --ex-short-bg: #fee2e2;
+      --ex-short-text: #991b1b;
+
+      --speak-btn-bg: #e0e7ff;
+      --speak-btn-hover: #c7d2fe;
+
+      --subtab-active-bg: #0f172a;
+      --subtab-active-text: #ffffff;
+
+      --input-bg: #ffffff;
+      --input-text: #0f172a;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --nav-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+
+      /* Kode Warna Gender Kata Benda Jerman */
+      --der-color: #1d4ed8;
+      --der-bg: #eff6ff;
+      --die-color: #dc2626;
+      --die-bg: #fef2f2;
+      --das-color: #15803d;
+      --das-bg: #f0fdf4;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --surface-hover: #1e2d4a;
+      --header-bg: linear-gradient(135deg, #060a14 0%, #0f172a 100%);
+      --text: #f1f5f9;
+      --heading: #f8fafc;
+      --muted: #94a3b8;
+      --muted-soft: #94a3b8;
+      --border: #263244;
+      --border-strong: #334155;
+
+      --primary: #60a5fa;
+      --primary-dark: #3b82f6;
+      --primary-btn-bg: #2563eb;
+      --primary-btn-hover: #1d4ed8;
+      --primary-light: #172554;
+      --primary-border: #1e40af;
+      --primary-text-strong: #bfdbfe;
+
+      --badge-bg: #1e3a8a;
+      --badge-text: #93c5fd;
+      --accent: #eab308;
+
+      --success: #4ade80;
+      --success-btn-bg: #16a34a;
+      --success-bg: #052e16;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+
+      --highlight-bg: #241d11;
+      --highlight-border: #78350f;
+      --special-bg: #272011;
+      --special-border: #854d0e;
+      --special-text: #fbbf24;
+
+      --dialogue-bg: #1e293b;
+      --dialogue-speaking-bg: #422006;
+      --dialogue-speaking-border: #f59e0b;
+
+      --tag-bg: #1e293b;
+      --tag-text: #cbd5e1;
+      --ex-tag-bg: #334155;
+      --ex-tag-text: #e2e8f0;
+      --ex-long-bg: #1e3a8a;
+      --ex-long-text: #bfdbfe;
+      --ex-short-bg: #7f1d1d;
+      --ex-short-text: #fecaca;
+
+      --speak-btn-bg: #1e3a8a;
+      --speak-btn-hover: #1d4ed8;
+
+      --subtab-active-bg: #2563eb;
+      --subtab-active-text: #ffffff;
+
+      --input-bg: #1e293b;
+      --input-text: #f8fafc;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --nav-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+      /* Kode Warna Gender Kata Benda Jerman (Dark Mode) */
+      --der-color: #60a5fa;
+      --der-bg: #172554;
+      --die-color: #f87171;
+      --die-bg: #450a0a;
+      --das-color: #4ade80;
+      --das-bg: #052e16;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--header-bg);
+      color: #ffffff;
+      padding: 16px 0;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flag-icon {
+      width: 38px;
+      height: 26px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .flag-icon span {
+      flex: 1;
+      display: block;
+    }
+
+    .brand h1 {
+      font-size: 1.32rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .control-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #f8fafc;
+    }
+
+    .pill-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: #ffffff;
+    }
+
+    /* Sticky Stage Nav */
+    .stage-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--nav-shadow);
+    }
+
+    .nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      scrollbar-width: thin;
+    }
+
+    .stage-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+
+    .stage-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .stage-tab.active {
+      background: var(--primary-btn-bg);
+      border-color: var(--primary-btn-bg);
+      color: #ffffff;
+    }
+
+    .stage-tab.done .step-num {
+      background: var(--success-btn-bg);
+      color: #ffffff;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stage-tab.active .step-num {
+      background: #ffffff;
+      color: var(--primary-btn-bg);
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 24px 16px 56px;
+    }
+
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .stage-intro h2 {
+      font-size: 1.48rem;
+      margin-bottom: 6px;
+      color: var(--heading);
+    }
+
+    .stage-intro p {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 0.96rem;
+    }
+
+    .btn-complete {
+      background: var(--surface);
+      border: 2px solid var(--success);
+      color: var(--success);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.15s;
+    }
+
+    .btn-complete:hover {
+      background: var(--success-bg);
+    }
+
+    .btn-complete.completed {
+      background: var(--success-btn-bg);
+      border-color: var(--success-btn-bg);
+      color: #ffffff;
+    }
+
+    .card-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-block h3 {
+      font-size: 1.12rem;
+      margin-bottom: 12px;
+      color: var(--heading);
+    }
+
+    .highlight-box {
+      background: var(--highlight-bg);
+      border-color: var(--highlight-border);
+    }
+
+    .info-banner {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.94rem;
+      color: var(--primary-text-strong);
+    }
+
+    /* Tahap 1: Alphabet */
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .letter-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .letter-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .letter-card.special {
+      background: var(--special-bg);
+      border-color: var(--special-border);
+    }
+
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .letter-big {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .letter-card.special .letter-big {
+      color: var(--special-text);
+    }
+
+    .letter-sound {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .letter-examples-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ex-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.12s;
+    }
+
+    .ex-chip:hover {
+      border-color: var(--primary);
+      background: var(--badge-bg);
+    }
+
+    .ex-tag {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--ex-tag-bg);
+      color: var(--ex-tag-text);
+      flex-shrink: 0;
+    }
+
+    .ex-tag.long {
+      background: var(--ex-long-bg);
+      color: var(--ex-long-text);
+    }
+
+    .ex-tag.short {
+      background: var(--ex-short-bg);
+      color: var(--ex-short-text);
+    }
+
+    .letter-note {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .rules-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .rules-table th,
+    .rules-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .rules-table th {
+      background: var(--surface-alt);
+      color: var(--heading);
+      font-weight: 700;
+    }
+
+    .rule-example-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rule-pill-btn {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-text-strong);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.12s;
+    }
+
+    .rule-pill-btn:hover {
+      background: var(--badge-bg);
+      border-color: var(--primary);
+    }
+
+    /* Inputs & Buttons */
+    .speller-box {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .speller-box input {
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 1rem;
+      min-width: 220px;
+      background: var(--input-bg);
+      color: var(--input-text);
+    }
+
+    .speller-box input::placeholder,
+    #vocab-search::placeholder {
+      color: var(--muted-soft);
+    }
+
+    .btn-primary {
+      background: var(--primary-btn-bg);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-btn-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    .spell-result {
+      margin-top: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.04rem;
+    }
+
+    /* Subtabs Tahap 2 */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .subtab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: 0.15s;
+    }
+
+    .subtab:hover:not(.active) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .subtab.active {
+      background: var(--subtab-active-bg);
+      color: var(--subtab-active-text);
+      border-color: var(--subtab-active-bg);
+    }
+
+    .subpanel {
+      display: none;
+    }
+
+    .subpanel.active {
+      display: block;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .mini-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.12s;
+    }
+
+    .mini-item:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+    }
+
+    .color-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--surface-alt);
+      transition: 0.12s;
+    }
+
+    .color-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .color-swatch {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      border: 2px solid var(--border-strong);
+    }
+
+    /* Audio Button */
+    .speak-btn {
+      background: var(--speak-btn-bg);
+      color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      transition: 0.12s;
+    }
+
+    .speak-btn:hover {
+      background: var(--speak-btn-hover);
+      color: #ffffff;
+    }
+
+    /* Tahap 3: Phrases & Dialogue */
+    .phrase-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phrase-row:last-child {
+      border-bottom: none;
+    }
+
+    .de-text {
+      font-weight: 700;
+      font-size: 1.03rem;
+      color: var(--heading);
+    }
+
+    .id-text {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tag-register {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .dialogue-item {
+      background: var(--dialogue-bg);
+      border: 1px solid var(--highlight-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.2s;
+    }
+
+    .dialogue-item.speaking {
+      background: var(--dialogue-speaking-bg);
+      border-color: var(--dialogue-speaking-border);
+    }
+
+    /* Tahap 4: Vocabulary */
+    .gender-legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .legend-item {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .legend-item.der {
+      background: var(--der-bg);
+      color: var(--der-color);
+    }
+
+    .legend-item.die {
+      background: var(--die-bg);
+      color: var(--die-color);
+    }
+
+    .legend-item.das {
+      background: var(--das-bg);
+      color: var(--das-color);
+    }
+
+    .vocab-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+
+    .filter-btn:hover:not(.active) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary-btn-bg);
+      color: #ffffff;
+      border-color: var(--primary-btn-bg);
+    }
+
+    .vocab-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    #vocab-search {
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      min-width: 220px;
+      font-size: 0.9rem;
+      background: var(--input-bg);
+      color: var(--input-text);
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
+    }
+
+    .vocab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--muted-soft);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vocab-card.der { border-left-color: var(--der-color); }
+    .vocab-card.die { border-left-color: var(--die-color); }
+    .vocab-card.das { border-left-color: var(--das-color); }
+
+    .vocab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .vocab-word {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--heading);
+    }
+
+    .vocab-plural {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .vocab-meaning {
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .vocab-meaning.blurred,
+    .id-text.blurred {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .vocab-example {
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .next-stage-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .app-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .reset-link:hover {
+      color: var(--primary);
+    }
+
+    /* Custom Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+    }
+    .toast-banner.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="flag-icon" aria-hidden="true">
+          <span style="background:#000000;"></span>
+          <span style="background:#dd0000;"></span>
+          <span style="background:#ffce00;"></span>
+        </div>
+        <div>
+          <h1 id="header-title">Abjad &amp; Pelafalan Bahasa Jerman</h1>
+          <p class="subtitle" id="header-subtitle">Kurikulum Bertahap (Tahap 1 – 4)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Pengaturan Tema Light / Dark -->
+        <div class="control-pill-group" title="Pilih Tema Tampilan / Choose Display Theme">
+          <span id="theme-label">Tema:</span>
+          <button type="button" class="pill-btn theme-btn active" data-theme="light" id="theme-light-btn">☀️ Terang</button>
+          <button type="button" class="pill-btn theme-btn" data-theme="dark" id="theme-dark-btn">🌙 Gelap</button>
+        </div>
+
+        <!-- Pengaturan Bahasa ID / EN -->
+        <div class="control-pill-group" title="Pilih Bahasa Pengantar / Choose Interface Language">
+          <span id="lang-label">Bahasa:</span>
+          <button type="button" class="pill-btn lang-btn active" data-lang="id">🇮🇩 ID</button>
+          <button type="button" class="pill-btn lang-btn" data-lang="en">🇬🇧 EN</button>
+        </div>
+
+        <!-- Pengaturan Kecepatan Suara -->
+        <div class="control-pill-group" title="Atur kecepatan pelafalan audio / Adjust audio speed">
+          <span id="speed-label">Suara:</span>
+          <button type="button" class="pill-btn speed-btn active" data-rate="0.95" id="speed-normal">Normal</button>
+          <button type="button" class="pill-btn speed-btn" data-rate="0.65" id="speed-slow">Pelan</button>
+        </div>
+
+        <!-- Progres -->
+        <div class="progress-pill" id="overall-progress">
+          Progres: <strong>0/4 Tahap</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="stage-nav" aria-label="Tahapan Belajar">
+    <div class="container nav-scroll">
+      <button class="stage-tab active" data-stage="1">
+        <span class="step-num">1</span>
+        <span class="step-label" id="nav-stage-1">Abjad &amp; Baca</span>
+      </button>
+      <button class="stage-tab" data-stage="2">
+        <span class="step-num">2</span>
+        <span class="step-label" id="nav-stage-2">Angka &amp; Waktu</span>
+      </button>
+      <button class="stage-tab" data-stage="3">
+        <span class="step-num">3</span>
+        <span class="step-label" id="nav-stage-3">Sapaan &amp; Kenalan</span>
+      </button>
+      <button class="stage-tab" data-stage="4">
+        <span class="step-num">4</span>
+        <span class="step-label" id="nav-stage-4">Kosakata &amp; Kalimat</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- ==================== TAHAP 1: ABJAD & CARA BACA ==================== -->
+    <section id="stage-1" class="stage-panel active">
+      <div class="stage-intro">
+        <div>
+          <span class="badge" id="s1-badge">Tahap 1 dari 4 • Fondasi Pelafalan</span>
+          <h2 id="s1-title">Das Alphabet &amp; Aussprache (Abjad &amp; Cara Baca)</h2>
+          <p id="s1-desc">
+            Bahasa Jerman memiliki 26 huruf standar ditambah 3 huruf Umlaut (<strong>Ä, Ö, Ü</strong>) dan Eszett (<strong>ß</strong>). Klik nama huruf atau contoh kata untuk mendengarkan bunyi panjang vs. pendeknya.
+          </p>
+        </div>
+        <button type="button" class="btn-complete" data-complete="1">✓ Tandai Tahap 1 Selesai</button>
+      </div>
+
+      <div class="card-block">
+        <h3 id="s1-card1-title">1. Ke-30 Huruf Bahasa Jerman (A – Z, Ä, Ö, Ü, ß) &amp; Contoh Kata</h3>
+        <div class="alphabet-grid" id="alphabet-grid"></div>
+      </div>
+
+      <div class="card-block">
+        <h3 id="s1-card2-title">2. Kombinasi Huruf, Diftong &amp; Aturan Pelafalan Penting</h3>
+        <div class="table-wrap">
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th id="s1-th1">Huruf / Gabungan</th>
+                <th id="s1-th2">Aturan Bunyi &amp; Cara Baca</th>
+                <th id="s1-th3">Contoh Kata (Klik untuk Dengar)</th>
+              </tr>
+            </thead>
+            <tbody id="pronunciation-rules"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-block highlight-box">
+        <h3 id="s1-card3-title">3. Latihan Mengeja Nama Sendiri (Buchstabieren)</h3>
+        <p id="s1-card3-desc">Dalam ujian A1, Anda sering diminta mengeja nama sendiri. Ketik nama Anda untuk melihat dan mendengar ejaannya dalam bahasa Jerman:</p>
+        <div class="speller-box">
+          <input type="text" id="spell-input" placeholder="Ketik nama Anda, misal: BUDI" maxlength="24" />
+          <button type="button" class="btn-primary" id="spell-btn">🔊 Eja Nama Saya</button>
+        </div>
+        <div id="spell-output" class="spell-result"></div>
+      </div>
+
+      <div class="next-stage-bar">
+        <button type="button" class="btn-primary go-stage-btn" data-goto="2" id="s1-next">Lanjut ke Tahap 2: Angka &amp; Waktu →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAHAP 2: ANGKA, WAKTU & WARNA ==================== -->
+    <section id="stage-2" class="stage-panel">
+      <div class="stage-intro">
+        <div>
+          <span class="badge" id="s2-badge">Tahap 2 dari 4 • Wortgruppen Dasar A1</span>
+          <h2 id="s2-title">Zahlen, Zeit &amp; Farben (Angka, Waktu &amp; Warna)</h2>
+          <p id="s2-desc">
+            Disusun dari kelompok kata wajib <em>Goethe-Zertifikat A1 (Start Deutsch 1)</em>: angka, hari, bulan, cara membaca jam, dan warna.
+          </p>
+        </div>
+        <button type="button" class="btn-complete" data-complete="2">✓ Tandai Tahap 2 Selesai</button>
+      </div>
+
+      <div class="subtabs" id="stage2-subtabs">
+        <button type="button" class="subtab active" data-sub="numbers" id="s2-sub-num">Angka (Zahlen)</button>
+        <button type="button" class="subtab" data-sub="calendar" id="s2-sub-cal">Hari, Bulan &amp; Jam</button>
+        <button type="button" class="subtab" data-sub="colors" id="s2-sub-col">Warna &amp; Arah</button>
+      </div>
+
+      <div id="sub-numbers" class="subpanel active">
+        <div class="card-block highlight-box">
+          <h3 id="s2-gen-title">Generator &amp; Tebak Angka Jerman (0 – 999)</h3>
+          <p id="s2-gen-desc">Ketik angka (0–999) atau klik <strong>Angka Acak</strong>. Ingat pola puluhan Jerman dibaca dari <strong>satuan lalu puluhan</strong> (24 = <em>vier-und-zwanzig</em> / empat dan dua puluh).</p>
+          <div class="speller-box">
+            <input type="number" id="number-input" min="0" max="999" value="24" />
+            <button type="button" class="btn-primary" id="number-speak-btn">🔊 Dengarkan Angka</button>
+            <button type="button" class="btn-secondary" id="number-random-btn">🎲 Angka Acak</button>
+          </div>
+          <div id="number-word-output" class="spell-result">24 = vierundzwanzig</div>
+        </div>
+
+        <div class="card-block">
+          <h3 id="s2-numlist-title">Daftar Angka Dasar &amp; Angka Bertingkat A1</h3>
+          <div class="mini-grid" id="numbers-grid"></div>
+        </div>
+      </div>
+
+      <div id="sub-calendar" class="subpanel">
+        <div class="two-col">
+          <div class="card-block">
+            <h3 id="s2-days-title">Hari dalam Seminggu (Wochentage)</h3>
+            <div class="list-stack" id="days-list"></div>
+          </div>
+          <div class="card-block">
+            <h3 id="s2-daytimes-title">Waktu dalam Sehari (Tageszeiten)</h3>
+            <div class="list-stack" id="daytimes-list"></div>
+          </div>
+        </div>
+
+        <div class="card-block">
+          <h3 id="s2-clock-title">Cara Membaca Jam (Uhrzeit — Resmi vs. Sehari-hari)</h3>
+          <p class="id-text" style="margin-bottom:10px;" id="s2-clock-note">Perhatian khusus: <strong>halb vier</strong> (setengah empat) artinya <strong>03.30</strong>, bukan 04.30!</p>
+          <div class="mini-grid" id="clock-grid"></div>
+        </div>
+
+        <div class="card-block">
+          <h3 id="s2-months-title">Nama Bulan &amp; Musim (Monate &amp; Jahreszeiten)</h3>
+          <div class="mini-grid" id="months-grid"></div>
+        </div>
+      </div>
+
+      <div id="sub-colors" class="subpanel">
+        <div class="card-block">
+          <h3 id="s2-colors-title">Warna Dasar A1 (Farben)</h3>
+          <div class="color-grid" id="colors-grid"></div>
+        </div>
+        <div class="card-block">
+          <h3 id="s2-dir-title">4 Arah Mata Angin (Himmelsrichtungen)</h3>
+          <div class="mini-grid" id="directions-grid"></div>
+        </div>
+      </div>
+
+      <div class="next-stage-bar">
+        <button type="button" class="btn-primary go-stage-btn" data-goto="3" id="s2-next">Lanjut ke Tahap 3: Sapaan &amp; Kenalan →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAHAP 3: SAPAAN & PERKENALAN ==================== -->
+    <section id="stage-3" class="stage-panel">
+      <div class="stage-intro">
+        <div>
+          <span class="badge" id="s3-badge">Tahap 3 dari 4 • Komunikasi Pertama</span>
+          <h2 id="s3-title">Begrüßung &amp; Sich Vorstellen (Sapaan &amp; Perkenalan)</h2>
+          <p id="s3-desc">
+            Kuasai sapaan, ungkapan sopan santun, dan cara memperkenalkan diri dalam situasi formal (<strong>Sie</strong>) maupun santai (<strong>du</strong>).
+          </p>
+        </div>
+        <button type="button" class="btn-complete" data-complete="3">✓ Tandai Tahap 3 Selesai</button>
+      </div>
+
+      <div class="info-banner" id="s3-culture">
+        <strong>💡 Tips Budaya Jerman (Sie vs. du):</strong> Gunakan <strong>Sie</strong> (Anda) untuk orang yang baru dikenal, guru/dosen, atau situasi resmi. Gunakan <strong>du</strong> (kamu) untuk teman sebaya, anak-anak, atau keluarga.
+      </div>
+
+      <div id="phrases-container"></div>
+
+      <div class="card-block highlight-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h3 style="margin:0;" id="s3-dlg-title">Simulasi Dialog Perkenalan Diri (Sich vorstellen)</h3>
+          <button type="button" class="btn-primary" id="play-all-dialogue">▶ Putar Seluruh Dialog</button>
+        </div>
+        <p style="margin-bottom:12px;" id="s3-dlg-desc">Latihan percakapan standar ujian berbicara <em>Start Deutsch 1</em>:</p>
+        <div class="dialogue-list" id="dialogue-list"></div>
+      </div>
+
+      <div class="next-stage-bar">
+        <button type="button" class="btn-primary go-stage-btn" data-goto="4" id="s3-next">Lanjut ke Tahap 4: Kosakata &amp; Kalimat →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAHAP 4: KOSAKATA & KALIMAT DASAR ==================== -->
+    <section id="stage-4" class="stage-panel">
+      <div class="stage-intro">
+        <div>
+          <span class="badge" id="s4-badge">Tahap 4 dari 4 • Wortschatz &amp; Satzbau A1</span>
+          <h2 id="s4-title">Kosakata Inti &amp; Struktur Kalimat Dasar A1</h2>
+          <p id="s4-desc">
+            Setiap kata benda bahasa Jerman memiliki gender (artikel). Hafalkan kata benda bersama warna artikelnya sejak hari pertama!
+          </p>
+        </div>
+        <button type="button" class="btn-complete" data-complete="4">✓ Tandai Tahap 4 Selesai</button>
+      </div>
+
+      <div class="gender-legend">
+        <span class="legend-item der" id="s4-leg-der">🔵 <strong>der</strong> = Maskulin</span>
+        <span class="legend-item die" id="s4-leg-die">🔴 <strong>die</strong> = Feminin (dan Jamak)</span>
+        <span class="legend-item das" id="s4-leg-das">🟢 <strong>das</strong> = Netral</span>
+      </div>
+
+      <div class="two-col">
+        <div class="info-banner" id="s4-grammar1">
+          <strong>📐 Rumus Kalimat Pernyataan (Verb Posisi 2):</strong><br />
+          Kata kerja utama selalu menempati <strong>posisi ke-2</strong>:<br />
+          • <em>Ich <strong>lerne</strong> heute Deutsch.</em> (Saya belajar bahasa Jerman hari ini.)<br />
+          • <em>Heute <strong>lerne</strong> ich Deutsch.</em> (Hari ini saya belajar bahasa Jerman.)
+        </div>
+        <div class="info-banner" id="s4-grammar2">
+          <strong>❓ Rumus Kalimat Tanya (W-Fragen &amp; Ja/Nein):</strong><br />
+          • <em><strong>Woher</strong> kommen Sie?</em> (Kata tanya di posisi 1, kata kerja posisi 2)<br />
+          • <em><strong>Kommen</strong> Sie aus Indonesien?</em> (Tanpa kata tanya: kata kerja di posisi 1)
+        </div>
+      </div>
+
+      <div class="vocab-toolbar">
+        <div class="filter-pills" id="vocab-filters"></div>
+        <div class="vocab-actions">
+          <button type="button" class="btn-secondary" id="toggle-hide-meaning">👁️ Sembunyikan Arti</button>
+          <input type="search" id="vocab-search" placeholder="Cari kata Jerman / Indonesia..." />
+        </div>
+      </div>
+
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p id="footer-text">
+        Materi disusun berdasarkan kurikulum resmi <strong>Goethe-Zertifikat A1: Start Deutsch 1</strong>. Menggunakan Web Speech API (<code>de-DE</code>) untuk audio otomatis.
+      </p>
+      <button type="button" class="reset-link" id="reset-progress-btn">Reset Progres Belajar</button>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Blocking Toast / Confirm Banner -->
+  <div class="toast-banner" id="toast-banner">
+    <span id="toast-msg"></span>
+    <button type="button" class="pill-btn active" id="toast-confirm-btn" style="display:none;">Ya / Yes</button>
+    <button type="button" class="pill-btn" id="toast-cancel-btn" style="display:none;">Batal / Cancel</button>
+  </div>
+
+  <script>
+    // ==================== KAMUS TERJEMAHAN UI (ID & EN) ====================
+    const UI_TEXT = {
+      id: {
+        docTitle: "Abjad & Pelafalan Bahasa Jerman",
+        headerTitle: "Abjad & Pelafalan Bahasa Jerman",
+        headerSubtitle: "Kurikulum Bertahap (Tahap 1 – 4)",
+        themeLabel: "Tema:",
+        themeLight: "☀️ Terang",
+        themeDark: "🌙 Gelap",
+        langLabel: "Bahasa:",
+        speedLabel: "Suara:",
+        speedNormal: "Normal",
+        speedSlow: "Pelan",
+        progressPrefix: "Progres:",
+        stageUnit: "Tahap",
+        navStages: [
+          "Abjad & Baca",
+          "Angka & Waktu",
+          "Sapaan & Kenalan",
+          "Kosakata & Kalimat"
+        ],
+        markDone: (n) => `✓ Tandai Tahap ${n} Selesai`,
+        markedDone: "✓ Tahap Selesai",
+
+        // Stage 1
+        s1Badge: "Tahap 1 dari 4 • Fondasi Pelafalan",
+        s1Title: "Das Alphabet & Aussprache (Abjad & Cara Baca)",
+        s1Desc: "Bahasa Jerman memiliki 26 huruf standar ditambah 3 huruf Umlaut (Ä, Ö, Ü) dan Eszett (ß). Klik nama huruf atau contoh kata untuk mendengarkan bunyi panjang vs. pendeknya.",
+        s1Card1Title: "1. Ke-30 Huruf Bahasa Jerman (A – Z, Ä, Ö, Ü, ß) & Contoh Kata",
+        s1Card2Title: "2. Kombinasi Huruf, Diftong & Aturan Pelafalan Penting",
+        s1Th1: "Huruf / Gabungan",
+        s1Th2: "Aturan Bunyi & Cara Baca",
+        s1Th3: "Contoh Kata (Klik untuk Dengar)",
+        listenBtn: "🔊 Dengar",
+        s1Card3Title: "3. Latihan Mengeja Nama Sendiri (Buchstabieren)",
+        s1Card3Desc: "Dalam ujian A1, Anda sering diminta mengeja nama sendiri. Ketik nama Anda untuk melihat dan mendengar ejaannya dalam bahasa Jerman:",
+        spellPlaceholder: "Ketik nama Anda, misal: BUDI",
+        spellBtn: "🔊 Eja Nama Saya",
+        spellEmpty: "Silakan ketik nama terlebih dahulu.",
+        s1Next: "Lanjut ke Tahap 2: Angka & Waktu →",
+
+        // Stage 2
+        s2Badge: "Tahap 2 dari 4 • Wortgruppen Dasar A1",
+        s2Title: "Zahlen, Zeit & Farben (Angka, Waktu & Warna)",
+        s2Desc: "Disusun dari kelompok kata wajib <em>Goethe-Zertifikat A1 (Start Deutsch 1)</em>: angka, hari, bulan, cara membaca jam, dan warna.",
+        s2SubNum: "Angka (Zahlen)",
+        s2SubCal: "Hari, Bulan & Jam",
+        s2SubCol: "Warna & Arah",
+        s2GenTitle: "Generator & Tebak Angka Jerman (0 – 999)",
+        s2GenDesc: "Ketik angka (0–999) atau klik <strong>Angka Acak</strong>. Ingat pola puluhan Jerman dibaca dari <strong>satuan lalu puluhan</strong> (24 = <em>vier-und-zwanzig</em> / empat dan dua puluh).",
+        numSpeakBtn: "🔊 Dengarkan Angka",
+        numRandBtn: "🎲 Angka Acak",
+        s2NumListTitle: "Daftar Angka Dasar & Angka Bertingkat A1",
+        s2DaysTitle: "Hari dalam Seminggu (Wochentage)",
+        s2DaytimesTitle: "Waktu dalam Sehari (Tageszeiten)",
+        s2ClockTitle: "Cara Membaca Jam (Uhrzeit — Resmi vs. Sehari-hari)",
+        s2ClockNote: "Perhatian khusus: <strong>halb vier</strong> (setengah empat) artinya <strong>03.30</strong>, bukan 04.30!",
+        s2MonthsTitle: "Nama Bulan & Musim (Monate & Jahreszeiten)",
+        s2ColorsTitle: "Warna Dasar A1 (Farben)",
+        s2DirTitle: "4 Arah Mata Angin (Himmelsrichtungen)",
+        s2Next: "Lanjut ke Tahap 3: Sapaan & Kenalan →",
+
+        // Stage 3
+        s3Badge: "Tahap 3 dari 4 • Komunikasi Pertama",
+        s3Title: "Begrüßung & Sich Vorstellen (Sapaan & Perkenalan)",
+        s3Desc: "Kuasai sapaan, ungkapan sopan santun, dan cara memperkenalkan diri dalam situasi formal (<strong>Sie</strong>) maupun santai (<strong>du</strong>).",
+        s3Culture: "<strong>💡 Tips Budaya Jerman (Sie vs. du):</strong> Gunakan <strong>Sie</strong> (Anda) untuk orang yang baru dikenal, guru/dosen, atau situasi resmi. Gunakan <strong>du</strong> (kamu) untuk teman sebaya, anak-anak, atau keluarga.",
+        s3DlgTitle: "Simulasi Dialog Perkenalan Diri (Sich vorstellen)",
+        playAllDlg: "▶ Putar Seluruh Dialog",
+        s3DlgDesc: "Latihan percakapan standar ujian berbicara <em>Start Deutsch 1</em>:",
+        s3Next: "Lanjut ke Tahap 4: Kosakata & Kalimat →",
+
+        // Stage 4
+        s4Badge: "Tahap 4 dari 4 • Wortschatz & Satzbau A1",
+        s4Title: "Kosakata Inti & Struktur Kalimat Dasar A1",
+        s4Desc: "Setiap kata benda bahasa Jerman memiliki gender (artikel). Hafalkan kata benda bersama warna artikelnya sejak hari pertama!",
+        s4LegDer: "🔵 <strong>der</strong> = Maskulin",
+        s4LegDie: "🔴 <strong>die</strong> = Feminin (dan Jamak)",
+        s4LegDas: "🟢 <strong>das</strong> = Netral",
+        s4Grammar1: "<strong>📐 Rumus Kalimat Pernyataan (Verb Posisi 2):</strong><br />Kata kerja utama selalu menempati <strong>posisi ke-2</strong>:<br />• <em>Ich <strong>lerne</strong> heute Deutsch.</em> (Saya belajar bahasa Jerman hari ini.)<br />• <em>Heute <strong>lerne</strong> ich Deutsch.</em> (Hari ini saya belajar bahasa Jerman.)",
+        s4Grammar2: "<strong>❓ Rumus Kalimat Tanya (W-Fragen & Ja/Nein):</strong><br />• <em><strong>Woher</strong> kommen Sie?</em> (Kata tanya di posisi 1, kata kerja posisi 2)<br />• <em><strong>Kommen</strong> Sie aus Indonesien?</em> (Tanpa kata tanya: kata kerja di posisi 1)",
+        allCat: "Semua",
+        hideMeaning: "👁️ Sembunyikan Arti",
+        showMeaning: "👁️ Tampilkan Arti",
+        vocabSearchPlaceholder: "Cari kata Jerman / Indonesia...",
+        noVocabMatch: "Tidak ada kosakata yang cocok dengan pencarian Anda.",
+        pluralPrefix: "Jamak:",
+        wordBtn: "🔊 Kata",
+        meaningPrefix: "Arti:",
+        peekTitle: "Klik untuk mengintip arti",
+
+        // Footer & Toast
+        footerText: "Materi disusun berdasarkan kurikulum resmi <strong>Goethe-Zertifikat A1: Start Deutsch 1</strong>. Menggunakan Web Speech API (<code>de-DE</code>) untuk audio otomatis.",
+        resetBtn: "Reset Progres Belajar",
+        resetConfirmMsg: "Reset semua progres belajar?",
+        speechNotSupported: "Browser Anda belum mendukung fitur suara otomatis."
+      },
+
+      en: {
+        docTitle: "German Alphabet & Pronunciation",
+        headerTitle: "German Alphabet & Pronunciation",
+        headerSubtitle: "Step-by-Step Curriculum (Stages 1 – 4)",
+        themeLabel: "Theme:",
+        themeLight: "☀️ Light",
+        themeDark: "🌙 Dark",
+        langLabel: "Language:",
+        speedLabel: "Audio:",
+        speedNormal: "Normal",
+        speedSlow: "Slow",
+        progressPrefix: "Progress:",
+        stageUnit: "Stages",
+        navStages: [
+          "Alphabet & Reading",
+          "Numbers & Time",
+          "Greetings & Intro",
+          "Vocabulary & Sentences"
+        ],
+        markDone: (n) => `✓ Mark Stage ${n} Complete`,
+        markedDone: "✓ Stage Completed",
+
+        // Stage 1
+        s1Badge: "Stage 1 of 4 • Pronunciation Foundation",
+        s1Title: "Das Alphabet & Aussprache (Alphabet & Pronunciation)",
+        s1Desc: "German has 26 standard letters plus 3 Umlauts (Ä, Ö, Ü) and Eszett (ß). Click any letter header or example word to hear long vs. short vowel sounds.",
+        s1Card1Title: "1. All 30 German Letters (A – Z, Ä, Ö, Ü, ß) & Example Words",
+        s1Card2Title: "2. Special Letter Combinations, Diphthongs & Key Pronunciation Rules",
+        s1Th1: "Letter / Combination",
+        s1Th2: "Pronunciation Rule & Guide",
+        s1Th3: "Example Words (Click to Listen)",
+        listenBtn: "🔊 Listen",
+        s1Card3Title: "3. Practice Spelling Your Own Name (Buchstabieren)",
+        s1Card3Desc: "In the A1 exam, you are often asked to spell your name. Type your name below to see and hear it spelled out in German:",
+        spellPlaceholder: "Type your name, e.g., ANNA",
+        spellBtn: "🔊 Spell My Name",
+        spellEmpty: "Please type a name first.",
+        s1Next: "Next to Stage 2: Numbers & Time →",
+
+        // Stage 2
+        s2Badge: "Stage 2 of 4 • Basic A1 Word Groups",
+        s2Title: "Zahlen, Zeit & Farben (Numbers, Time & Colors)",
+        s2Desc: "Curated from the mandatory <em>Goethe-Zertifikat A1 (Start Deutsch 1)</em> word groups: numbers, days, months, telling time, and colors.",
+        s2SubNum: "Numbers (Zahlen)",
+        s2SubCal: "Days, Months & Time",
+        s2SubCol: "Colors & Directions",
+        s2GenTitle: "German Number Generator & Practice (0 – 999)",
+        s2GenDesc: "Enter any number (0–999) or click <strong>Random Number</strong>. Remember that two-digit German numbers are read <strong>ones before tens</strong> (24 = <em>vier-und-zwanzig</em> / four-and-twenty).",
+        numSpeakBtn: "🔊 Listen to Number",
+        numRandBtn: "🎲 Random Number",
+        s2NumListTitle: "Basic & Ordinal Numbers List (A1)",
+        s2DaysTitle: "Days of the Week (Wochentage)",
+        s2DaytimesTitle: "Times of Day (Tageszeiten)",
+        s2ClockTitle: "Telling Time (Uhrzeit — Official vs. Everyday)",
+        s2ClockNote: "Watch out: <strong>halb vier</strong> ('half four') means <strong>03:30</strong> (halfway to 4), NOT 04:30!",
+        s2MonthsTitle: "Months & Seasons (Monate & Jahreszeiten)",
+        s2ColorsTitle: "Basic A1 Colors (Farben)",
+        s2DirTitle: "4 Cardinal Directions (Himmelsrichtungen)",
+        s2Next: "Next to Stage 3: Greetings & Intro →",
+
+        // Stage 3
+        s3Badge: "Stage 3 of 4 • First Communication",
+        s3Title: "Begrüßung & Sich Vorstellen (Greetings & Introduction)",
+        s3Desc: "Master greetings, polite expressions, and introducing yourself in both formal (<strong>Sie</strong>) and casual (<strong>du</strong>) situations.",
+        s3Culture: "<strong>💡 German Cultural Tip (Sie vs. du):</strong> Use <strong>Sie</strong> (formal 'you') for strangers, teachers, or official settings. Use <strong>du</strong> (informal 'you') for friends, peers, children, or family.",
+        s3DlgTitle: "Self-Introduction Dialogue Simulation (Sich vorstellen)",
+        playAllDlg: "▶ Play Full Dialogue",
+        s3DlgDesc: "Standard conversation practice for the <em>Start Deutsch 1</em> speaking exam:",
+        s3Next: "Next to Stage 4: Vocabulary & Sentences →",
+
+        // Stage 4
+        s4Badge: "Stage 4 of 4 • A1 Vocabulary & Sentence Structure",
+        s4Title: "Core Vocabulary & Basic Sentence Structure (A1)",
+        s4Desc: "Every German noun has a grammatical gender (article). Memorize nouns together with their color-coded articles from day one!",
+        s4LegDer: "🔵 <strong>der</strong> = Masculine",
+        s4LegDie: "🔴 <strong>die</strong> = Feminine (and Plural)",
+        s4LegDas: "🟢 <strong>das</strong> = Neuter",
+        s4Grammar1: "<strong>📐 Statement Sentence Rule (Verb in Position 2):</strong><br />The main conjugated verb always takes the <strong>2nd position</strong>:<br />• <em>Ich <strong>lerne</strong> heute Deutsch.</em> (I am learning German today.)<br />• <em>Heute <strong>lerne</strong> ich Deutsch.</em> (Today I am learning German.)",
+        s4Grammar2: "<strong>❓ Question Sentence Rule (W-Fragen & Yes/No):</strong><br />• <em><strong>Woher</strong> kommen Sie?</em> (Question word in pos. 1, verb in pos. 2)<br />• <em><strong>Kommen</strong> Sie aus Indonesien?</em> (Yes/No question: verb in pos. 1)",
+        allCat: "All",
+        hideMeaning: "👁️ Hide Meaning",
+        showMeaning: "👁️ Show Meaning",
+        vocabSearchPlaceholder: "Search German / English word...",
+        noVocabMatch: "No vocabulary matches your search.",
+        pluralPrefix: "Plural:",
+        wordBtn: "🔊 Word",
+        meaningPrefix: "Meaning:",
+        peekTitle: "Click to peek at meaning",
+
+        // Footer & Toast
+        footerText: "Curriculum aligned with the official <strong>Goethe-Zertifikat A1: Start Deutsch 1</strong>. Uses Web Speech API (<code>de-DE</code>) for automatic German audio.",
+        resetBtn: "Reset Learning Progress",
+        resetConfirmMsg: "Reset all learning progress?",
+        speechNotSupported: "Your browser does not support automatic text-to-speech."
+      }
+    };
+
+    // ==================== DATABASE MATERI LEVEL A1 (BILINGUAL ID / EN) ====================
+    const A1_DATA = {
+      alphabet: [
+        {
+          letter: "A a",
+          name: "ah",
+          special: false,
+          examples: [
+            { word: "Vater", tr: { id: "ayah", en: "father" }, tag: { id: "Panjang", en: "Long" }, kind: "long" },
+            { word: "Apfel", tr: { id: "apel", en: "apple" }, tag: { id: "Pendek", en: "Short" }, kind: "short" }
+          ],
+          note: { id: "Vokal terbuka seperti 'a' pada 'ayah'.", en: "Open 'ah' sound (like 'father')." }
+        },
+        {
+          letter: "Ä ä",
+          name: "äh",
+          special: true,
+          examples: [
+            { word: "Säge", tr: { id: "gergaji", en: "saw" }, tag: { id: "Panjang", en: "Long" }, kind: "long" },
+            { word: "Äpfel", tr: { id: "apel-apel", en: "apples" }, tag: { id: "Pendek", en: "Short" }, kind: "short" }
+          ],
+          note: { id: "A-Umlaut: bunyi pendeknya mirip 'e' pada 'bebek'.", en: "A-Umlaut: short Ä sounds just like 'e' in 'bed'." }
+        },
+        {
+          letter: "B b",
+          name: "beh",
+          special: false,
+          examples: [
+            { word: "Ball", tr: { id: "bola", en: "ball" }, tag: { id: "Awal", en: "Start" }, kind: "" },
+            { word: "Stab", tr: { id: "tongkat", en: "stick" }, tag: { id: "Akhir='p'", en: "End='p'" }, kind: "short" }
+          ],
+          note: { id: "Di akhir kata (Stab, grob) mengeras jadi 'p'.", en: "At word end (Stab, grob) hardens to 'p'." }
+        },
+        {
+          letter: "C c",
+          name: "tseh",
+          special: false,
+          examples: [
+            { word: "Computer", tr: { id: "komputer", en: "computer" }, tag: { id: "'k'", en: "'k'" }, kind: "" },
+            { word: "Cello", tr: { id: "selo", en: "cello" }, tag: { id: "'tsch'", en: "'ch'" }, kind: "" }
+          ],
+          note: { id: "Jarang berdiri sendiri; sering jadi ch, sch, ck.", en: "Rare alone; mostly in ch, sch, ck, or loanwords." }
+        },
+        {
+          letter: "D d",
+          name: "deh",
+          special: false,
+          examples: [
+            { word: "Dorf", tr: { id: "desa", en: "village" }, tag: { id: "Awal", en: "Start" }, kind: "" },
+            { word: "Hand", tr: { id: "tangan", en: "hand" }, tag: { id: "Akhir='t'", en: "End='t'" }, kind: "short" }
+          ],
+          note: { id: "Di akhir kata (Hand, Land) mengeras jadi 't'.", en: "At word end (Hand, Land) hardens to 't'." }
+        },
+        {
+          letter: "E e",
+          name: "eh",
+          special: false,
+          examples: [
+            { word: "Leben", tr: { id: "kehidupan", en: "life" }, tag: { id: "Panjang", en: "Long" }, kind: "long" },
+            { word: "Bett", tr: { id: "kasur", en: "bed" }, tag: { id: "Pendek", en: "Short" }, kind: "short" }
+          ],
+          note: { id: "Huruf paling sering muncul (~17% teks Jerman).", en: "Most frequent letter (~17% of German text)." }
+        },
+        {
+          letter: "F f",
+          name: "ef",
+          special: false,
+          examples: [
+            { word: "Fisch", tr: { id: "ikan", en: "fish" }, tag: { id: "Awal", en: "Start" }, kind: "" },
+            { word: "Kaffee", tr: { id: "kopi", en: "coffee" }, tag: { id: "ff pendek", en: "ff short" }, kind: "short" }
+          ],
+          note: { id: "Konsonan ganda 'ff' memendekkan vokal sebelumnya.", en: "Double 'ff' makes the preceding vowel short." }
+        },
+        {
+          letter: "G g",
+          name: "geh",
+          special: false,
+          examples: [
+            { word: "Garten", tr: { id: "taman", en: "garden" }, tag: { id: "'g'", en: "'g'" }, kind: "" },
+            { word: "Honig", tr: { id: "madu", en: "honey" }, tag: { id: "-ig='ich'", en: "-ig='ich'" }, kind: "long" }
+          ],
+          note: { id: "Akhir '-g' = 'k' (Tag); akhir '-ig' = 'ich' (Honig).", en: "Final '-g' = 'k' (Tag); ending '-ig' = 'ich' (Honig)." }
+        },
+        {
+          letter: "H h",
+          name: "ha",
+          special: false,
+          examples: [
+            { word: "Haus", tr: { id: "rumah", en: "house" }, tag: { id: "Dibaca", en: "Spoken" }, kind: "" },
+            { word: "Sahne", tr: { id: "krim", en: "cream" }, tag: { id: "H bisu", en: "Silent H" }, kind: "long" }
+          ],
+          note: { id: "Setelah vokal (Sahne, Bahn) bisu & memanjangkan vokal.", en: "After a vowel (Sahne, Bahn) silent & lengthens it." }
+        },
+        {
+          letter: "I i",
+          name: "ih",
+          special: false,
+          examples: [
+            { word: "Igel", tr: { id: "landak", en: "hedgehog" }, tag: { id: "Panjang", en: "Long" }, kind: "long" },
+            { word: "Insel", tr: { id: "pulau", en: "island" }, tag: { id: "Pendek", en: "Short" }, kind: "short" }
+          ],
+          note: { id: "Gabungan 'ie' (Biene) selalu dibaca 'ii' panjang.", en: "Combination 'ie' (Biene) is always long 'ee'." }
+        },
+        {
+          letter: "J j",
+          name: "yot",
+          special: false,
+          examples: [
+            { word: "Jacke", tr: { id: "jaket", en: "jacket" }, tag: { id: "'y'", en: "'y'" }, kind: "" },
+            { word: "Jargon", tr: { id: "jargon", en: "jargon" }, tag: { id: "Prancis", en: "French" }, kind: "" }
+          ],
+          note: { id: "Dibaca 'y' (ja, Jacke), kecuali kata serapan Prancis.", en: "Pronounced 'y' (ja, Jacke), except French loanwords." }
+        },
+        {
+          letter: "K k",
+          name: "kah",
+          special: false,
+          examples: [
+            { word: "Katze", tr: { id: "kucing", en: "cat" }, tag: { id: "Awal", en: "Start" }, kind: "" },
+            { word: "Kuchen", tr: { id: "kue", en: "cake" }, tag: { id: "Tengah", en: "Mid" }, kind: "" }
+          ],
+          note: { id: "Selalu jelas (tidak pernah bisu seperti 'knee').", en: "Always pronounced (never silent like English 'knee')." }
+        },
+        {
+          letter: "L l",
+          name: "el",
+          special: false,
+          examples: [
+            { word: "Lampe", tr: { id: "lampu", en: "lamp" }, tag: { id: "Awal", en: "Start" }, kind: "" },
+            { word: "Löffel", tr: { id: "sendok", en: "spoon" }, tag: { id: "Akhir", en: "End" }, kind: "" }
+          ],
+          note: { id: "Selalu 'L' ringan di depan mulut (tidak berat).", en: "Always a light front 'L' (never dark English 'L')." }
+        },
+        {
+          letter: "M m",
+          name: "em",
+          special: false,
+          examples: [
+            { word: "Maus", tr: { id: "tikus", en: "mouse" }, tag: { id: "Awal", en: "Start" }, kind: "" },
+            { word: "Mond", tr: { id: "bulan", en: "moon" }, tag: { id: "Awal", en: "Start" }, kind: "" }
+          ],
+          note: { id: "Sama persis dengan bunyi 'm' bahasa Indonesia.", en: "Identical to English 'm' sound." }
+        },
+        {
+          letter: "N n",
+          name: "en",
+          special: false,
+          examples: [
+            { word: "Nase", tr: { id: "hidung", en: "nose" }, tag: { id: "Awal", en: "Start" }, kind: "" },
+            { word: "Sonne", tr: { id: "matahari", en: "sun" }, tag: { id: "nn pendek", en: "nn short" }, kind: "short" }
+          ],
+          note: { id: "Konsonan yang paling sering muncul di bahasa Jerman.", en: "Most frequently occurring consonant in German." }
+        },
+        {
+          letter: "O o",
+          name: "oh",
+          special: false,
+          examples: [
+            { word: "Boot", tr: { id: "perahu", en: "boat" }, tag: { id: "Panjang", en: "Long" }, kind: "long" },
+            { word: "Topf", tr: { id: "panci", en: "pot" }, tag: { id: "Pendek", en: "Short" }, kind: "short" }
+          ],
+          note: { id: "Vokal ganda 'oo' (Boot) dibaca 'oh' panjang.", en: "Double 'oo' (Boot) is pronounced as a long 'oh'." }
+        },
+        {
+          letter: "Ö ö",
+          name: "öh",
+          special: true,
+          examples: [
+            { word: "Öl", tr: { id: "minyak", en: "oil" }, tag: { id: "Panjang", en: "Long" }, kind: "long" },
+            { word: "öffnen", tr: { id: "membuka", en: "to open" }, tag: { id: "Pendek", en: "Short" }, kind: "short" }
+          ],
+          note: { id: "Ucapkan 'eh' sambil membulatkan bibir seperti 'o'.", en: "Say 'eh' while rounding your lips like 'o'." }
+        },
+        {
+          letter: "P p",
+          name: "peh",
+          special: false,
+          examples: [
+            { word: "Papier", tr: { id: "kertas", en: "paper" }, tag: { id: "'p'", en: "'p'" }, kind: "" },
+            { word: "Pferd", tr: { id: "kuda", en: "horse" }, tag: { id: "'pf'", en: "'pf'" }, kind: "" }
+          ],
+          note: { id: "Pada 'pf' (Pferd), 'p' dan 'f' diucapkan menyatu.", en: "In 'pf' (Pferd), both 'p' and 'f' are pronounced together." }
+        },
+        {
+          letter: "Q q",
+          name: "kuh",
+          special: false,
+          examples: [
+            { word: "Qual", tr: { id: "penderitaan", en: "agony" }, tag: { id: "qu='kv'", en: "qu='kv'" }, kind: "" },
+            { word: "Quelle", tr: { id: "sumber", en: "source" }, tag: { id: "qu='kv'", en: "qu='kv'" }, kind: "" }
+          ],
+          note: { id: "Selalu diikuti 'u' (qu) dan dibaca 'kv'.", en: "Always followed by 'u' (qu) and pronounced 'kv'." }
+        },
+        {
+          letter: "R r",
+          name: "er",
+          special: false,
+          examples: [
+            { word: "rot", tr: { id: "merah", en: "red" }, tag: { id: "R tenggorokan", en: "Throat R" }, kind: "" },
+            { word: "Mutter", tr: { id: "ibu", en: "mother" }, tag: { id: "-er='-a'", en: "-er='-a'" }, kind: "short" }
+          ],
+          note: { id: "Di akhir '-er' (Vater, Mutter) melunak jadi '-a'.", en: "Final '-er' (Vater, Mutter) vocalizes to short '-a'." }
+        },
+        {
+          letter: "S s",
+          name: "es",
+          special: false,
+          examples: [
+            { word: "Sonne", tr: { id: "matahari", en: "sun" }, tag: { id: "Lembut 'z'", en: "Soft 'z'" }, kind: "" },
+            { word: "Stadt", tr: { id: "kota", en: "city" }, tag: { id: "st='scht'", en: "st='sht'" }, kind: "" }
+          ],
+          note: { id: "Di depan vokal = 'z' lembut; di awal 'st/sp' = 'syt/syp'.", en: "Before vowel = soft 'z'; initial 'st/sp' = 'sht/shp'." }
+        },
+        {
+          letter: "T t",
+          name: "teh",
+          special: false,
+          examples: [
+            { word: "Tisch", tr: { id: "meja", en: "table" }, tag: { id: "Awal", en: "Start" }, kind: "" },
+            { word: "Tag", tr: { id: "hari", en: "day" }, tag: { id: "Awal", en: "Start" }, kind: "" }
+          ],
+          note: { id: "Konsonan 't' tegas (tidak pernah jadi 'th' Inggris).", en: "Crisp 't' sound (never English 'th')." }
+        },
+        {
+          letter: "U u",
+          name: "uh",
+          special: false,
+          examples: [
+            { word: "Uhr", tr: { id: "jam", en: "clock" }, tag: { id: "Panjang", en: "Long" }, kind: "long" },
+            { word: "Bus", tr: { id: "bus", en: "bus" }, tag: { id: "Pendek", en: "Short" }, kind: "short" }
+          ],
+          note: { id: "Seperti 'u' pada 'buku', dibedakan panjang/pendek.", en: "Like 'oo' in 'boot' (long) or 'put' (short)." }
+        },
+        {
+          letter: "Ü ü",
+          name: "üh",
+          special: true,
+          examples: [
+            { word: "Tür", tr: { id: "pintu", en: "door" }, tag: { id: "Panjang", en: "Long" }, kind: "long" },
+            { word: "Mütter", tr: { id: "para ibu", en: "mothers" }, tag: { id: "Pendek", en: "Short" }, kind: "short" }
+          ],
+          note: { id: "Ucapkan 'ih' sambil memonyongkan bibir seperti 'u'.", en: "Say 'ee' while rounding your lips like 'oo'." }
+        },
+        {
+          letter: "V v",
+          name: "fau",
+          special: false,
+          examples: [
+            { word: "vier", tr: { id: "empat", en: "four" }, tag: { id: "Jerman='f'", en: "German='f'" }, kind: "" },
+            { word: "Vase", tr: { id: "vas", en: "vase" }, tag: { id: "Serapan='v'", en: "Loan='v'" }, kind: "" }
+          ],
+          note: { id: "Kata asli Jerman = 'f' (vier); kata serapan = 'v' (Vase).", en: "Native German words = 'f' (vier); loanwords = 'v' (Vase)." }
+        },
+        {
+          letter: "W w",
+          name: "veh",
+          special: false,
+          examples: [
+            { word: "Wasser", tr: { id: "air", en: "water" }, tag: { id: "'v'", en: "'v'" }, kind: "" },
+            { word: "Wald", tr: { id: "hutan", en: "forest" }, tag: { id: "'v'", en: "'v'" }, kind: "" }
+          ],
+          note: { id: "Selalu dibaca seperti huruf 'v' (bukan 'w' Inggris).", en: "Always pronounced like English 'v'." }
+        },
+        {
+          letter: "X x",
+          name: "iks",
+          special: false,
+          examples: [
+            { word: "Hexe", tr: { id: "penyihir", en: "witch" }, tag: { id: "'ks'", en: "'ks'" }, kind: "" },
+            { word: "Text", tr: { id: "teks", en: "text" }, tag: { id: "'ks'", en: "'ks'" }, kind: "" }
+          ],
+          note: { id: "Huruf jarang; dibaca 'ks'.", en: "Rare letter; pronounced 'ks'." }
+        },
+        {
+          letter: "Y y",
+          name: "üpsilon",
+          special: false,
+          examples: [
+            { word: "Yoga", tr: { id: "yoga", en: "yoga" }, tag: { id: "Awal='y'", en: "Start='y'" }, kind: "" },
+            { word: "Typ", tr: { id: "tipe", en: "type" }, tag: { id: "Tengah='ü'", en: "Mid='ü'" }, kind: "long" }
+          ],
+          note: { id: "Di awal = 'y' (Yoga); di tengah kata = 'ü' (Typ, System).", en: "At start = 'y' (Yoga); inside words = 'ü' (Typ, System)." }
+        },
+        {
+          letter: "Z z",
+          name: "tset",
+          special: false,
+          examples: [
+            { word: "Zebra", tr: { id: "zebra", en: "zebra" }, tag: { id: "'ts'", en: "'ts'" }, kind: "" },
+            { word: "Zunge", tr: { id: "lidah", en: "tongue" }, tag: { id: "'ts'", en: "'ts'" }, kind: "" }
+          ],
+          note: { id: "Selalu tajam 'ts' (seperti akhir kata 'cats').", en: "Always sharp 'ts' (like the end of 'cats')." }
+        },
+        {
+          letter: "ß",
+          name: "Eszett",
+          special: true,
+          examples: [
+            { word: "Straße", tr: { id: "jalan", en: "street" }, tag: { id: "Vokal panjang", en: "Long vowel" }, kind: "long" },
+            { word: "Fuß", tr: { id: "kaki", en: "foot" }, tag: { id: "ss tajam", en: "Sharp ss" }, kind: "long" }
+          ],
+          note: { id: "S tajam setelah vokal panjang; di Swiss ditulis 'ss'.", en: "Sharp 's' after long vowels; written 'ss' in Switzerland." }
+        }
+      ],
+
+      // Kombinasi Huruf & Aturan Khusus Pelafalan
+      pronunciationRules: [
+        {
+          combo: "ch (2 Bunyi)",
+          sound: {
+            id: "1) Setelah e, i, ä, ö, ü, konsonan: desis halus depan (seperti kucing mendesis). 2) Setelah a, o, u: bunyi 'kh' tenggorokan belakang.",
+            en: "1) After e, i, ä, ö, ü, consonants: soft front hiss (like an angry cat). 2) After a, o, u: back throat 'kh' sound."
+          },
+          examples: [
+            { word: "ich", tr: { id: "saya (depan)", en: "I (front)" } },
+            { word: "manchmal", tr: { id: "kadang (depan)", en: "sometimes (front)" } },
+            { word: "machen", tr: { id: "membuat (belakang)", en: "to make (back)" } },
+            { word: "Dach", tr: { id: "atap (belakang)", en: "roof (back)" } }
+          ]
+        },
+        {
+          combo: "sch",
+          sound: {
+            id: "Selalu dibaca 'sy' (seperti 'syarat' atau 'shoe' Inggris).",
+            en: "Always pronounced 'sh' (like in 'shoe')."
+          },
+          examples: [
+            { word: "schön", tr: { id: "indah", en: "beautiful" } },
+            { word: "waschen", tr: { id: "mencuci", en: "to wash" } },
+            { word: "Asche", tr: { id: "abu", en: "ash" } }
+          ]
+        },
+        {
+          combo: "ei / ai",
+          sound: {
+            id: "Keduanya dibaca sama persis: 'ai' (seperti kata 'ramai' atau 'eye' Inggris).",
+            en: "Both are pronounced identically as 'eye' (like in 'my')."
+          },
+          examples: [
+            { word: "mein", tr: { id: "milikku", en: "my" } },
+            { word: "Stein", tr: { id: "batu", en: "stone" } },
+            { word: "Saite", tr: { id: "senar", en: "string" } },
+            { word: "Laib", tr: { id: "sepotong roti", en: "loaf" } }
+          ]
+        },
+        {
+          combo: "ie",
+          sound: {
+            id: "Dibaca sebagai vokal 'ii' panjang (kebalikan dari 'ei').",
+            en: "Pronounced as a long 'ee' sound (opposite of 'ei')."
+          },
+          examples: [
+            { word: "Biene", tr: { id: "lebah", en: "bee" } },
+            { word: "liegen", tr: { id: "terletak", en: "to lie" } }
+          ]
+        },
+        {
+          combo: "au",
+          sound: {
+            id: "Dibaca 'au' (seperti 'harimau' atau 'house' Inggris).",
+            en: "Pronounced 'ow' (like in 'house')."
+          },
+          examples: [
+            { word: "Stau", tr: { id: "macet", en: "traffic jam" } },
+            { word: "bauen", tr: { id: "membangun", en: "to build" } },
+            { word: "Mauer", tr: { id: "tembok", en: "wall" } }
+          ]
+        },
+        {
+          combo: "eu / äu",
+          sound: {
+            id: "Keduanya dibaca 'oi' (seperti 'amboi' atau 'boy' Inggris).",
+            en: "Both are pronounced 'oy' (like in 'boy')."
+          },
+          examples: [
+            { word: "heute", tr: { id: "hari ini", en: "today" } },
+            { word: "Zeug", tr: { id: "barang", en: "stuff" } },
+            { word: "Häuser", tr: { id: "rumah-rumah", en: "houses" } },
+            { word: "Mäuse", tr: { id: "tikus-tikus", en: "mice" } }
+          ]
+        },
+        {
+          combo: "st- / sp- (Awal)",
+          sound: {
+            id: "Di awal kata atau suku kata utama dibaca 'syt' / 'syp' ('sht' / 'shp').",
+            en: "At the beginning of a word or stem, pronounced 'sht' / 'shp'."
+          },
+          examples: [
+            { word: "Stadt", tr: { id: "kota", en: "city" } },
+            { word: "Sport", tr: { id: "olahraga", en: "sport" } }
+          ]
+        },
+        {
+          combo: "pf / qu",
+          sound: {
+            id: "'pf' diucapkan rapat keduanya; 'qu' selalu dibaca 'kv'.",
+            en: "'pf' pronounces both letters together; 'qu' is always 'kv'."
+          },
+          examples: [
+            { word: "Pferd", tr: { id: "kuda", en: "horse" } },
+            { word: "Pfanne", tr: { id: "wajan", en: "pan" } },
+            { word: "Qual", tr: { id: "siksa", en: "agony" } },
+            { word: "Quelle", tr: { id: "sumber", en: "source" } }
+          ]
+        },
+        {
+          combo: "Akhiran -ig & -er",
+          sound: {
+            id: "Akhiran '-ig' dibaca seperti '-ich'; akhiran '-er' melunak menjadi bunyi '-a' pendek.",
+            en: "Ending '-ig' is pronounced like '-ich'; unstressed '-er' vocalizes to a short '-a'."
+          },
+          examples: [
+            { word: "Honig", tr: { id: "madu (-ich)", en: "honey (-ich)" } },
+            { word: "großartig", tr: { id: "hebat (-ich)", en: "great (-ich)" } },
+            { word: "Vater", tr: { id: "ayah (-a)", en: "father (-a)" } },
+            { word: "Mutter", tr: { id: "ibu (-a)", en: "mother (-a)" } }
+          ]
+        },
+        {
+          combo: "Vokal Panjang vs. Pendek",
+          sound: {
+            id: "Panjang: vokal ganda (Boot), diikuti 'h' bisu (Sahne), atau 'ß' (Spaß). Pendek: diikuti konsonan ganda (Sonne, Bett, Kaffee).",
+            en: "Long: double vowel (Boot), silent 'h' (Sahne), or 'ß' (Spaß). Short: followed by double consonants (Sonne, Bett, Kaffee)."
+          },
+          examples: [
+            { word: "Boot", tr: { id: "panjang", en: "long" } },
+            { word: "Sahne", tr: { id: "panjang", en: "long" } },
+            { word: "Spaß", tr: { id: "panjang", en: "long" } },
+            { word: "Sonne", tr: { id: "pendek", en: "short" } }
+          ]
+        }
+      ],
+
+      numbers: [
+        { num: "0", de: "null" },
+        { num: "1", de: "eins" },
+        { num: "2", de: "zwei" },
+        { num: "3", de: "drei" },
+        { num: "4", de: "vier" },
+        { num: "5", de: "fünf" },
+        { num: "6", de: "sechs" },
+        { num: "7", de: "sieben" },
+        { num: "8", de: "acht" },
+        { num: "9", de: "neun" },
+        { num: "10", de: "zehn" },
+        { num: "11", de: "elf" },
+        { num: "12", de: "zwölf" },
+        { num: "13", de: "dreizehn" },
+        { num: "14", de: "vierzehn" },
+        { num: "15", de: "fünfzehn" },
+        { num: "16", de: "sechzehn" },
+        { num: "17", de: "siebzehn" },
+        { num: "18", de: "achtzehn" },
+        { num: "19", de: "neunzehn" },
+        { num: "20", de: "zwanzig" },
+        { num: "21", de: "einundzwanzig" },
+        { num: "30", de: "dreißig" },
+        { num: "40", de: "vierzig" },
+        { num: "50", de: "fünfzig" },
+        { num: "60", de: "sechzig" },
+        { num: "70", de: "siebzig" },
+        { num: "80", de: "achtzig" },
+        { num: "90", de: "neunzig" },
+        { num: "100", de: "einhundert" },
+        { num: "1.000", de: "eintausend" },
+        { num: { id: "1. (ke-1)", en: "1st" }, de: "erste" },
+        { num: { id: "2. (ke-2)", en: "2nd" }, de: "zweite" },
+        { num: { id: "3. (ke-3)", en: "3rd" }, de: "dritte" }
+      ],
+
+      days: [
+        { de: "der Montag", tr: { id: "Senin", en: "Monday" } },
+        { de: "der Dienstag", tr: { id: "Selasa", en: "Tuesday" } },
+        { de: "der Mittwoch", tr: { id: "Rabu", en: "Wednesday" } },
+        { de: "der Donnerstag", tr: { id: "Kamis", en: "Thursday" } },
+        { de: "der Freitag", tr: { id: "Jumat", en: "Friday" } },
+        { de: "der Samstag", tr: { id: "Sabtu", en: "Saturday" } },
+        { de: "der Sonntag", tr: { id: "Minggu", en: "Sunday" } },
+        { de: "das Wochenende", tr: { id: "Akhir pekan", en: "Weekend" } }
+      ],
+
+      daytimes: [
+        { de: "der Morgen", tr: { id: "Pagi (06.00 – 10.00)", en: "Morning (06:00 – 10:00)" } },
+        { de: "der Vormittag", tr: { id: "Menjelang siang (10.00 – 12.00)", en: "Late morning (10:00 – 12:00)" } },
+        { de: "der Mittag", tr: { id: "Siang hari (12.00 – 14.00)", en: "Noon / Midday (12:00 – 14:00)" } },
+        { de: "der Nachmittag", tr: { id: "Sore hari (14.00 – 18.00)", en: "Afternoon (14:00 – 18:00)" } },
+        { de: "der Abend", tr: { id: "Malam (18.00 – 22.00)", en: "Evening (18:00 – 22:00)" } },
+        { de: "die Nacht", tr: { id: "Tengah malam", en: "Night" } }
+      ],
+
+      clockTimes: [
+        { time: "07.15", de: "sieben Uhr fünfzehn", note: { id: "Resmi (24 jam)", en: "Official (24-hour)" } },
+        { time: "07.15", de: "Viertel nach sieben", note: { id: "Sehari-hari (lewat 15)", en: "Everyday (quarter past 7)" } },
+        { time: "03.30", de: "halb vier", note: { id: "Sehari-hari (menuju jam 4)", en: "Everyday (halfway to 4)" } },
+        { time: "01.45", de: "Viertel vor zwei", note: { id: "Sehari-hari (kurang 15)", en: "Everyday (quarter to 2)" } },
+        { time: "13.00", de: "dreizehn Uhr", note: { id: "Jam 1 siang (resmi)", en: "1:00 PM (official)" } },
+        { time: "00.03", de: "null Uhr drei", note: { id: "Tengah malam lewat 3", en: "12:03 AM (midnight)" } }
+      ],
+
+      months: [
+        { de: "Januar", tr: { id: "Januari", en: "January" } },
+        { de: "Februar", tr: { id: "Februari", en: "February" } },
+        { de: "März", tr: { id: "Maret", en: "March" } },
+        { de: "April", tr: { id: "April", en: "April" } },
+        { de: "Mai", tr: { id: "Mei", en: "May" } },
+        { de: "Juni", tr: { id: "Juni", en: "June" } },
+        { de: "Juli", tr: { id: "Juli", en: "July" } },
+        { de: "August", tr: { id: "Agustus", en: "August" } },
+        { de: "September", tr: { id: "September", en: "September" } },
+        { de: "Oktober", tr: { id: "Oktober", en: "October" } },
+        { de: "November", tr: { id: "November", en: "November" } },
+        { de: "Dezember", tr: { id: "Desember", en: "December" } },
+        { de: "der Frühling", tr: { id: "Musim semi", en: "Spring" } },
+        { de: "der Sommer", tr: { id: "Musim panas", en: "Summer" } },
+        { de: "der Herbst", tr: { id: "Musim gugur", en: "Autumn / Fall" } },
+        { de: "der Winter", tr: { id: "Musim dingin", en: "Winter" } }
+      ],
+
+      colors: [
+        { de: "schwarz", tr: { id: "Hitam", en: "Black" }, hex: "#111827" },
+        { de: "weiß", tr: { id: "Putih", en: "White" }, hex: "#ffffff" },
+        { de: "grau", tr: { id: "Abu-abu", en: "Gray" }, hex: "#9ca3af" },
+        { de: "rot", tr: { id: "Merah", en: "Red" }, hex: "#dc2626" },
+        { de: "blau", tr: { id: "Biru", en: "Blue" }, hex: "#2563eb" },
+        { de: "grün", tr: { id: "Hijau", en: "Green" }, hex: "#16a34a" },
+        { de: "gelb", tr: { id: "Kuning", en: "Yellow" }, hex: "#facc15" },
+        { de: "braun", tr: { id: "Cokelat", en: "Brown" }, hex: "#78350f" }
+      ],
+
+      directions: [
+        { de: "der Norden", tr: { id: "Utara", en: "North" } },
+        { de: "der Süden", tr: { id: "Selatan", en: "South" } },
+        { de: "der Westen", tr: { id: "Barat", en: "West" } },
+        { de: "der Osten", tr: { id: "Timur", en: "East" } }
+      ],
+
+      phraseGroups: [
+        {
+          title: {
+            id: "1. Sapaan & Perpisahan (Begrüßung & Abschied)",
+            en: "1. Greetings & Farewells (Begrüßung & Abschied)"
+          },
+          items: [
+            { de: "Hallo!", tr: { id: "Halo!", en: "Hello!" }, reg: { id: "Santai", en: "Casual" } },
+            { de: "Guten Morgen!", tr: { id: "Selamat pagi!", en: "Good morning!" }, reg: { id: "Umum", en: "Common" } },
+            { de: "Guten Tag!", tr: { id: "Selamat siang / Selamat hari!", en: "Good day / Good afternoon!" }, reg: { id: "Formal / Umum", en: "Formal / Common" } },
+            { de: "Guten Abend!", tr: { id: "Selamat malam!", en: "Good evening!" }, reg: { id: "Umum", en: "Common" } },
+            { de: "Gute Nacht!", tr: { id: "Selamat tidur!", en: "Good night!" }, reg: { id: "Sebelum tidur", en: "Bedtime" } },
+            { de: "Tschüss!", tr: { id: "Dadah / Sampai jumpa!", en: "Bye / See you!" }, reg: { id: "Santai", en: "Casual" } },
+            { de: "Auf Wiedersehen!", tr: { id: "Sampai jumpa lagi!", en: "Goodbye!" }, reg: { id: "Formal", en: "Formal" } },
+            { de: "Bis bald!", tr: { id: "Sampai ketemu segera!", en: "See you soon!" }, reg: { id: "Umum", en: "Common" } }
+          ]
+        },
+        {
+          title: {
+            id: "2. Sopan Santun & Ungkapan Wajib Sehari-hari",
+            en: "2. Politeness & Essential Everyday Expressions"
+          },
+          items: [
+            { de: "Wie geht es Ihnen?", tr: { id: "Apa kabar Anda?", en: "How are you? (formal)" }, reg: { id: "Formal", en: "Formal" } },
+            { de: "Wie geht’s?", tr: { id: "Apa kabar?", en: "How are you? / How's it going?" }, reg: { id: "Santai", en: "Casual" } },
+            { de: "Danke, gut!", tr: { id: "Terima kasih, baik!", en: "Thanks, good!" }, reg: { id: "Umum", en: "Common" } },
+            { de: "Vielen Dank!", tr: { id: "Terima kasih banyak!", en: "Thank you very much!" }, reg: { id: "Umum", en: "Common" } },
+            { de: "Bitte schön!", tr: { id: "Sama-sama / Silakan!", en: "You're welcome / Here you go!" }, reg: { id: "Umum", en: "Common" } },
+            { de: "Entschuldigung!", tr: { id: "Permisi / Maaf!", en: "Excuse me / Sorry!" }, reg: { id: "Umum", en: "Common" } },
+            { de: "Wie bitte?", tr: { id: "Maaf, bisa diulang?", en: "Pardon? / Could you repeat that?" }, reg: { id: "Umum", en: "Common" } },
+            { de: "Könnten Sie bitte etwas langsamer sprechen?", tr: { id: "Bisakah Anda berbicara sedikit lebih pelan?", en: "Could you please speak a little more slowly?" }, reg: { id: "Formal", en: "Formal" } },
+            { de: "Guten Appetit!", tr: { id: "Selamat makan!", en: "Enjoy your meal!" }, reg: { id: "Umum", en: "Common" } }
+          ]
+        },
+        {
+          title: {
+            id: "3. Kalimat Perkenalan Diri (Sich vorstellen)",
+            en: "3. Self-Introduction Sentences (Sich vorstellen)"
+          },
+          items: [
+            { de: "Ich heiße Budi.", tr: { id: "Nama saya Budi.", en: "My name is Budi." }, reg: { id: "Umum", en: "Common" } },
+            { de: "Mein Name ist Sari.", tr: { id: "Nama saya Sari.", en: "My name is Sari." }, reg: { id: "Formal / Umum", en: "Formal / Common" } },
+            { de: "Ich komme aus Indonesien.", tr: { id: "Saya berasal dari Indonesia.", en: "I come from Indonesia." }, reg: { id: "Umum", en: "Common" } },
+            { de: "Ich wohne in Jakarta.", tr: { id: "Saya tinggal di Jakarta.", en: "I live in Jakarta." }, reg: { id: "Umum", en: "Common" } },
+            { de: "Ich bin fünfundzwanzig Jahre alt.", tr: { id: "Umur saya 25 tahun.", en: "I am twenty-five years old." }, reg: { id: "Umum", en: "Common" } },
+            { de: "Ich spreche Indonesisch und ein bisschen Deutsch.", tr: { id: "Saya berbicara bahasa Indonesia dan sedikit bahasa Jerman.", en: "I speak Indonesian and a little German." }, reg: { id: "Umum", en: "Common" } }
+          ]
+        }
+      ],
+
+      dialogue: [
+        { speaker: "A", de: "Guten Tag! Wie heißen Sie?", tr: { id: "Selamat siang! Siapa nama Anda?", en: "Good day! What is your name?" } },
+        { speaker: "B", de: "Guten Tag! Ich heiße Andi. Und wie heißen Sie?", tr: { id: "Selamat siang! Nama saya Andi. Dan siapa nama Anda?", en: "Good day! My name is Andi. And what is your name?" } },
+        { speaker: "A", de: "Mein Name ist Clara. Woher kommen Sie, Andi?", tr: { id: "Nama saya Clara. Dari mana asal Anda, Andi?", en: "My name is Clara. Where are you from, Andi?" } },
+        { speaker: "B", de: "Ich komme aus Indonesien. Jetzt wohne ich in Berlin.", tr: { id: "Saya berasal dari Indonesia. Sekarang saya tinggal di Berlin.", en: "I come from Indonesia. Now I live in Berlin." } },
+        { speaker: "A", de: "Herzlich willkommen in Berlin!", tr: { id: "Selamat datang di Berlin!", en: "Welcome to Berlin!" } },
+        { speaker: "B", de: "Vielen Dank!", tr: { id: "Terima kasih banyak!", en: "Thank you very much!" } }
+      ],
+
+      vocabulary: [
+        // Keluarga & Orang / Family & People
+        { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "der", word: "Mann", plural: "die Männer", meaning: { id: "pria / suami", en: "man / husband" }, example: "Mein Mann arbeitet bei der Polizei.", exTr: { id: "Suami saya bekerja di kepolisian.", en: "My husband works for the police." } },
+        { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "die", word: "Frau", plural: "die Frauen", meaning: { id: "wanita / istri / Nyonya", en: "woman / wife / Mrs." }, example: "Guten Tag, Frau Schmitt!", exTr: { id: "Selamat siang, Nyonya Schmitt!", en: "Good day, Mrs. Schmitt!" } },
+        { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "das", word: "Kind", plural: "die Kinder", meaning: { id: "anak", en: "child" }, example: "Wie viele Kinder haben Sie?", exTr: { id: "Berapa banyak anak yang Anda miliki?", en: "How many children do you have?" } },
+        { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "die", word: "Mutter", plural: "die Mütter", meaning: { id: "ibu", en: "mother" }, example: "Meine Mutter lebt in Bandung.", exTr: { id: "Ibu saya tinggal di Bandung.", en: "My mother lives in Bandung." } },
+        { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "der", word: "Vater", plural: "die Väter", meaning: { id: "ayah", en: "father" }, example: "Mein Vater ist Arzt.", exTr: { id: "Ayah saya adalah dokter.", en: "My father is a doctor." } },
+        { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "der", word: "Freund", plural: "die Freunde", meaning: { id: "teman (laki-laki)", en: "friend (male) / boyfriend" }, example: "Das ist ein Freund von mir.", exTr: { id: "Ini adalah teman saya.", en: "This is a friend of mine." } },
+        { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "die", word: "Familie", plural: "die Familien", meaning: { id: "keluarga", en: "family" }, example: "Meine Familie lebt in Indonesien.", exTr: { id: "Keluarga saya tinggal di Indonesia.", en: "My family lives in Indonesia." } },
+        { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "der", word: "Name", plural: "die Namen", meaning: { id: "nama", en: "name" }, example: "Mein Name ist Thomas Schmidt.", exTr: { id: "Nama saya Thomas Schmidt.", en: "My name is Thomas Schmidt." } },
+
+        // Makanan & Minuman / Food & Drinks
+        { cat: { id: "Makanan & Minuman", en: "Food & Drinks" }, article: "das", word: "Wasser", plural: "-", meaning: { id: "air", en: "water" }, example: "Ein Glas Wasser, bitte.", exTr: { id: "Tolong segelas air.", en: "A glass of water, please." } },
+        { cat: { id: "Makanan & Minuman", en: "Food & Drinks" }, article: "der", word: "Kaffee", plural: "-", meaning: { id: "kopi", en: "coffee" }, example: "Zum Frühstück trinke ich immer Kaffee.", exTr: { id: "Untuk sarapan saya selalu minum kopi.", en: "For breakfast I always drink coffee." } },
+        { cat: { id: "Makanan & Minuman", en: "Food & Drinks" }, article: "der", word: "Tee", plural: "-", meaning: { id: "teh", en: "tea" }, example: "Ich trinke morgens immer Tee.", exTr: { id: "Saya selalu minum teh di pagi hari.", en: "I always drink tea in the morning." } },
+        { cat: { id: "Makanan & Minuman", en: "Food & Drinks" }, article: "die", word: "Milch", plural: "-", meaning: { id: "susu", en: "milk" }, example: "Trinken Sie den Kaffee mit Milch?", exTr: { id: "Apakah Anda minum kopi dengan susu?", en: "Do you drink your coffee with milk?" } },
+        { cat: { id: "Makanan & Minuman", en: "Food & Drinks" }, article: "das", word: "Brot", plural: "die Brote", meaning: { id: "roti", en: "bread" }, example: "Das ist das Brot für morgen.", exTr: { id: "Ini roti untuk besok.", en: "This is the bread for tomorrow." } },
+        { cat: { id: "Makanan & Minuman", en: "Food & Drinks" }, article: "der", word: "Apfel", plural: "die Äpfel", meaning: { id: "apel", en: "apple" }, example: "Ein Pfund Äpfel, bitte.", exTr: { id: "Tolong setengah kilo apel.", en: "One pound of apples, please." } },
+        { cat: { id: "Makanan & Minuman", en: "Food & Drinks" }, article: "das", word: "Essen", plural: "-", meaning: { id: "makanan", en: "food / meal" }, example: "Das Essen ist heute sehr gut.", exTr: { id: "Makanannya hari ini sangat enak.", en: "The food is very good today." } },
+        { cat: { id: "Makanan & Minuman", en: "Food & Drinks" }, article: "das", word: "Obst", plural: "-", meaning: { id: "buah-buahan", en: "fruit" }, example: "Im Sommer ist das Obst billig.", exTr: { id: "Di musim panas buah-buahan murah.", en: "In summer, fruit is cheap." } },
+
+        // Tempat & Transportasi / Places & Transport
+        { cat: { id: "Tempat & Transportasi", en: "Places & Transport" }, article: "der", word: "Bahnhof", plural: "die Bahnhöfe", meaning: { id: "stasiun kereta", en: "train station" }, example: "Wir treffen uns am Bahnhof.", exTr: { id: "Kita bertemu di stasiun kereta.", en: "We'll meet at the train station." } },
+        { cat: { id: "Tempat & Transportasi", en: "Places & Transport" }, article: "der", word: "Zug", plural: "die Züge", meaning: { id: "kereta api", en: "train" }, example: "Ich fahre gern mit dem Zug.", exTr: { id: "Saya suka bepergian dengan kereta api.", en: "I like traveling by train." } },
+        { cat: { id: "Tempat & Transportasi", en: "Places & Transport" }, article: "das", word: "Auto", plural: "die Autos", meaning: { id: "mobil", en: "car" }, example: "Ich fahre mit dem Auto zur Arbeit.", exTr: { id: "Saya pergi bekerja naik mobil.", en: "I drive to work by car." } },
+        { cat: { id: "Tempat & Transportasi", en: "Places & Transport" }, article: "die", word: "Fahrkarte", plural: "die Fahrkarten", meaning: { id: "tiket perjalanan", en: "ticket (transport)" }, example: "Hast du schon eine Fahrkarte?", exTr: { id: "Apakah kamu sudah punya tiket?", en: "Do you already have a ticket?" } },
+        { cat: { id: "Tempat & Transportasi", en: "Places & Transport" }, article: "die", word: "Straße", plural: "die Straßen", meaning: { id: "jalan", en: "street / road" }, example: "In welcher Straße wohnen Sie?", exTr: { id: "Di jalan mana Anda tinggal?", en: "On which street do you live?" } },
+        { cat: { id: "Tempat & Transportasi", en: "Places & Transport" }, article: "die", word: "Stadt", plural: "die Städte", meaning: { id: "kota", en: "city / town" }, example: "Heidelberg ist eine alte Stadt.", exTr: { id: "Heidelberg adalah kota tua.", en: "Heidelberg is an old city." } },
+        { cat: { id: "Tempat & Transportasi", en: "Places & Transport" }, article: "der", word: "Flughafen", plural: "die Flughäfen", meaning: { id: "bandara", en: "airport" }, example: "Kannst du mich zum Flughafen bringen?", exTr: { id: "Bisakah kamu mengantarku ke bandara?", en: "Can you take me to the airport?" } },
+        { cat: { id: "Tempat & Transportasi", en: "Places & Transport" }, article: "das", word: "Hotel", plural: "die Hotels", meaning: { id: "hotel", en: "hotel" }, example: "Im Urlaub sind wir in einem Hotel am Meer.", exTr: { id: "Saat liburan kami menginap di hotel tepi laut.", en: "On vacation we stay in a hotel by the sea." } },
+
+        // Rumah & Belanja / Home & Shopping
+        { cat: { id: "Rumah & Belanja", en: "Home & Shopping" }, article: "die", word: "Wohnung", plural: "die Wohnungen", meaning: { id: "apartemen / tempat tinggal", en: "apartment / flat" }, example: "Die Wohnung hat drei Zimmer.", exTr: { id: "Apartemen ini memiliki tiga kamar.", en: "The apartment has three rooms." } },
+        { cat: { id: "Rumah & Belanja", en: "Home & Shopping" }, article: "das", word: "Zimmer", plural: "die Zimmer", meaning: { id: "kamar / ruangan", en: "room" }, example: "Das Zimmer ist groß.", exTr: { id: "Kamarnya besar.", en: "The room is big." } },
+        { cat: { id: "Rumah & Belanja", en: "Home & Shopping" }, article: "der", word: "Tisch", plural: "die Tische", meaning: { id: "meja", en: "table" }, example: "Die Fotos liegen auf dem Tisch.", exTr: { id: "Foto-foto itu tergeletak di atas meja.", en: "The photos are lying on the table." } },
+        { cat: { id: "Rumah & Belanja", en: "Home & Shopping" }, article: "der", word: "Schlüssel", plural: "die Schlüssel", meaning: { id: "kunci", en: "key" }, example: "Ich habe die Schlüssel in der Tasche.", exTr: { id: "Saya menyimpan kunci di dalam tas.", en: "I have the keys in my bag." } },
+        { cat: { id: "Rumah & Belanja", en: "Home & Shopping" }, article: "das", word: "Geld", plural: "-", meaning: { id: "uang", en: "money" }, example: "Hast du noch Geld?", exTr: { id: "Apakah kamu masih punya uang?", en: "Do you still have money?" } },
+        { cat: { id: "Rumah & Belanja", en: "Home & Shopping" }, article: "der", word: "Preis", plural: "die Preise", meaning: { id: "harga", en: "price" }, example: "Die Preise sind hoch.", exTr: { id: "Harganya mahal.", en: "The prices are high." } },
+
+        // Sekolah & Kerja / School & Work
+        { cat: { id: "Sekolah & Kerja", en: "School & Work" }, article: "die", word: "Schule", plural: "die Schulen", meaning: { id: "sekolah", en: "school" }, example: "Meine Tochter geht schon in die Schule.", exTr: { id: "Putri saya sudah bersekolah.", en: "My daughter already goes to school." } },
+        { cat: { id: "Sekolah & Kerja", en: "School & Work" }, article: "der", word: "Lehrer", plural: "die Lehrer", meaning: { id: "guru", en: "teacher" }, example: "Unsere Deutschlehrerin heißt Frau Müller.", exTr: { id: "Guru bahasa Jerman kami bernama Ibu Müller.", en: "Our German teacher is named Mrs. Müller." } },
+        { cat: { id: "Sekolah & Kerja", en: "School & Work" }, article: "die", word: "Arbeit", plural: "die Arbeiten", meaning: { id: "pekerjaan", en: "work / job" }, example: "Mein Bruder sucht Arbeit.", exTr: { id: "Saudara laki-laki saya sedang mencari pekerjaan.", en: "My brother is looking for work." } },
+        { cat: { id: "Sekolah & Kerja", en: "School & Work" }, article: "der", word: "Termin", plural: "die Termine", meaning: { id: "janji temu / jadwal", en: "appointment" }, example: "Am besten machen wir sofort einen Termin.", exTr: { id: "Sebaiknya kita segera membuat janji temu.", en: "It's best if we make an appointment right away." } },
+        { cat: { id: "Sekolah & Kerja", en: "School & Work" }, article: "die", word: "Prüfung", plural: "die Prüfungen", meaning: { id: "ujian", en: "exam / test" }, example: "Die Prüfung ist am Montag um 8.00 Uhr.", exTr: { id: "Ujiannya hari Senin pukul 08.00.", en: "The exam is on Monday at 8:00 AM." } },
+        { cat: { id: "Sekolah & Kerja", en: "School & Work" }, article: "die", word: "Zeit", plural: "-", meaning: { id: "waktu", en: "time" }, example: "Ich habe heute keine Zeit.", exTr: { id: "Saya tidak punya waktu hari ini.", en: "I have no time today." } },
+
+        // Kata Kerja & Tanya / Verbs & Question Words
+        { cat: { id: "Kata Kerja & Tanya", en: "Verbs & Question Words" }, article: "verb", word: "lernen", plural: "ich lerne / er lernt", meaning: { id: "belajar", en: "to learn / study" }, example: "Wir lernen Deutsch.", exTr: { id: "Kami belajar bahasa Jerman.", en: "We are learning German." } },
+        { cat: { id: "Kata Kerja & Tanya", en: "Verbs & Question Words" }, article: "verb", word: "wohnen", plural: "ich wohne / er wohnt", meaning: { id: "tinggal", en: "to live / reside" }, example: "Ich wohne in München.", exTr: { id: "Saya tinggal di München.", en: "I live in Munich." } },
+        { cat: { id: "Kata Kerja & Tanya", en: "Verbs & Question Words" }, article: "verb", word: "kaufen", plural: "ich kaufe / er kauft", meaning: { id: "membeli", en: "to buy" }, example: "Tim kauft sich ein neues Auto.", exTr: { id: "Tim membeli mobil baru.", en: "Tim is buying himself a new car." } },
+        { cat: { id: "Kata Kerja & Tanya", en: "Verbs & Question Words" }, article: "verb", word: "sprechen", plural: "ich spreche / er spricht", meaning: { id: "berbicara", en: "to speak" }, example: "Welche Sprachen sprichst du?", exTr: { id: "Bahasa apa saja yang kamu kuasai?", en: "Which languages do you speak?" } },
+        { cat: { id: "Kata Kerja & Tanya", en: "Verbs & Question Words" }, article: "verb", word: "arbeiten", plural: "ich arbeite / er arbeitet", meaning: { id: "bekerja", en: "to work" }, example: "Wo arbeiten Sie?", exTr: { id: "Di mana Anda bekerja?", en: "Where do you work?" } },
+        { cat: { id: "Kata Kerja & Tanya", en: "Verbs & Question Words" }, article: "verb", word: "Wo / Woher / Wohin", plural: "W-Fragen (Ort)", meaning: { id: "Di mana / Dari mana / Ke mana", en: "Where / Where from / Where to" }, example: "Woher kommen Sie? – Aus Frankreich.", exTr: { id: "Dari mana asal Anda? – Dari Prancis.", en: "Where are you from? – From France." } },
+        { cat: { id: "Kata Kerja & Tanya", en: "Verbs & Question Words" }, article: "verb", word: "Wann / Warum", plural: "W-Fragen (Zeit/Grund)", meaning: { id: "Kapan / Mengapa", en: "When / Why" }, example: "Wann sind Sie geboren?", exTr: { id: "Kapan Anda lahir?", en: "When were you born?" } },
+        { cat: { id: "Kata Kerja & Tanya", en: "Verbs & Question Words" }, article: "verb", word: "Wie viel", plural: "W-Fragen (Menge/Preis)", meaning: { id: "Berapa banyak / Berapa harga", en: "How much / How many" }, example: "Wie viel kostet das? – 10 Euro.", exTr: { id: "Berapa harganya? – 10 Euro.", en: "How much does that cost? – 10 Euros." } }
+      ]
+    };
+
+    // ==================== LOGIKA APLIKASI ====================
+    (function () {
+      const STORAGE_KEY = "deutsch_a1_single_index_v3";
+      let state = loadState();
+      let currentLang = state.lang || "id";
+      let currentTheme = state.theme || "light";
+      let speechRate = 0.95;
+
+      // Stage 4 persistent filter state across language toggles
+      let vocabCatIndex = 0; // 0 = All
+      let vocabSearchQuery = "";
+      let vocabHideMeaning = false;
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (saved && Array.isArray(saved.completedStages)) {
+            return {
+              completedStages: saved.completedStages.filter((n) => n >= 1 && n <= 4),
+              lang: saved.lang === "en" ? "en" : "id",
+              theme: saved.theme === "dark" ? "dark" : "light"
+            };
+          }
+        } catch (e) {}
+        return { completedStages: [], lang: "id", theme: "light" };
+      }
+
+      function saveState() {
+        state.lang = currentLang;
+        state.theme = currentTheme;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        updateProgressUI();
+      }
+
+      function t() {
+        return UI_TEXT[currentLang];
+      }
+
+      function applyTheme(theme) {
+        currentTheme = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", currentTheme);
+        document.querySelectorAll(".theme-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.theme === currentTheme);
+        });
+        saveState();
+      }
+
+      // Custom Non-Blocking Toast Helper
+      let toastTimer = null;
+      function showToast(message, isConfirm, onConfirm) {
+        const banner = document.getElementById("toast-banner");
+        const msgEl = document.getElementById("toast-msg");
+        const yesBtn = document.getElementById("toast-confirm-btn");
+        const noBtn = document.getElementById("toast-cancel-btn");
+
+        if (toastTimer) clearTimeout(toastTimer);
+        msgEl.textContent = message;
+
+        if (isConfirm) {
+          yesBtn.style.display = "inline-flex";
+          noBtn.style.display = "inline-flex";
+          yesBtn.textContent = currentLang === "id" ? "Ya" : "Yes";
+          noBtn.textContent = currentLang === "id" ? "Batal" : "Cancel";
+
+          yesBtn.onclick = () => {
+            banner.classList.remove("show");
+            if (onConfirm) onConfirm();
+          };
+          noBtn.onclick = () => {
+            banner.classList.remove("show");
+          };
+        } else {
+          yesBtn.style.display = "none";
+          noBtn.style.display = "none";
+          toastTimer = setTimeout(() => {
+            banner.classList.remove("show");
+          }, 3200);
+        }
+
+        banner.classList.add("show");
+      }
+
+      // Web Speech API (Audio Pelafalan Jerman)
+      function normalizeGermanSpeechText(text) {
+        const trimmed = String(text || "").trim();
+        // Hindari pengiriman huruf kapital tunggal agar TTS Jerman tidak mengucapkan "Großbuchstabe"
+        if (/^[A-ZÄÖÜ]$/.test(trimmed)) {
+          return trimmed.toLowerCase();
+        }
+        if (trimmed === "ß") {
+          return "Eszett";
+        }
+        return trimmed;
+      }
+
+      function speakGerman(text, onEndCallback) {
+        if (!("speechSynthesis" in window)) {
+          showToast(t().speechNotSupported, false);
+          if (onEndCallback) onEndCallback();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const cleanText = normalizeGermanSpeechText(text);
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = "de-DE";
+        utterance.rate = speechRate;
+
+        const voices = window.speechSynthesis.getVoices();
+        const deVoice = voices.find((v) => v.lang.toLowerCase().startsWith("de"));
+        if (deVoice) utterance.voice = deVoice;
+
+        if (onEndCallback) {
+          utterance.onend = onEndCallback;
+          utterance.onerror = onEndCallback;
+        }
+        window.speechSynthesis.speak(utterance);
+      }
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+
+      function switchStage(targetStage) {
+        const tabs = document.querySelectorAll(".stage-tab");
+        const panels = document.querySelectorAll(".stage-panel");
+        tabs.forEach((tb) => tb.classList.toggle("active", tb.dataset.stage === String(targetStage)));
+        panels.forEach((p) => p.classList.toggle("active", p.id === `stage-${targetStage}`));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Apply Language across entire application
+      function applyLanguage(lang) {
+        currentLang = lang;
+        saveState();
+
+        const ui = t();
+        document.documentElement.lang = lang;
+        document.title = ui.docTitle;
+
+        // Active button toggle
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+
+        // Header & Nav
+        document.getElementById("header-title").textContent = ui.headerTitle;
+        document.getElementById("header-subtitle").textContent = ui.headerSubtitle;
+        document.getElementById("theme-label").textContent = ui.themeLabel;
+        document.getElementById("theme-light-btn").textContent = ui.themeLight;
+        document.getElementById("theme-dark-btn").textContent = ui.themeDark;
+        document.getElementById("lang-label").textContent = ui.langLabel;
+        document.getElementById("speed-label").textContent = ui.speedLabel;
+        document.getElementById("speed-normal").textContent = ui.speedNormal;
+        document.getElementById("speed-slow").textContent = ui.speedSlow;
+
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById(`nav-stage-${i}`).textContent = ui.navStages[i - 1];
+        }
+
+        // Stage 1 Static Texts
+        document.getElementById("s1-badge").textContent = ui.s1Badge;
+        document.getElementById("s1-title").textContent = ui.s1Title;
+        document.getElementById("s1-desc").textContent = ui.s1Desc;
+        document.getElementById("s1-card1-title").textContent = ui.s1Card1Title;
+        document.getElementById("s1-card2-title").textContent = ui.s1Card2Title;
+        document.getElementById("s1-th1").textContent = ui.s1Th1;
+        document.getElementById("s1-th2").textContent = ui.s1Th2;
+        document.getElementById("s1-th3").textContent = ui.s1Th3;
+        document.getElementById("s1-card3-title").textContent = ui.s1Card3Title;
+        document.getElementById("s1-card3-desc").textContent = ui.s1Card3Desc;
+        document.getElementById("spell-input").placeholder = ui.spellPlaceholder;
+        document.getElementById("spell-btn").textContent = ui.spellBtn;
+        document.getElementById("s1-next").textContent = ui.s1Next;
+
+        // Stage 2 Static Texts
+        document.getElementById("s2-badge").textContent = ui.s2Badge;
+        document.getElementById("s2-title").textContent = ui.s2Title;
+        document.getElementById("s2-desc").innerHTML = ui.s2Desc;
+        document.getElementById("s2-sub-num").textContent = ui.s2SubNum;
+        document.getElementById("s2-sub-cal").textContent = ui.s2SubCal;
+        document.getElementById("s2-sub-col").textContent = ui.s2SubCol;
+        document.getElementById("s2-gen-title").textContent = ui.s2GenTitle;
+        document.getElementById("s2-gen-desc").innerHTML = ui.s2GenDesc;
+        document.getElementById("number-speak-btn").textContent = ui.numSpeakBtn;
+        document.getElementById("number-random-btn").textContent = ui.numRandBtn;
+        document.getElementById("s2-numlist-title").textContent = ui.s2NumListTitle;
+        document.getElementById("s2-days-title").textContent = ui.s2DaysTitle;
+        document.getElementById("s2-daytimes-title").textContent = ui.s2DaytimesTitle;
+        document.getElementById("s2-clock-title").textContent = ui.s2ClockTitle;
+        document.getElementById("s2-clock-note").innerHTML = ui.s2ClockNote;
+        document.getElementById("s2-months-title").textContent = ui.s2MonthsTitle;
+        document.getElementById("s2-colors-title").textContent = ui.s2ColorsTitle;
+        document.getElementById("s2-dir-title").textContent = ui.s2DirTitle;
+        document.getElementById("s2-next").textContent = ui.s2Next;
+
+        // Stage 3 Static Texts
+        document.getElementById("s3-badge").textContent = ui.s3Badge;
+        document.getElementById("s3-title").textContent = ui.s3Title;
+        document.getElementById("s3-desc").innerHTML = ui.s3Desc;
+        document.getElementById("s3-culture").innerHTML = ui.s3Culture;
+        document.getElementById("s3-dlg-title").textContent = ui.s3DlgTitle;
+        document.getElementById("play-all-dialogue").textContent = ui.playAllDlg;
+        document.getElementById("s3-dlg-desc").innerHTML = ui.s3DlgDesc;
+        document.getElementById("s3-next").textContent = ui.s3Next;
+
+        // Stage 4 Static Texts
+        document.getElementById("s4-badge").textContent = ui.s4Badge;
+        document.getElementById("s4-title").textContent = ui.s4Title;
+        document.getElementById("s4-desc").textContent = ui.s4Desc;
+        document.getElementById("s4-leg-der").innerHTML = ui.s4LegDer;
+        document.getElementById("s4-leg-die").innerHTML = ui.s4LegDie;
+        document.getElementById("s4-leg-das").innerHTML = ui.s4LegDas;
+        document.getElementById("s4-grammar1").innerHTML = ui.s4Grammar1;
+        document.getElementById("s4-grammar2").innerHTML = ui.s4Grammar2;
+        document.getElementById("toggle-hide-meaning").textContent = vocabHideMeaning ? ui.showMeaning : ui.hideMeaning;
+        document.getElementById("vocab-search").placeholder = ui.vocabSearchPlaceholder;
+
+        // Footer
+        document.getElementById("footer-text").innerHTML = ui.footerText;
+        document.getElementById("reset-progress-btn").textContent = ui.resetBtn;
+
+        // Re-render dynamic sections
+        updateProgressUI();
+        renderStage1();
+        renderStage2();
+        renderStage3();
+        renderStage4();
+      }
+
+      function initNavigation() {
+        document.querySelectorAll(".theme-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.dataset.theme !== currentTheme) {
+              applyTheme(btn.dataset.theme);
+            }
+          });
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.dataset.lang !== currentLang) {
+              applyLanguage(btn.dataset.lang);
+            }
+          });
+        });
+
+        document.querySelectorAll(".stage-tab").forEach((tab) => {
+          tab.addEventListener("click", () => switchStage(tab.dataset.stage));
+        });
+
+        document.querySelectorAll(".go-stage-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchStage(btn.dataset.goto));
+        });
+
+        document.querySelectorAll(".speed-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            speechRate = parseFloat(btn.dataset.rate);
+          });
+        });
+
+        document.querySelectorAll(".btn-complete").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const stageNum = parseInt(btn.dataset.complete, 10);
+            if (state.completedStages.includes(stageNum)) {
+              state.completedStages = state.completedStages.filter((n) => n !== stageNum);
+            } else {
+              state.completedStages.push(stageNum);
+            }
+            saveState();
+          });
+        });
+
+        document.getElementById("reset-progress-btn").addEventListener("click", () => {
+          showToast(t().resetConfirmMsg, true, () => {
+            state = { completedStages: [], lang: currentLang, theme: currentTheme };
+            saveState();
+          });
+        });
+
+        // Stage 1 Speller listener (bind once)
+        const spellInput = document.getElementById("spell-input");
+        const spellBtn = document.getElementById("spell-btn");
+        const spellOutput = document.getElementById("spell-output");
+        const letterNameMap = {};
+        A1_DATA.alphabet.forEach((a) => {
+          const ch = a.letter[0].toUpperCase();
+          letterNameMap[ch] = a.name;
+        });
+
+        spellBtn.addEventListener("click", () => {
+          const raw = spellInput.value.trim().toUpperCase();
+          if (!raw) {
+            spellOutput.textContent = t().spellEmpty;
+            return;
+          }
+          const chars = raw.split("").filter((c) => /[A-ZÄÖÜß]/.test(c));
+          const spelled = chars.map((c) => `${c} (${letterNameMap[c] || c})`).join("  •  ");
+          spellOutput.textContent = spelled;
+          const spokenTokens = chars.map((c) => (c === "ß" ? "Eszett" : c.toLowerCase()));
+          speakGerman(spokenTokens.join(", "));
+        });
+
+        // Stage 2 Subtabs & Number Generator listeners (bind once)
+        document.querySelectorAll("#stage2-subtabs .subtab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#stage2-subtabs .subtab").forEach((b) => b.classList.remove("active"));
+            document.querySelectorAll("#stage-2 .subpanel").forEach((p) => p.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(`sub-${btn.dataset.sub}`).classList.add("active");
+          });
+        });
+
+        const numInput = document.getElementById("number-input");
+        const numOutput = document.getElementById("number-word-output");
+        const numBtn = document.getElementById("number-speak-btn");
+        const numRandBtn = document.getElementById("number-random-btn");
+
+        function updateNumberBox(shouldSpeak) {
+          let val = parseInt(numInput.value, 10);
+          if (isNaN(val) || val < 0) val = 0;
+          if (val > 999) val = 999;
+          numInput.value = val;
+          const word = numberToGerman(val);
+          numOutput.textContent = `${val} = ${word}`;
+          if (shouldSpeak) speakGerman(word);
+        }
+
+        numInput.addEventListener("input", () => updateNumberBox(false));
+        numBtn.addEventListener("click", () => updateNumberBox(true));
+        numRandBtn.addEventListener("click", () => {
+          numInput.value = Math.floor(Math.random() * 100) + 1;
+          updateNumberBox(true);
+        });
+
+        // Stage 3 Play All Dialogue listener (bind once)
+        document.getElementById("play-all-dialogue").addEventListener("click", () => {
+          let i = 0;
+          function nextLine() {
+            document.querySelectorAll(".dialogue-item").forEach((el) => el.classList.remove("speaking"));
+            if (i >= A1_DATA.dialogue.length) return;
+            const row = document.getElementById(`dlg-row-${i}`);
+            if (row) row.classList.add("speaking");
+            const text = A1_DATA.dialogue[i].de;
+            i++;
+            speakGerman(text, nextLine);
+          }
+          nextLine();
+        });
+
+        // Stage 4 Search & Hide Meaning listeners (bind once)
+        const searchInput = document.getElementById("vocab-search");
+        const hideBtn = document.getElementById("toggle-hide-meaning");
+
+        searchInput.addEventListener("input", (e) => {
+          vocabSearchQuery = e.target.value;
+          drawVocabCards();
+        });
+
+        hideBtn.addEventListener("click", () => {
+          vocabHideMeaning = !vocabHideMeaning;
+          hideBtn.textContent = vocabHideMeaning ? t().showMeaning : t().hideMeaning;
+          drawVocabCards();
+        });
+      }
+
+      function updateProgressUI() {
+        const ui = t();
+        const count = state.completedStages.length;
+        document.getElementById("overall-progress").innerHTML =
+          `${ui.progressPrefix} <strong>${count}/4 ${ui.stageUnit}</strong>`;
+
+        document.querySelectorAll(".stage-tab").forEach((tab) => {
+          const s = parseInt(tab.dataset.stage, 10);
+          tab.classList.toggle("done", state.completedStages.includes(s));
+        });
+
+        document.querySelectorAll(".btn-complete").forEach((btn) => {
+          const s = parseInt(btn.dataset.complete, 10);
+          const isDone = state.completedStages.includes(s);
+          btn.classList.toggle("completed", isDone);
+          btn.textContent = isDone ? ui.markedDone : ui.markDone(s);
+        });
+      }
+
+      // ==================== TAHAP 1 ====================
+      function renderStage1() {
+        const grid = document.getElementById("alphabet-grid");
+        grid.innerHTML = A1_DATA.alphabet
+          .map((item) => {
+            const rawChar = item.letter.split(" ")[0];
+            const speakLetter = rawChar === "ß" ? "Eszett" : rawChar.toLowerCase();
+            const examplesHtml = item.examples
+              .map(
+                (ex) => `
+                <button type="button" class="ex-chip" data-speak="${ex.word}" title="${ex.word} (${ex.tr[currentLang]})">
+                  <span><strong>${ex.word}</strong> <span style="color:var(--muted-soft);">(${ex.tr[currentLang]})</span></span>
+                  <span class="ex-tag ${ex.kind}">${ex.tag[currentLang]} 🔊</span>
+                </button>
+              `
+              )
+              .join("");
+
+            return `
+              <div class="letter-card ${item.special ? "special" : ""}">
+                <div class="letter-top" data-speak="${speakLetter}" title="Klik untuk mendengar nama huruf / Click to hear letter name">
+                  <div class="letter-big">${item.letter}</div>
+                  <div class="letter-sound">/${item.name}/ 🔊</div>
+                </div>
+                <div class="letter-examples-list">
+                  ${examplesHtml}
+                </div>
+                <div class="letter-note">${item.note[currentLang]}</div>
+              </div>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll("[data-speak]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            e.stopPropagation();
+            speakGerman(el.dataset.speak);
+          });
+        });
+
+        const rulesBody = document.getElementById("pronunciation-rules");
+        rulesBody.innerHTML = A1_DATA.pronunciationRules
+          .map((r) => {
+            const pills = r.examples
+              .map(
+                (ex) =>
+                  `<button type="button" class="rule-pill-btn" data-speak="${ex.word}">🔊 ${ex.word} <span style="font-weight:400; color:var(--muted);">(${ex.tr[currentLang]})</span></button>`
+              )
+              .join("");
+            return `
+              <tr>
+                <td><strong>${r.combo}</strong></td>
+                <td>${r.sound[currentLang]}</td>
+                <td><div class="rule-example-pills">${pills}</div></td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        rulesBody.querySelectorAll(".rule-pill-btn").forEach((btn) => {
+          btn.addEventListener("click", () => speakGerman(btn.dataset.speak));
+        });
+      }
+
+      // ==================== TAHAP 2 ====================
+      function numberToGerman(n) {
+        const ones = [
+          "null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun",
+          "zehn", "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"
+        ];
+        const tens = ["", "", "zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"];
+
+        if (n < 20) return ones[n];
+        if (n < 100) {
+          const t = Math.floor(n / 10);
+          const o = n % 10;
+          if (o === 0) return tens[t];
+          const onePrefix = o === 1 ? "ein" : ones[o];
+          return `${onePrefix}und${tens[t]}`;
+        }
+        if (n < 1000) {
+          const h = Math.floor(n / 100);
+          const rem = n % 100;
+          const hPrefix = h === 1 ? "einhundert" : `${ones[h]}hundert`;
+          return rem === 0 ? hPrefix : `${hPrefix}${numberToGerman(rem)}`;
+        }
+        return "";
+      }
+
+      function renderStage2() {
+        const numGrid = document.getElementById("numbers-grid");
+        numGrid.innerHTML = A1_DATA.numbers
+          .map((item) => {
+            const label = typeof item.num === "object" ? item.num[currentLang] : item.num;
+            return `
+              <div class="mini-item" data-speak="${item.de}">
+                <span><strong>${label}</strong> — ${item.de}</span>
+                <span>🔊</span>
+              </div>
+            `;
+          })
+          .join("");
+
+        const daysList = document.getElementById("days-list");
+        daysList.innerHTML = A1_DATA.days
+          .map(
+            (d) => `
+            <div class="mini-item" data-speak="${d.de}">
+              <span><strong>${d.de}</strong> (${d.tr[currentLang]})</span>
+              <span>🔊</span>
+            </div>
+          `
+          )
+          .join("");
+
+        const daytimesList = document.getElementById("daytimes-list");
+        daytimesList.innerHTML = A1_DATA.daytimes
+          .map(
+            (tm) => `
+            <div class="mini-item" data-speak="${tm.de}">
+              <span><strong>${tm.de}</strong> — ${tm.tr[currentLang]}</span>
+              <span>🔊</span>
+            </div>
+          `
+          )
+          .join("");
+
+        const clockGrid = document.getElementById("clock-grid");
+        clockGrid.innerHTML = A1_DATA.clockTimes
+          .map(
+            (c) => `
+            <div class="mini-item" data-speak="${c.de}">
+              <div>
+                <div><strong>${c.time}</strong> = ${c.de}</div>
+                <div class="id-text" style="font-size:0.78rem;">${c.note[currentLang]}</div>
+              </div>
+              <span>🔊</span>
+            </div>
+          `
+          )
+          .join("");
+
+        const monthsGrid = document.getElementById("months-grid");
+        monthsGrid.innerHTML = A1_DATA.months
+          .map(
+            (m) => `
+            <div class="mini-item" data-speak="${m.de}">
+              <span><strong>${m.de}</strong> (${m.tr[currentLang]})</span>
+              <span>🔊</span>
+            </div>
+          `
+          )
+          .join("");
+
+        const colorsGrid = document.getElementById("colors-grid");
+        colorsGrid.innerHTML = A1_DATA.colors
+          .map(
+            (c) => `
+            <div class="color-card" data-speak="${c.de}">
+              <div class="color-swatch" style="background:${c.hex};"></div>
+              <div class="de-text">${c.de}</div>
+              <div class="id-text">${c.tr[currentLang]} 🔊</div>
+            </div>
+          `
+          )
+          .join("");
+
+        const dirGrid = document.getElementById("directions-grid");
+        dirGrid.innerHTML = A1_DATA.directions
+          .map(
+            (d) => `
+            <div class="mini-item" data-speak="${d.de}">
+              <span><strong>${d.de}</strong> (${d.tr[currentLang]})</span>
+              <span>🔊</span>
+            </div>
+          `
+          )
+          .join("");
+
+        document.querySelectorAll("#stage-2 [data-speak]").forEach((el) => {
+          el.addEventListener("click", () => speakGerman(el.dataset.speak));
+        });
+      }
+
+      // ==================== TAHAP 3 ====================
+      function renderStage3() {
+        const ui = t();
+        const container = document.getElementById("phrases-container");
+        container.innerHTML = A1_DATA.phraseGroups
+          .map(
+            (grp) => `
+            <div class="card-block">
+              <h3>${grp.title[currentLang]}</h3>
+              ${grp.items
+                .map(
+                  (p) => `
+                <div class="phrase-row">
+                  <div>
+                    <div class="de-text">${p.de} <span class="tag-register">${p.reg[currentLang]}</span></div>
+                    <div class="id-text">${p.tr[currentLang]}</div>
+                  </div>
+                  <button type="button" class="speak-btn" data-speak="${p.de}">${ui.listenBtn}</button>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+          )
+          .join("");
+
+        const dialogueList = document.getElementById("dialogue-list");
+        dialogueList.innerHTML = A1_DATA.dialogue
+          .map(
+            (line, idx) => `
+            <div class="dialogue-item" id="dlg-row-${idx}">
+              <div>
+                <div class="de-text">[${line.speaker}] ${line.de}</div>
+                <div class="id-text">${line.tr[currentLang]}</div>
+              </div>
+              <button type="button" class="speak-btn" data-speak="${line.de}">${ui.listenBtn}</button>
+            </div>
+          `
+          )
+          .join("");
+
+        document.querySelectorAll("#stage-3 .speak-btn").forEach((btn) => {
+          btn.addEventListener("click", () => speakGerman(btn.dataset.speak));
+        });
+      }
+
+      // ==================== TAHAP 4 ====================
+      function getVocabCategories() {
+        const uniqueIdCats = [...new Set(A1_DATA.vocabulary.map((v) => v.cat.id))];
+        return [
+          { id: "ALL", label: t().allCat },
+          ...uniqueIdCats.map((idCat) => {
+            const sample = A1_DATA.vocabulary.find((v) => v.cat.id === idCat);
+            return { id: idCat, label: sample.cat[currentLang] };
+          })
+        ];
+      }
+
+      function drawVocabCards() {
+        const ui = t();
+        const categories = getVocabCategories();
+        const activeCatObj = categories[vocabCatIndex] || categories[0];
+        const grid = document.getElementById("vocab-grid");
+
+        const filtered = A1_DATA.vocabulary.filter((item) => {
+          const matchCat = activeCatObj.id === "ALL" || item.cat.id === activeCatObj.id;
+          const q = vocabSearchQuery.toLowerCase();
+          const matchText =
+            !q ||
+            item.word.toLowerCase().includes(q) ||
+            item.meaning.id.toLowerCase().includes(q) ||
+            item.meaning.en.toLowerCase().includes(q) ||
+            item.example.toLowerCase().includes(q);
+          return matchCat && matchText;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<p class="id-text">${ui.noVocabMatch}</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((v) => {
+            const isNoun = ["der", "die", "das"].includes(v.article);
+            const titleText = isNoun ? `${v.article} ${v.word}` : v.word;
+            const cardClass = isNoun ? v.article : "";
+            return `
+              <div class="vocab-card ${cardClass}">
+                <div>
+                  <div class="vocab-head">
+                    <div>
+                      <div class="vocab-word">${titleText}</div>
+                      <div class="vocab-plural">${isNoun ? `${ui.pluralPrefix} ${v.plural}` : v.plural}</div>
+                    </div>
+                    <button type="button" class="speak-btn" data-speak="${titleText}">${ui.wordBtn}</button>
+                  </div>
+                  <div class="vocab-meaning ${vocabHideMeaning ? "blurred" : ""}" title="${ui.peekTitle}">
+                    ${ui.meaningPrefix} ${v.meaning[currentLang]}
+                  </div>
+                </div>
+                <div class="vocab-example">
+                  <div>
+                    <div><strong>${v.example}</strong></div>
+                    <div class="id-text ${vocabHideMeaning ? "blurred" : ""}">${v.exTr[currentLang]}</div>
+                  </div>
+                  <button type="button" class="speak-btn" data-speak="${v.example}">🔊</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll(".speak-btn").forEach((btn) => {
+          btn.addEventListener("click", () => speakGerman(btn.dataset.speak));
+        });
+
+        grid.querySelectorAll(".blurred").forEach((el) => {
+          el.addEventListener("click", () => el.classList.toggle("blurred"));
+        });
+      }
+
+      function renderStage4() {
+        const categories = getVocabCategories();
+        const filterBox = document.getElementById("vocab-filters");
+
+        filterBox.innerHTML = categories
+          .map(
+            (cat, idx) =>
+              `<button type="button" class="filter-btn ${idx === vocabCatIndex ? "active" : ""}" data-idx="${idx}">${cat.label}</button>`
+          )
+          .join("");
+
+        filterBox.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            filterBox.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            vocabCatIndex = parseInt(btn.dataset.idx, 10);
+            drawVocabCards();
+          });
+        });
+
+        drawVocabCards();
+      }
+
+      // Inisialisasi Awal
+      initNavigation();
+      applyTheme(currentTheme);
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
