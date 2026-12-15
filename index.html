@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abjad &amp; Pelafalan Bahasa Jerman</title>
+  <title>Alfabet - Tata Bahasa</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -1009,6 +1009,55 @@
       gap: 8px;
     }
 
+    /* Tahap 5: Possessivartikel */
+    .poss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .poss-card { margin-bottom: 0; padding: 14px; }
+    .poss-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .poss-pronoun {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .poss-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-top: 6px;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+    }
+    .poss-row:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .poss-art {
+      min-width: 38px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+    .poss-art.der { color: var(--der-color); background: var(--der-bg); }
+    .poss-art.die { color: var(--die-color); background: var(--die-bg); }
+    .poss-art.das { color: var(--das-color); background: var(--das-bg); }
+    .poss-phrase { flex: 1; }
+    .poss-phrase .id-text { display: block; font-size: 0.8rem; }
+
     .next-stage-bar {
       display: flex;
       justify-content: flex-end;
@@ -1071,8 +1120,8 @@
           <span style="background:#ffce00;"></span>
         </div>
         <div>
-          <h1 id="header-title">Abjad &amp; Pelafalan Bahasa Jerman</h1>
-          <p class="subtitle" id="header-subtitle">Kurikulum Bertahap (Tahap 1 – 4)</p>
+          <h1 id="header-title">Alfabet - Tata Bahasa</h1>
+          <p class="subtitle" id="header-subtitle">Tahap 1 – 5</p>
         </div>
       </div>
 
@@ -1105,7 +1154,7 @@
 
         <!-- Progres -->
         <div class="progress-pill" id="overall-progress">
-          Progres: <strong>0/4 Tahap</strong>
+          Progres: <strong>0/5 Tahap</strong>
         </div>
       </div>
     </div>
@@ -1129,6 +1178,10 @@
         <span class="step-num">4</span>
         <span class="step-label" id="nav-stage-4">Kosakata &amp; Kalimat</span>
       </button>
+      <button class="stage-tab" data-stage="5">
+        <span class="step-num">5</span>
+        <span class="step-label" id="nav-stage-5">Kata Ganti Milik</span>
+      </button>
     </div>
   </nav>
 
@@ -1137,7 +1190,7 @@
     <section id="stage-1" class="stage-panel active">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s1-badge">Tahap 1 dari 4 • Fondasi Pelafalan</span>
+          <span class="badge" id="s1-badge">Tahap 1 dari 5 • Fondasi Pelafalan</span>
           <h2 id="s1-title">Das Alphabet &amp; Aussprache (Abjad &amp; Cara Baca)</h2>
           <p id="s1-desc">
             Bahasa Jerman memiliki 26 huruf standar ditambah 3 huruf Umlaut (<strong>Ä, Ö, Ü</strong>) dan Eszett (<strong>ß</strong>). Klik nama huruf atau contoh kata untuk mendengarkan bunyi panjang vs. pendeknya.
@@ -1186,10 +1239,10 @@
     <section id="stage-2" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s2-badge">Tahap 2 dari 4 • Wortgruppen Dasar A1</span>
+          <span class="badge" id="s2-badge">Tahap 2 dari 5 • Wortgruppen Dasar A1</span>
           <h2 id="s2-title">Zahlen, Zeit &amp; Farben (Angka, Waktu &amp; Warna)</h2>
           <p id="s2-desc">
-            Disusun dari kelompok kata wajib <em>Goethe-Zertifikat A1 (Start Deutsch 1)</em>: angka, hari, bulan, cara membaca jam, dan warna.
+            Disusun dari kelompok kata dasar A1: angka, hari, bulan, cara membaca jam, dan warna.
           </p>
         </div>
         <button type="button" class="btn-complete" data-complete="2">✓ Tandai Tahap 2 Selesai</button>
@@ -1263,7 +1316,7 @@
     <section id="stage-3" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s3-badge">Tahap 3 dari 4 • Komunikasi Pertama</span>
+          <span class="badge" id="s3-badge">Tahap 3 dari 5 • Komunikasi Pertama</span>
           <h2 id="s3-title">Begrüßung &amp; Sich Vorstellen (Sapaan &amp; Perkenalan)</h2>
           <p id="s3-desc">
             Kuasai sapaan, ungkapan sopan santun, dan cara memperkenalkan diri dalam situasi formal (<strong>Sie</strong>) maupun santai (<strong>du</strong>).
@@ -1283,7 +1336,7 @@
           <h3 style="margin:0;" id="s3-dlg-title">Simulasi Dialog Perkenalan Diri (Sich vorstellen)</h3>
           <button type="button" class="btn-primary" id="play-all-dialogue">▶ Putar Seluruh Dialog</button>
         </div>
-        <p style="margin-bottom:12px;" id="s3-dlg-desc">Latihan percakapan standar ujian berbicara <em>Start Deutsch 1</em>:</p>
+        <p style="margin-bottom:12px;" id="s3-dlg-desc">Latihan percakapan standar ujian berbicara A1:</p>
         <div class="dialogue-list" id="dialogue-list"></div>
       </div>
 
@@ -1296,7 +1349,7 @@
     <section id="stage-4" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s4-badge">Tahap 4 dari 4 • Wortschatz &amp; Satzbau A1</span>
+          <span class="badge" id="s4-badge">Tahap 4 dari 5 • Wortschatz &amp; Satzbau A1</span>
           <h2 id="s4-title">Kosakata Inti &amp; Struktur Kalimat Dasar A1</h2>
           <p id="s4-desc">
             Setiap kata benda bahasa Jerman memiliki gender (artikel). Hafalkan kata benda bersama warna artikelnya sejak hari pertama!
@@ -1334,13 +1387,33 @@
       </div>
 
       <div class="vocab-grid" id="vocab-grid"></div>
+
+      <div class="next-stage-bar" style="margin-top:20px;">
+        <button type="button" class="btn-primary go-stage-btn" data-goto="5" id="s4-next">Lanjut ke Tahap 5: Kata Ganti Milik →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAHAP 5: POSSESSIVARTIKEL (NOMINATIV) ==================== -->
+    <section id="stage-5" class="stage-panel">
+      <div class="stage-intro">
+        <div>
+          <span class="badge" id="s5-badge">Tahap 5 dari 5 • Grammatik A1</span>
+          <h2 id="s5-title">Possessivartikel im Nominativ (Kata Ganti Milik)</h2>
+          <p id="s5-desc"></p>
+        </div>
+        <button type="button" class="btn-complete" data-complete="5">✓ Tandai Tahap 5 Selesai</button>
+      </div>
+
+      <div class="info-banner" id="s5-rule"></div>
+      <div class="poss-grid" id="poss-grid"></div>
+      <div class="card-block highlight-box" id="s5-tip"></div>
     </section>
   </main>
 
   <footer class="app-footer">
     <div class="container">
       <p id="footer-text">
-        Materi disusun berdasarkan kurikulum resmi <strong>Goethe-Zertifikat A1: Start Deutsch 1</strong>. Menggunakan Web Speech API (<code>de-DE</code>) untuk audio otomatis.
+        Menggunakan Web Speech API (<code>de-DE</code>) untuk audio otomatis.
       </p>
       <button type="button" class="reset-link" id="reset-progress-btn">Reset Progres Belajar</button>
     </div>
@@ -1358,9 +1431,9 @@
     const UI_TEXT = {
       id: {
         backToPortal: "← Halaman Awal",
-        docTitle: "Abjad & Pelafalan Bahasa Jerman",
-        headerTitle: "Abjad & Pelafalan Bahasa Jerman",
-        headerSubtitle: "Kurikulum Bertahap (Tahap 1 – 4)",
+        docTitle: "Alfabet - Tata Bahasa",
+        headerTitle: "Alfabet - Tata Bahasa",
+        headerSubtitle: "Tahap 1 – 5",
         themeLabel: "Tema:",
         themeLight: "☀️ Terang",
         themeDark: "🌙 Gelap",
@@ -1374,13 +1447,14 @@
           "Abjad & Baca",
           "Angka & Waktu",
           "Sapaan & Kenalan",
-          "Kosakata & Kalimat"
+          "Kosakata & Kalimat",
+          "Kata Ganti Milik"
         ],
         markDone: (n) => `✓ Tandai Tahap ${n} Selesai`,
         markedDone: "✓ Tahap Selesai",
 
         // Stage 1
-        s1Badge: "Tahap 1 dari 4 • Fondasi Pelafalan",
+        s1Badge: "Tahap 1 dari 5 • Fondasi Pelafalan",
         s1Title: "Das Alphabet & Aussprache (Abjad & Cara Baca)",
         s1Desc: "Bahasa Jerman memiliki 26 huruf standar ditambah 3 huruf Umlaut (Ä, Ö, Ü) dan Eszett (ß). Klik nama huruf atau contoh kata untuk mendengarkan bunyi panjang vs. pendeknya.",
         s1Card1Title: "1. Ke-30 Huruf Bahasa Jerman (A – Z, Ä, Ö, Ü, ß) & Contoh Kata",
@@ -1397,9 +1471,9 @@
         s1Next: "Lanjut ke Tahap 2: Angka & Waktu →",
 
         // Stage 2
-        s2Badge: "Tahap 2 dari 4 • Wortgruppen Dasar A1",
+        s2Badge: "Tahap 2 dari 5 • Wortgruppen Dasar A1",
         s2Title: "Zahlen, Zeit & Farben (Angka, Waktu & Warna)",
-        s2Desc: "Disusun dari kelompok kata wajib <em>Goethe-Zertifikat A1 (Start Deutsch 1)</em>: angka, hari, bulan, cara membaca jam, dan warna.",
+        s2Desc: "Disusun dari kelompok kata dasar A1: angka, hari, bulan, cara membaca jam, dan warna.",
         s2SubNum: "Angka (Zahlen)",
         s2SubCal: "Hari, Bulan & Jam",
         s2SubCol: "Warna & Arah",
@@ -1418,17 +1492,17 @@
         s2Next: "Lanjut ke Tahap 3: Sapaan & Kenalan →",
 
         // Stage 3
-        s3Badge: "Tahap 3 dari 4 • Komunikasi Pertama",
+        s3Badge: "Tahap 3 dari 5 • Komunikasi Pertama",
         s3Title: "Begrüßung & Sich Vorstellen (Sapaan & Perkenalan)",
         s3Desc: "Kuasai sapaan, ungkapan sopan santun, dan cara memperkenalkan diri dalam situasi formal (<strong>Sie</strong>) maupun santai (<strong>du</strong>).",
         s3Culture: "<strong>💡 Tips Budaya Jerman (Sie vs. du):</strong> Gunakan <strong>Sie</strong> (Anda) untuk orang yang baru dikenal, guru/dosen, atau situasi resmi. Gunakan <strong>du</strong> (kamu) untuk teman sebaya, anak-anak, atau keluarga.",
         s3DlgTitle: "Simulasi Dialog Perkenalan Diri (Sich vorstellen)",
         playAllDlg: "▶ Putar Seluruh Dialog",
-        s3DlgDesc: "Latihan percakapan standar ujian berbicara <em>Start Deutsch 1</em>:",
+        s3DlgDesc: "Latihan percakapan standar ujian berbicara A1:",
         s3Next: "Lanjut ke Tahap 4: Kosakata & Kalimat →",
 
         // Stage 4
-        s4Badge: "Tahap 4 dari 4 • Wortschatz & Satzbau A1",
+        s4Badge: "Tahap 4 dari 5 • Wortschatz & Satzbau A1",
         s4Title: "Kosakata Inti & Struktur Kalimat Dasar A1",
         s4Desc: "Setiap kata benda bahasa Jerman memiliki gender (artikel). Hafalkan kata benda bersama warna artikelnya sejak hari pertama!",
         s4LegDer: "🔵 <strong>der</strong> = Maskulin",
@@ -1437,6 +1511,12 @@
         s4Grammar1: "<strong>📐 Rumus Kalimat Pernyataan (Verb Posisi 2):</strong><br />Kata kerja utama selalu menempati <strong>posisi ke-2</strong>:<br />• <em>Ich <strong>lerne</strong> heute Deutsch.</em> (Saya belajar bahasa Jerman hari ini.)<br />• <em>Heute <strong>lerne</strong> ich Deutsch.</em> (Hari ini saya belajar bahasa Jerman.)",
         s4Grammar2: "<strong>❓ Rumus Kalimat Tanya (W-Fragen & Ja/Nein):</strong><br />• <em><strong>Woher</strong> kommen Sie?</em> (Kata tanya di posisi 1, kata kerja posisi 2)<br />• <em><strong>Kommen</strong> Sie aus Indonesien?</em> (Tanpa kata tanya: kata kerja di posisi 1)",
         allCat: "Semua",
+        s4Next: "Lanjut ke Tahap 5: Kata Ganti Milik →",
+        s5Badge: "Tahap 5 dari 5 • Grammatik A1",
+        s5Title: "Possessivartikel im Nominativ (Kata Ganti Milik)",
+        s5Desc: "Cara mengatakan \"milik saya, kamu, dia\" dan seterusnya pada subjek kalimat (Nominativ). Klik baris untuk mendengarkan.",
+        s5Rule: "<strong>📐 Rumus akhiran:</strong> <strong>der</strong> → tanpa akhiran (mein Bruder) • <strong>die</strong> → <strong>-e</strong> (meine Schwester) • <strong>das</strong> → tanpa akhiran (mein Buch)",
+        s5Tip: "<strong>💡 Perhatikan:</strong> euer + -e → <strong>eure</strong> (huruf e di tengah hilang). Bentuk jamak selalu memakai -e: <strong>meine Bücher</strong> (buku-buku saya).",
         hideMeaning: "👁️ Sembunyikan Arti",
         showMeaning: "👁️ Tampilkan Arti",
         vocabSearchPlaceholder: "Cari kata Jerman / Indonesia...",
@@ -1447,7 +1527,7 @@
         peekTitle: "Klik untuk mengintip arti",
 
         // Footer & Toast
-        footerText: "Materi disusun berdasarkan kurikulum resmi <strong>Goethe-Zertifikat A1: Start Deutsch 1</strong>. Menggunakan Web Speech API (<code>de-DE</code>) untuk audio otomatis.",
+        footerText: "Menggunakan Web Speech API (<code>de-DE</code>) untuk audio otomatis.",
         resetBtn: "Reset Progres Belajar",
         resetConfirmMsg: "Reset semua progres belajar?",
         speechNotSupported: "Browser Anda belum mendukung fitur suara otomatis."
@@ -1455,9 +1535,9 @@
 
       en: {
         backToPortal: "← Home Portal",
-        docTitle: "German Alphabet & Pronunciation",
-        headerTitle: "German Alphabet & Pronunciation",
-        headerSubtitle: "Step-by-Step Curriculum (Stages 1 – 4)",
+        docTitle: "Alphabet - Grammar",
+        headerTitle: "Alphabet - Grammar",
+        headerSubtitle: "Stages 1 – 5",
         themeLabel: "Theme:",
         themeLight: "☀️ Light",
         themeDark: "🌙 Dark",
@@ -1471,13 +1551,14 @@
           "Alphabet & Reading",
           "Numbers & Time",
           "Greetings & Intro",
-          "Vocabulary & Sentences"
+          "Vocabulary & Sentences",
+          "Possessives"
         ],
         markDone: (n) => `✓ Mark Stage ${n} Complete`,
         markedDone: "✓ Stage Completed",
 
         // Stage 1
-        s1Badge: "Stage 1 of 4 • Pronunciation Foundation",
+        s1Badge: "Stage 1 of 5 • Pronunciation Foundation",
         s1Title: "Das Alphabet & Aussprache (Alphabet & Pronunciation)",
         s1Desc: "German has 26 standard letters plus 3 Umlauts (Ä, Ö, Ü) and Eszett (ß). Click any letter header or example word to hear long vs. short vowel sounds.",
         s1Card1Title: "1. All 30 German Letters (A – Z, Ä, Ö, Ü, ß) & Example Words",
@@ -1494,9 +1575,9 @@
         s1Next: "Next to Stage 2: Numbers & Time →",
 
         // Stage 2
-        s2Badge: "Stage 2 of 4 • Basic A1 Word Groups",
+        s2Badge: "Stage 2 of 5 • Basic A1 Word Groups",
         s2Title: "Zahlen, Zeit & Farben (Numbers, Time & Colors)",
-        s2Desc: "Curated from the mandatory <em>Goethe-Zertifikat A1 (Start Deutsch 1)</em> word groups: numbers, days, months, telling time, and colors.",
+        s2Desc: "Curated from basic A1 word groups: numbers, days, months, telling time, and colors.",
         s2SubNum: "Numbers (Zahlen)",
         s2SubCal: "Days, Months & Time",
         s2SubCol: "Colors & Directions",
@@ -1515,17 +1596,17 @@
         s2Next: "Next to Stage 3: Greetings & Intro →",
 
         // Stage 3
-        s3Badge: "Stage 3 of 4 • First Communication",
+        s3Badge: "Stage 3 of 5 • First Communication",
         s3Title: "Begrüßung & Sich Vorstellen (Greetings & Introduction)",
         s3Desc: "Master greetings, polite expressions, and introducing yourself in both formal (<strong>Sie</strong>) and casual (<strong>du</strong>) situations.",
         s3Culture: "<strong>💡 German Cultural Tip (Sie vs. du):</strong> Use <strong>Sie</strong> (formal 'you') for strangers, teachers, or official settings. Use <strong>du</strong> (informal 'you') for friends, peers, children, or family.",
         s3DlgTitle: "Self-Introduction Dialogue Simulation (Sich vorstellen)",
         playAllDlg: "▶ Play Full Dialogue",
-        s3DlgDesc: "Standard conversation practice for the <em>Start Deutsch 1</em> speaking exam:",
+        s3DlgDesc: "Standard conversation practice for the A1 speaking exam:",
         s3Next: "Next to Stage 4: Vocabulary & Sentences →",
 
         // Stage 4
-        s4Badge: "Stage 4 of 4 • A1 Vocabulary & Sentence Structure",
+        s4Badge: "Stage 4 of 5 • A1 Vocabulary & Sentence Structure",
         s4Title: "Core Vocabulary & Basic Sentence Structure (A1)",
         s4Desc: "Every German noun has a grammatical gender (article). Memorize nouns together with their color-coded articles from day one!",
         s4LegDer: "🔵 <strong>der</strong> = Masculine",
@@ -1534,6 +1615,12 @@
         s4Grammar1: "<strong>📐 Statement Sentence Rule (Verb in Position 2):</strong><br />The main conjugated verb always takes the <strong>2nd position</strong>:<br />• <em>Ich <strong>lerne</strong> heute Deutsch.</em> (I am learning German today.)<br />• <em>Heute <strong>lerne</strong> ich Deutsch.</em> (Today I am learning German.)",
         s4Grammar2: "<strong>❓ Question Sentence Rule (W-Fragen & Yes/No):</strong><br />• <em><strong>Woher</strong> kommen Sie?</em> (Question word in pos. 1, verb in pos. 2)<br />• <em><strong>Kommen</strong> Sie aus Indonesien?</em> (Yes/No question: verb in pos. 1)",
         allCat: "All",
+        s4Next: "Next to Stage 5: Possessives →",
+        s5Badge: "Stage 5 of 5 • A1 Grammar",
+        s5Title: "Possessivartikel im Nominativ (Possessive Articles)",
+        s5Desc: "How to say my, your, his, her and so on for the subject of a sentence (nominative case). Click a row to listen.",
+        s5Rule: "<strong>📐 Ending rule:</strong> <strong>der</strong> → no ending (mein Bruder) • <strong>die</strong> → <strong>-e</strong> (meine Schwester) • <strong>das</strong> → no ending (mein Buch)",
+        s5Tip: "<strong>💡 Watch out:</strong> euer + -e → <strong>eure</strong> (the middle e drops). Plurals always take -e: <strong>meine Bücher</strong> (my books).",
         hideMeaning: "👁️ Hide Meaning",
         showMeaning: "👁️ Show Meaning",
         vocabSearchPlaceholder: "Search German / English word...",
@@ -1544,7 +1631,7 @@
         peekTitle: "Click to peek at meaning",
 
         // Footer & Toast
-        footerText: "Curriculum aligned with the official <strong>Goethe-Zertifikat A1: Start Deutsch 1</strong>. Uses Web Speech API (<code>de-DE</code>) for automatic German audio.",
+        footerText: "Uses Web Speech API (<code>de-DE</code>) for automatic German audio.",
         resetBtn: "Reset Learning Progress",
         resetConfirmMsg: "Reset all learning progress?",
         speechNotSupported: "Your browser does not support automatic text-to-speech."
@@ -2146,6 +2233,18 @@
         { speaker: "B", de: "Vielen Dank!", tr: { id: "Terima kasih banyak!", en: "Thank you very much!" } }
       ],
 
+      possessives: [
+        { pron: "ich", label: { id: "saya", en: "I" }, base: "mein", fem: "meine", own: { id: "saya", en: "my" } },
+        { pron: "du", label: { id: "kamu", en: "you" }, base: "dein", fem: "deine", own: { id: "kamu", en: "your" } },
+        { pron: "er", label: { id: "dia (laki-laki)", en: "he" }, base: "sein", fem: "seine", own: { id: "dia (lk.)", en: "his" } },
+        { pron: "sie", label: { id: "dia (perempuan)", en: "she" }, base: "ihr", fem: "ihre", own: { id: "dia (pr.)", en: "her" } },
+        { pron: "es", label: { id: "ia (netral)", en: "it" }, base: "sein", fem: "seine", own: { id: "-nya (netral)", en: "its" } },
+        { pron: "wir", label: { id: "kami / kita", en: "we" }, base: "unser", fem: "unsere", own: { id: "kami", en: "our" } },
+        { pron: "ihr", label: { id: "kalian", en: "you (plural)" }, base: "euer", fem: "eure", own: { id: "kalian", en: "your" } },
+        { pron: "sie", label: { id: "mereka", en: "they" }, base: "ihr", fem: "ihre", own: { id: "mereka", en: "their" } },
+        { pron: "Sie", label: { id: "Anda (formal)", en: "you (formal)" }, base: "Ihr", fem: "Ihre", own: { id: "Anda", en: "your" } }
+      ],
+
       vocabulary: [
         // Keluarga & Orang / Family & People
         { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "der", word: "Mann", plural: "die Männer", meaning: { id: "pria / suami", en: "man / husband" }, example: "Mein Mann arbeitet bei der Polizei.", exTr: { id: "Suami saya bekerja di kepolisian.", en: "My husband works for the police." } },
@@ -2223,7 +2322,7 @@
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
           if (saved && Array.isArray(saved.completedStages)) {
             return {
-              completedStages: saved.completedStages.filter((n) => n >= 1 && n <= 4),
+              completedStages: saved.completedStages.filter((n) => n >= 1 && n <= 5),
               lang: saved.lang === "en" ? "en" : "id",
               theme: saved.theme === "dark" ? "dark" : "light"
             };
@@ -2362,7 +2461,7 @@
         document.getElementById("speed-normal").textContent = ui.speedNormal;
         document.getElementById("speed-slow").textContent = ui.speedSlow;
 
-        for (let i = 1; i <= 4; i++) {
+        for (let i = 1; i <= 5; i++) {
           document.getElementById(`nav-stage-${i}`).textContent = ui.navStages[i - 1];
         }
 
@@ -2424,6 +2523,14 @@
         document.getElementById("toggle-hide-meaning").textContent = vocabHideMeaning ? ui.showMeaning : ui.hideMeaning;
         document.getElementById("vocab-search").placeholder = ui.vocabSearchPlaceholder;
 
+        // Stage 5 Static Texts
+        document.getElementById("s4-next").textContent = ui.s4Next;
+        document.getElementById("s5-badge").textContent = ui.s5Badge;
+        document.getElementById("s5-title").textContent = ui.s5Title;
+        document.getElementById("s5-desc").textContent = ui.s5Desc;
+        document.getElementById("s5-rule").innerHTML = ui.s5Rule;
+        document.getElementById("s5-tip").innerHTML = ui.s5Tip;
+
         // Footer
         document.getElementById("footer-text").innerHTML = ui.footerText;
         document.getElementById("reset-progress-btn").textContent = ui.resetBtn;
@@ -2434,6 +2541,7 @@
         renderStage2();
         renderStage3();
         renderStage4();
+        renderStage5();
       }
 
       function initNavigation() {
@@ -2578,7 +2686,7 @@
         const ui = t();
         const count = state.completedStages.length;
         document.getElementById("overall-progress").innerHTML =
-          `${ui.progressPrefix} <strong>${count}/4 ${ui.stageUnit}</strong>`;
+          `${ui.progressPrefix} <strong>${count}/5 ${ui.stageUnit}</strong>`;
 
         document.querySelectorAll(".stage-tab").forEach((tab) => {
           const s = parseInt(tab.dataset.stage, 10);
@@ -2920,6 +3028,44 @@
         });
 
         drawVocabCards();
+      }
+
+      // ==================== TAHAP 5 ====================
+      function renderStage5() {
+        const nouns = [
+          { art: "der", noun: "Bruder", id: "saudara laki-laki", en: "brother" },
+          { art: "die", noun: "Schwester", id: "saudara perempuan", en: "sister" },
+          { art: "das", noun: "Buch", id: "buku", en: "book" }
+        ];
+        const grid = document.getElementById("poss-grid");
+        grid.innerHTML = A1_DATA.possessives
+          .map((p) => {
+            const rows = nouns
+              .map((n) => {
+                const phrase = `${n.art === "die" ? p.fem : p.base} ${n.noun}`;
+                const meaning = currentLang === "id" ? `${n.id} ${p.own.id}` : `${p.own.en} ${n.en}`;
+                return `
+                  <button type="button" class="poss-row" data-speak="${phrase}">
+                    <span class="poss-art ${n.art}">${n.art}</span>
+                    <span class="poss-phrase"><strong>${phrase}</strong><span class="id-text">${meaning}</span></span>
+                    <span>🔊</span>
+                  </button>`;
+              })
+              .join("");
+            return `
+              <div class="card-block poss-card">
+                <div class="poss-head">
+                  <span class="poss-pronoun">${p.pron}</span>
+                  <span class="id-text">${p.label[currentLang]}</span>
+                </div>
+                ${rows}
+              </div>`;
+          })
+          .join("");
+
+        grid.querySelectorAll(".poss-row").forEach((btn) => {
+          btn.addEventListener("click", () => speakGerman(btn.dataset.speak));
+        });
       }
 
       // Inisialisasi Awal
