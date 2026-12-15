@@ -1058,6 +1058,22 @@
     .poss-phrase { flex: 1; }
     .poss-phrase .id-text { display: block; font-size: 0.8rem; }
 
+    /* Tahap 9: Quiz susun kalimat */
+    .q-status { display:flex; justify-content:space-between; color:var(--muted); font-size:0.88rem; }
+    .q-prompt { font-size:1.08rem; font-weight:700; margin:10px 0 14px; }
+    .q-answer, .q-bank { display:flex; flex-wrap:wrap; gap:8px; min-height:56px; padding:10px; border-radius:10px; }
+    .q-answer { border:2px dashed var(--border-strong); margin-bottom:12px; }
+    .q-bank { justify-content:center; }
+    .q-word { background:var(--surface-alt); color:var(--text); border:1px solid var(--border-strong); border-bottom-width:3px;
+      border-radius:10px; padding:8px 14px; font:inherit; font-weight:600; cursor:pointer; }
+    .q-word:hover { border-color:var(--primary); }
+    .q-word:disabled { cursor:default; }
+    .q-word.used { visibility:hidden; }
+    .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .q-feedback { margin-top:14px; padding:12px; border-radius:10px; font-weight:600; }
+    .q-feedback.ok { background:var(--success-bg); color:var(--success); }
+    .q-feedback.no { background:var(--danger-bg); color:var(--danger); }
+
     .next-stage-bar {
       display: flex;
       justify-content: flex-end;
@@ -1121,7 +1137,7 @@
         </div>
         <div>
           <h1 id="header-title">Alfabet - Tata Bahasa</h1>
-          <p class="subtitle" id="header-subtitle">Tahap 1 – 8</p>
+          <p class="subtitle" id="header-subtitle">Tahap 1 – 9</p>
         </div>
       </div>
 
@@ -1154,7 +1170,7 @@
 
         <!-- Progres -->
         <div class="progress-pill" id="overall-progress">
-          Progres: <strong>0/8 Tahap</strong>
+          Progres: <strong>0/9 Tahap</strong>
         </div>
       </div>
     </div>
@@ -1194,6 +1210,10 @@
         <span class="step-num">8</span>
         <span class="step-label" id="nav-stage-8">Modal & Verba Pisah</span>
       </button>
+      <button class="stage-tab" data-stage="9">
+        <span class="step-num">9</span>
+        <span class="step-label" id="nav-stage-9">Quiz Kalimat</span>
+      </button>
     </div>
   </nav>
 
@@ -1202,7 +1222,7 @@
     <section id="stage-1" class="stage-panel active">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s1-badge">Tahap 1 dari 8 • Fondasi Pelafalan</span>
+          <span class="badge" id="s1-badge">Tahap 1 dari 9 • Fondasi Pelafalan</span>
           <h2 id="s1-title">Das Alphabet &amp; Aussprache (Abjad &amp; Cara Baca)</h2>
           <p id="s1-desc">
             Bahasa Jerman memiliki 26 huruf standar ditambah 3 huruf Umlaut (<strong>Ä, Ö, Ü</strong>) dan Eszett (<strong>ß</strong>). Klik nama huruf atau contoh kata untuk mendengarkan bunyi panjang vs. pendeknya.
@@ -1251,7 +1271,7 @@
     <section id="stage-2" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s2-badge">Tahap 2 dari 8 • Wortgruppen Dasar A1</span>
+          <span class="badge" id="s2-badge">Tahap 2 dari 9 • Wortgruppen Dasar A1</span>
           <h2 id="s2-title">Zahlen, Zeit &amp; Farben (Angka, Waktu &amp; Warna)</h2>
           <p id="s2-desc">
             Disusun dari kelompok kata dasar A1: angka, hari, bulan, cara membaca jam, dan warna.
@@ -1328,7 +1348,7 @@
     <section id="stage-3" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s3-badge">Tahap 3 dari 8 • Komunikasi Pertama</span>
+          <span class="badge" id="s3-badge">Tahap 3 dari 9 • Komunikasi Pertama</span>
           <h2 id="s3-title">Begrüßung &amp; Sich Vorstellen (Sapaan &amp; Perkenalan)</h2>
           <p id="s3-desc">
             Kuasai sapaan, ungkapan sopan santun, dan cara memperkenalkan diri dalam situasi formal (<strong>Sie</strong>) maupun santai (<strong>du</strong>).
@@ -1361,7 +1381,7 @@
     <section id="stage-4" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s4-badge">Tahap 4 dari 8 • Wortschatz &amp; Satzbau A1</span>
+          <span class="badge" id="s4-badge">Tahap 4 dari 9 • Wortschatz &amp; Satzbau A1</span>
           <h2 id="s4-title">Kosakata Inti &amp; Struktur Kalimat Dasar A1</h2>
           <p id="s4-desc">
             Setiap kata benda bahasa Jerman memiliki gender (artikel). Hafalkan kata benda bersama warna artikelnya sejak hari pertama!
@@ -1424,7 +1444,7 @@
     <section id="stage-6" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s5-badge">Tahap 6 dari 8 • Grammatik A1</span>
+          <span class="badge" id="s5-badge">Tahap 6 dari 9 • Grammatik A1</span>
           <h2 id="s5-title">Possessivartikel im Nominativ (Kata Ganti Milik)</h2>
           <p id="s5-desc"></p>
         </div>
@@ -1464,6 +1484,22 @@
         <button type="button" class="btn-complete" data-complete="8"></button>
       </div>
       <div class="poss-grid" id="g8-grid"></div>
+      <div class="next-stage-bar">
+        <button type="button" class="btn-primary go-stage-btn" data-goto="9" id="next-8"></button>
+      </div>
+    </section>
+
+    <section id="stage-9" class="stage-panel">
+      <div class="stage-intro">
+        <div>
+          <span class="badge" id="q-badge"></span>
+          <h2 id="q-heading"></h2>
+          <p id="q-desc"></p>
+        </div>
+        <button type="button" class="btn-complete" data-complete="9"></button>
+      </div>
+      <div class="filter-pills" id="q-topics" style="margin-bottom:16px;"></div>
+      <div class="card-block" id="q-box" aria-live="polite"></div>
     </section>
   </main>
 
@@ -1490,7 +1526,7 @@
         backToPortal: "← Halaman Awal",
         docTitle: "Alfabet - Tata Bahasa",
         headerTitle: "Alfabet - Tata Bahasa",
-        headerSubtitle: "Tahap 1 – 8",
+        headerSubtitle: "Tahap 1 – 9",
         themeLabel: "Tema:",
         themeLight: "☀️ Terang",
         themeDark: "🌙 Gelap",
@@ -1508,13 +1544,14 @@
           "Kata Ganti & Kerja",
           "Kata Ganti Milik",
           "Artikel & Negasi",
-          "Modal & Verba Pisah"
+          "Modal & Verba Pisah",
+          "Quiz Kalimat"
         ],
         markDone: (n) => `✓ Tandai Tahap ${n} Selesai`,
         markedDone: "✓ Tahap Selesai",
 
         // Stage 1
-        s1Badge: "Tahap 1 dari 8 • Fondasi Pelafalan",
+        s1Badge: "Tahap 1 dari 9 • Fondasi Pelafalan",
         s1Title: "Das Alphabet & Aussprache (Abjad & Cara Baca)",
         s1Desc: "Bahasa Jerman memiliki 26 huruf standar ditambah 3 huruf Umlaut (Ä, Ö, Ü) dan Eszett (ß). Klik nama huruf atau contoh kata untuk mendengarkan bunyi panjang vs. pendeknya.",
         s1Card1Title: "1. Ke-30 Huruf Bahasa Jerman (A – Z, Ä, Ö, Ü, ß) & Contoh Kata",
@@ -1531,7 +1568,7 @@
         s1Next: "Lanjut ke Tahap 2: Angka & Waktu →",
 
         // Stage 2
-        s2Badge: "Tahap 2 dari 8 • Wortgruppen Dasar A1",
+        s2Badge: "Tahap 2 dari 9 • Wortgruppen Dasar A1",
         s2Title: "Zahlen, Zeit & Farben (Angka, Waktu & Warna)",
         s2Desc: "Disusun dari kelompok kata dasar A1: angka, hari, bulan, cara membaca jam, dan warna.",
         s2SubNum: "Angka (Zahlen)",
@@ -1552,7 +1589,7 @@
         s2Next: "Lanjut ke Tahap 3: Sapaan & Kenalan →",
 
         // Stage 3
-        s3Badge: "Tahap 3 dari 8 • Komunikasi Pertama",
+        s3Badge: "Tahap 3 dari 9 • Komunikasi Pertama",
         s3Title: "Begrüßung & Sich Vorstellen (Sapaan & Perkenalan)",
         s3Desc: "Kuasai sapaan, ungkapan sopan santun, dan cara memperkenalkan diri dalam situasi formal (<strong>Sie</strong>) maupun santai (<strong>du</strong>).",
         s3Culture: "<strong>💡 Tips Budaya Jerman (Sie vs. du):</strong> Gunakan <strong>Sie</strong> (Anda) untuk orang yang baru dikenal, guru/dosen, atau situasi resmi. Gunakan <strong>du</strong> (kamu) untuk teman sebaya, anak-anak, atau keluarga.",
@@ -1562,7 +1599,7 @@
         s3Next: "Lanjut ke Tahap 4: Kosakata & Kalimat →",
 
         // Stage 4
-        s4Badge: "Tahap 4 dari 8 • Wortschatz & Satzbau A1",
+        s4Badge: "Tahap 4 dari 9 • Wortschatz & Satzbau A1",
         s4Title: "Kosakata Inti & Struktur Kalimat Dasar A1",
         s4Desc: "Setiap kata benda bahasa Jerman memiliki gender (artikel). Hafalkan kata benda bersama warna artikelnya sejak hari pertama!",
         s4LegDer: "🔵 <strong>der</strong> = Maskulin",
@@ -1572,7 +1609,7 @@
         s4Grammar2: "<strong>❓ Rumus Kalimat Tanya (W-Fragen & Ja/Nein):</strong><br />• <em><strong>Woher</strong> kommen Sie?</em> (Kata tanya di posisi 1, kata kerja posisi 2)<br />• <em><strong>Kommen</strong> Sie aus Indonesien?</em> (Tanpa kata tanya: kata kerja di posisi 1)",
         allCat: "Semua",
         s4Next: "Lanjut ke Tahap 5: Kata Ganti & Kata Kerja →",
-        s5Badge: "Tahap 6 dari 8 • Grammatik A1",
+        s5Badge: "Tahap 6 dari 9 • Grammatik A1",
         s5Title: "Possessivartikel im Nominativ (Kata Ganti Milik)",
         s5Desc: "Cara mengatakan \"milik saya, kamu, dia\" dan seterusnya pada subjek kalimat (Nominativ). Klik baris untuk mendengarkan.",
         s5Rule: "<strong>📐 Rumus akhiran:</strong> <strong>der</strong> → tanpa akhiran (mein Bruder) • <strong>die</strong> → <strong>-e</strong> (meine Schwester) • <strong>das</strong> → tanpa akhiran (mein Buch)",
@@ -1597,7 +1634,7 @@
         backToPortal: "← Home Portal",
         docTitle: "Alphabet - Grammar",
         headerTitle: "Alphabet - Grammar",
-        headerSubtitle: "Stages 1 – 8",
+        headerSubtitle: "Stages 1 – 9",
         themeLabel: "Theme:",
         themeLight: "☀️ Light",
         themeDark: "🌙 Dark",
@@ -1615,13 +1652,14 @@
           "Pronouns & Verbs",
           "Possessives",
           "Articles & Negation",
-          "Modal & Separable"
+          "Modal & Separable",
+          "Sentence Quiz"
         ],
         markDone: (n) => `✓ Mark Stage ${n} Complete`,
         markedDone: "✓ Stage Completed",
 
         // Stage 1
-        s1Badge: "Stage 1 of 8 • Pronunciation Foundation",
+        s1Badge: "Stage 1 of 9 • Pronunciation Foundation",
         s1Title: "Das Alphabet & Aussprache (Alphabet & Pronunciation)",
         s1Desc: "German has 26 standard letters plus 3 Umlauts (Ä, Ö, Ü) and Eszett (ß). Click any letter header or example word to hear long vs. short vowel sounds.",
         s1Card1Title: "1. All 30 German Letters (A – Z, Ä, Ö, Ü, ß) & Example Words",
@@ -1638,7 +1676,7 @@
         s1Next: "Next to Stage 2: Numbers & Time →",
 
         // Stage 2
-        s2Badge: "Stage 2 of 8 • Basic A1 Word Groups",
+        s2Badge: "Stage 2 of 9 • Basic A1 Word Groups",
         s2Title: "Zahlen, Zeit & Farben (Numbers, Time & Colors)",
         s2Desc: "Curated from basic A1 word groups: numbers, days, months, telling time, and colors.",
         s2SubNum: "Numbers (Zahlen)",
@@ -1659,7 +1697,7 @@
         s2Next: "Next to Stage 3: Greetings & Intro →",
 
         // Stage 3
-        s3Badge: "Stage 3 of 8 • First Communication",
+        s3Badge: "Stage 3 of 9 • First Communication",
         s3Title: "Begrüßung & Sich Vorstellen (Greetings & Introduction)",
         s3Desc: "Master greetings, polite expressions, and introducing yourself in both formal (<strong>Sie</strong>) and casual (<strong>du</strong>) situations.",
         s3Culture: "<strong>💡 German Cultural Tip (Sie vs. du):</strong> Use <strong>Sie</strong> (formal 'you') for strangers, teachers, or official settings. Use <strong>du</strong> (informal 'you') for friends, peers, children, or family.",
@@ -1669,7 +1707,7 @@
         s3Next: "Next to Stage 4: Vocabulary & Sentences →",
 
         // Stage 4
-        s4Badge: "Stage 4 of 8 • A1 Vocabulary & Sentence Structure",
+        s4Badge: "Stage 4 of 9 • A1 Vocabulary & Sentence Structure",
         s4Title: "Core Vocabulary & Basic Sentence Structure (A1)",
         s4Desc: "Every German noun has a grammatical gender (article). Memorize nouns together with their color-coded articles from day one!",
         s4LegDer: "🔵 <strong>der</strong> = Masculine",
@@ -1679,7 +1717,7 @@
         s4Grammar2: "<strong>❓ Question Sentence Rule (W-Fragen & Yes/No):</strong><br />• <em><strong>Woher</strong> kommen Sie?</em> (Question word in pos. 1, verb in pos. 2)<br />• <em><strong>Kommen</strong> Sie aus Indonesien?</em> (Yes/No question: verb in pos. 1)",
         allCat: "All",
         s4Next: "Next to Stage 5: Pronouns & Verbs →",
-        s5Badge: "Stage 6 of 8 • A1 Grammar",
+        s5Badge: "Stage 6 of 9 • A1 Grammar",
         s5Title: "Possessivartikel im Nominativ (Possessive Articles)",
         s5Desc: "How to say my, your, his, her and so on for the subject of a sentence (nominative case). Click a row to listen.",
         s5Rule: "<strong>📐 Ending rule:</strong> <strong>der</strong> → no ending (mein Bruder) • <strong>die</strong> → <strong>-e</strong> (meine Schwester) • <strong>das</strong> → no ending (mein Buch)",
@@ -2310,6 +2348,8 @@
 
       grammarStages: {"5": {"nav": ["Kata Ganti & Kerja", "Pronouns & Verbs"], "title": ["Pronomen & Verben (Kata Ganti Orang & Kata Kerja)", "Pronomen & Verben (Pronouns & Verbs)"], "desc": ["Kata ganti orang, sein, haben, dan konjugasi kata kerja bentuk sekarang (Präsens). Klik baris untuk mendengarkan.", "Personal pronouns, sein, haben and present tense conjugation. Click a row to listen."], "blocks": [{"title": {"id": "Kata Ganti Orang (Personalpronomen)", "en": "Personal Pronouns"}, "note": {"id": "Sie dengan huruf besar berarti Anda (formal).", "en": "Capitalised Sie is the formal you."}, "rows": [["ich", "saya", "I", ""], ["du", "kamu", "you (informal)", ""], ["er", "dia (laki-laki)", "he", ""], ["sie", "dia (perempuan)", "she", ""], ["es", "ia (netral)", "it", ""], ["wir", "kami / kita", "we", ""], ["ihr", "kalian", "you (plural)", ""], ["sie", "mereka", "they", ""], ["Sie", "Anda (formal)", "you (formal)", ""]]}, {"title": {"id": "sein (adalah / berada)", "en": "sein (to be)"}, "note": {"id": "Bentuknya tidak beraturan, hafalkan.", "en": "Irregular, learn it by heart."}, "rows": [["Ich bin müde.", "Saya lelah.", "I am tired.", "ich"], ["Du bist nett.", "Kamu ramah.", "You are nice.", "du"], ["Er ist Arzt.", "Dia dokter.", "He is a doctor.", "er/sie/es"], ["Wir sind hier.", "Kami di sini.", "We are here.", "wir"], ["Ihr seid Studenten.", "Kalian mahasiswa.", "You are students.", "ihr"], ["Sie sind aus Indonesien.", "Mereka dari Indonesia.", "They are from Indonesia.", "sie/Sie"]]}, {"title": {"id": "haben (punya)", "en": "haben (to have)"}, "note": {"id": "du hast, er hat: huruf b hilang.", "en": "du hast, er hat: the b drops."}, "rows": [["Ich habe Zeit.", "Saya punya waktu.", "I have time.", "ich"], ["Du hast Hunger.", "Kamu lapar.", "You are hungry.", "du"], ["Er hat Durst.", "Dia haus.", "He is thirsty.", "er/sie/es"], ["Wir haben ein Auto.", "Kami punya mobil.", "We have a car.", "wir"], ["Ihr habt Glück.", "Kalian beruntung.", "You are lucky.", "ihr"], ["Sie haben zwei Kinder.", "Mereka punya dua anak.", "They have two children.", "sie/Sie"]]}, {"title": {"id": "lernen (belajar): pola beraturan", "en": "lernen (to learn): regular pattern"}, "note": {"id": "Akhiran: -e, -st, -t, -en, -t, -en.", "en": "Endings: -e, -st, -t, -en, -t, -en."}, "rows": [["Ich lerne Deutsch.", "Saya belajar bahasa Jerman.", "I learn German.", "ich"], ["Du lernst Deutsch.", "Kamu belajar bahasa Jerman.", "You learn German.", "du"], ["Er lernt Deutsch.", "Dia belajar bahasa Jerman.", "He learns German.", "er/sie/es"], ["Wir lernen Deutsch.", "Kami belajar bahasa Jerman.", "We learn German.", "wir"], ["Ihr lernt Deutsch.", "Kalian belajar bahasa Jerman.", "You learn German.", "ihr"], ["Sie lernen Deutsch.", "Mereka belajar bahasa Jerman.", "They learn German.", "sie/Sie"]]}, {"title": {"id": "arbeiten (bekerja): sisipan e", "en": "arbeiten (to work): extra e"}, "note": {"id": "Kata dasar berakhiran t atau d mendapat e sebelum -st dan -t.", "en": "Stems ending in t or d add an e before -st and -t."}, "rows": [["Ich arbeite heute.", "Saya bekerja hari ini.", "I work today.", "ich"], ["Du arbeitest heute.", "Kamu bekerja hari ini.", "You work today.", "du"], ["Er arbeitet heute.", "Dia bekerja hari ini.", "He works today.", "er/sie/es"], ["Wir arbeiten heute.", "Kami bekerja hari ini.", "We work today.", "wir"], ["Ihr arbeitet heute.", "Kalian bekerja hari ini.", "You work today.", "ihr"], ["Sie arbeiten heute.", "Mereka bekerja hari ini.", "They work today.", "sie/Sie"]]}, {"title": {"id": "sprechen (berbicara): vokal berubah", "en": "sprechen (to speak): vowel change"}, "note": {"id": "e berubah jadi i pada du dan er/sie/es.", "en": "e changes to i for du and er/sie/es."}, "rows": [["Ich spreche Deutsch.", "Saya berbicara bahasa Jerman.", "I speak German.", "ich"], ["Du sprichst Deutsch.", "Kamu berbicara bahasa Jerman.", "You speak German.", "du"], ["Er spricht Deutsch.", "Dia berbicara bahasa Jerman.", "He speaks German.", "er/sie/es"], ["Wir sprechen Deutsch.", "Kami berbicara bahasa Jerman.", "We speak German.", "wir"], ["Ihr sprecht Deutsch.", "Kalian berbicara bahasa Jerman.", "You speak German.", "ihr"], ["Sie sprechen Deutsch.", "Mereka berbicara bahasa Jerman.", "They speak German.", "sie/Sie"]]}]}, "7": {"nav": ["Artikel & Negasi", "Articles & Negation"], "title": ["Artikel, Negation & Akkusativ", "Articles, Negation & Accusative"], "desc": ["ein/eine, kein, nicht, dan perubahan artikel pada objek langsung. Klik baris untuk mendengarkan.", "ein/eine, kein, nicht, and how articles change for direct objects. Click a row to listen."], "blocks": [{"title": {"id": "Artikel tak tentu: ein / eine", "en": "Indefinite articles: ein / eine"}, "note": {"id": "der → ein, die → eine, das → ein. Jamak tanpa artikel.", "en": "der → ein, die → eine, das → ein. No article in the plural."}, "rows": [["Das ist ein Tisch.", "Itu sebuah meja.", "That is a table.", "der"], ["Das ist eine Lampe.", "Itu sebuah lampu.", "That is a lamp.", "die"], ["Das ist ein Buch.", "Itu sebuah buku.", "That is a book.", "das"], ["Das sind Bücher.", "Itu buku-buku.", "Those are books.", "Pl."]]}, {"title": {"id": "Menyangkal kata benda: kein", "en": "Negating nouns: kein"}, "note": {"id": "Dipakai untuk kata benda dengan ein atau tanpa artikel.", "en": "Used for nouns with ein or without an article."}, "rows": [["Das ist kein Tisch.", "Itu bukan meja.", "That is not a table.", "der"], ["Das ist keine Lampe.", "Itu bukan lampu.", "That is not a lamp.", "die"], ["Das ist kein Buch.", "Itu bukan buku.", "That is not a book.", "das"], ["Das sind keine Bücher.", "Itu bukan buku.", "Those are not books.", "Pl."], ["Ich habe keine Zeit.", "Saya tidak punya waktu.", "I have no time.", "die"]]}, {"title": {"id": "Menyangkal dengan nicht", "en": "Negating with nicht"}, "note": {"id": "Untuk kata kerja, kata sifat, tempat, serta kata benda dengan der/die/das atau kata ganti milik.", "en": "For verbs, adjectives, places, and nouns with der/die/das or a possessive."}, "rows": [["Ich komme nicht.", "Saya tidak datang.", "I am not coming.", ""], ["Das ist nicht gut.", "Itu tidak bagus.", "That is not good.", ""], ["Ich wohne nicht in Berlin.", "Saya tidak tinggal di Berlin.", "I do not live in Berlin.", ""], ["Das ist nicht mein Bruder.", "Itu bukan saudara laki-laki saya.", "That is not my brother.", ""]]}, {"title": {"id": "Akkusativ (objek langsung)", "en": "Accusative (direct object)"}, "note": {"id": "Hanya maskulin yang berubah: der → den, ein → einen, kein → keinen, mein → meinen.", "en": "Only masculine changes: der → den, ein → einen, kein → keinen, mein → meinen."}, "rows": [["Ich habe einen Bruder.", "Saya punya seorang saudara laki-laki.", "I have a brother.", "der"], ["Ich habe eine Schwester.", "Saya punya seorang saudara perempuan.", "I have a sister.", "die"], ["Ich habe ein Buch.", "Saya punya sebuah buku.", "I have a book.", "das"], ["Ich kaufe den Apfel.", "Saya membeli apel itu.", "I am buying the apple.", "der"], ["Er hat keinen Hund.", "Dia tidak punya anjing.", "He has no dog.", "der"], ["Ich suche meinen Schlüssel.", "Saya mencari kunci saya.", "I am looking for my key.", "der"]]}]}, "8": {"nav": ["Modal & Verba Pisah", "Modal & Separable"], "title": ["Modalverben & Trennbare Verben", "Modal & Separable Verbs"], "desc": ["Kata kerja modal ada di posisi ke-2, kata kerja utama di akhir kalimat. Klik baris untuk mendengarkan.", "The modal verb takes position 2 and the main verb goes to the end. Click a row to listen."], "blocks": [{"title": {"id": "können (bisa)", "en": "können (can)"}, "note": {"id": "ich kann, du kannst, er kann, wir können, ihr könnt, sie können", "en": "ich kann, du kannst, er kann, wir können, ihr könnt, sie können"}, "rows": [["Ich kann Deutsch sprechen.", "Saya bisa berbicara bahasa Jerman.", "I can speak German.", ""], ["Kannst du schwimmen?", "Apakah kamu bisa berenang?", "Can you swim?", ""]]}, {"title": {"id": "müssen (harus)", "en": "müssen (must)"}, "note": {"id": "ich muss, du musst, er muss, wir müssen, ihr müsst, sie müssen", "en": "ich muss, du musst, er muss, wir müssen, ihr müsst, sie müssen"}, "rows": [["Ich muss heute arbeiten.", "Saya harus bekerja hari ini.", "I have to work today.", ""], ["Wir müssen jetzt gehen.", "Kita harus pergi sekarang.", "We have to go now.", ""]]}, {"title": {"id": "wollen (mau)", "en": "wollen (to want)"}, "note": {"id": "ich will, du willst, er will, wir wollen, ihr wollt, sie wollen", "en": "ich will, du willst, er will, wir wollen, ihr wollt, sie wollen"}, "rows": [["Ich will Deutsch lernen.", "Saya mau belajar bahasa Jerman.", "I want to learn German.", ""], ["Er will ein Auto kaufen.", "Dia mau membeli mobil.", "He wants to buy a car.", ""]]}, {"title": {"id": "dürfen (boleh)", "en": "dürfen (may)"}, "note": {"id": "ich darf, du darfst, er darf, wir dürfen, ihr dürft, sie dürfen", "en": "ich darf, du darfst, er darf, wir dürfen, ihr dürft, sie dürfen"}, "rows": [["Darf ich hier parken?", "Bolehkah saya parkir di sini?", "May I park here?", ""], ["Du darfst hier nicht rauchen.", "Kamu tidak boleh merokok di sini.", "You may not smoke here.", ""]]}, {"title": {"id": "sollen (sebaiknya / disuruh)", "en": "sollen (should)"}, "note": {"id": "ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen", "en": "ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen"}, "rows": [["Ich soll viel Wasser trinken.", "Saya disarankan minum banyak air.", "I am supposed to drink lots of water.", ""], ["Soll ich das Fenster öffnen?", "Perlu saya buka jendelanya?", "Should I open the window?", ""]]}, {"title": {"id": "möchten (ingin (sopan))", "en": "möchten (would like)"}, "note": {"id": "ich möchte, du möchtest, er möchte, wir möchten, ihr möchtet, sie möchten", "en": "ich möchte, du möchtest, er möchte, wir möchten, ihr möchtet, sie möchten"}, "rows": [["Ich möchte einen Kaffee.", "Saya ingin segelas kopi.", "I would like a coffee.", ""], ["Wir möchten nach Berlin fahren.", "Kami ingin pergi ke Berlin.", "We would like to go to Berlin.", ""]]}, {"title": {"id": "Trennbare Verben (kata kerja terpisah)", "en": "Separable verbs"}, "note": {"id": "Awalan pindah ke akhir kalimat. Dengan modal verb, kata kerjanya tetap utuh.", "en": "The prefix moves to the end. With a modal verb, the verb stays whole."}, "rows": [["Ich stehe um sechs Uhr auf.", "Saya bangun jam enam.", "I get up at six.", "aufstehen"], ["Er kauft im Supermarkt ein.", "Dia berbelanja di supermarket.", "He shops at the supermarket.", "einkaufen"], ["Ich rufe dich morgen an.", "Saya akan meneleponmu besok.", "I will call you tomorrow.", "anrufen"], ["Der Kurs fängt um neun Uhr an.", "Kursusnya mulai jam sembilan.", "The course starts at nine.", "anfangen"], ["Wir sehen am Abend fern.", "Kami menonton TV di malam hari.", "We watch TV in the evening.", "fernsehen"], ["Kommst du mit?", "Apakah kamu ikut?", "Are you coming along?", "mitkommen"], ["Ich muss früh aufstehen.", "Saya harus bangun pagi.", "I have to get up early.", "aufstehen"]]}]}},
 
+      quizTopics: [{"title": {"id": "Perkenalan & Keluarga", "en": "Introductions & Family"}, "items": [["Ich heiße Andi.", "Nama saya Andi.", "My name is Andi.", []], ["Wie heißen Sie?", "Siapa nama Anda?", "What is your name?", []], ["Woher kommst du?", "Kamu berasal dari mana?", "Where are you from?", []], ["Ich komme aus Indonesien.", "Saya berasal dari Indonesia.", "I come from Indonesia.", []], ["Ich wohne in Jakarta.", "Saya tinggal di Jakarta.", "I live in Jakarta.", []], ["Wo wohnen Sie?", "Anda tinggal di mana?", "Where do you live?", []], ["Mein Vater ist Arzt.", "Ayah saya dokter.", "My father is a doctor.", []], ["Meine Mutter ist sehr nett.", "Ibu saya sangat ramah.", "My mother is very nice.", []], ["Ich habe einen Bruder.", "Saya punya seorang saudara laki-laki.", "I have a brother.", []], ["Sie hat zwei Kinder.", "Dia (pr.) punya dua anak.", "She has two children.", []], ["Das ist meine Schwester.", "Itu saudara perempuan saya.", "That is my sister.", []], ["Wie alt bist du?", "Berapa umurmu?", "How old are you?", []], ["Ich bin dreißig Jahre alt.", "Umur saya 30 tahun.", "I am thirty years old.", []], ["Unsere Familie ist groß.", "Keluarga kami besar.", "Our family is big.", []], ["Er ist mein Freund.", "Dia teman saya.", "He is my friend.", []], ["Hast du Kinder?", "Apakah kamu punya anak?", "Do you have children?", []], ["Ich spreche ein bisschen Deutsch.", "Saya bisa sedikit berbahasa Jerman.", "I speak a little German.", []], ["Mein Bruder lernt Englisch.", "Saudara laki-laki saya belajar bahasa Inggris.", "My brother is learning English.", []], ["Ihre Eltern wohnen in Berlin.", "Orang tuanya (pr.) tinggal di Berlin.", "Her parents live in Berlin.", []], ["Wie geht es Ihnen?", "Apa kabar Anda?", "How are you?", []]]}, {"title": {"id": "Rutinitas Harian", "en": "Daily Routine"}, "items": [["Ich stehe um sechs Uhr auf.", "Saya bangun jam enam.", "I get up at six.", ["Um sechs Uhr stehe ich auf"]], ["Ich trinke morgens Kaffee.", "Saya minum kopi di pagi hari.", "I drink coffee in the morning.", ["Morgens trinke ich Kaffee"]], ["Er duscht am Morgen.", "Dia mandi di pagi hari.", "He showers in the morning.", ["Am Morgen duscht er"]], ["Wir frühstücken um sieben Uhr.", "Kami sarapan jam tujuh.", "We have breakfast at seven.", ["Um sieben Uhr frühstücken wir"]], ["Ich fahre um acht Uhr zur Arbeit.", "Saya berangkat kerja jam delapan.", "I go to work at eight.", ["Um acht Uhr fahre ich zur Arbeit"]], ["Du stehst sehr früh auf.", "Kamu bangun sangat pagi.", "You get up very early.", []], ["Ich muss heute früh aufstehen.", "Saya harus bangun pagi hari ini.", "I have to get up early today.", ["Heute muss ich früh aufstehen"]], ["Wann stehst du auf?", "Kapan kamu bangun?", "When do you get up?", []], ["Sie räumt das Zimmer auf.", "Dia (pr.) merapikan kamar.", "She tidies up the room.", []], ["Ich rufe am Abend meine Mutter an.", "Saya menelepon ibu saya di malam hari.", "I call my mother in the evening.", ["Am Abend rufe ich meine Mutter an"]], ["Wir sehen am Abend fern.", "Kami menonton TV di malam hari.", "We watch TV in the evening.", ["Am Abend sehen wir fern"]], ["Er geht um zehn Uhr ins Bett.", "Dia tidur jam sepuluh.", "He goes to bed at ten.", ["Um zehn Uhr geht er ins Bett"]], ["Ich mache jeden Tag Sport.", "Saya berolahraga setiap hari.", "I do sport every day.", ["Jeden Tag mache ich Sport"]], ["Am Sonntag schlafe ich lange.", "Pada hari Minggu saya tidur sampai siang.", "On Sunday I sleep in.", ["Ich schlafe am Sonntag lange"]], ["Wir essen um zwölf Uhr zu Mittag.", "Kami makan siang jam dua belas.", "We have lunch at twelve.", ["Um zwölf Uhr essen wir zu Mittag"]], ["Ich kann heute nicht kommen.", "Saya tidak bisa datang hari ini.", "I cannot come today.", ["Heute kann ich nicht kommen"]], ["Du sollst viel Wasser trinken.", "Kamu sebaiknya banyak minum air.", "You should drink a lot of water.", []], ["Die Kinder gehen in die Schule.", "Anak-anak pergi ke sekolah.", "The children go to school.", []], ["Ich habe heute keine Zeit.", "Saya tidak punya waktu hari ini.", "I have no time today.", ["Heute habe ich keine Zeit"]], ["Wir lernen jeden Abend Deutsch.", "Kami belajar bahasa Jerman setiap malam.", "We study German every evening.", ["Jeden Abend lernen wir Deutsch"]]]}, {"title": {"id": "Makan & Minum", "en": "Food & Drink"}, "items": [["Ich möchte einen Kaffee.", "Saya ingin segelas kopi.", "I would like a coffee.", []], ["Möchtest du einen Tee?", "Kamu mau teh?", "Would you like a tea?", []], ["Das Essen ist sehr gut.", "Makanannya sangat enak.", "The food is very good.", []], ["Ich esse gern Reis.", "Saya suka makan nasi.", "I like eating rice.", []], ["Er trinkt keine Milch.", "Dia tidak minum susu.", "He does not drink milk.", []], ["Wir kochen heute Abend.", "Kami memasak malam ini.", "We are cooking tonight.", ["Heute Abend kochen wir"]], ["Die Suppe ist zu heiß.", "Supnya terlalu panas.", "The soup is too hot.", []], ["Hast du Hunger?", "Apakah kamu lapar?", "Are you hungry?", []], ["Ich habe großen Durst.", "Saya sangat haus.", "I am very thirsty.", []], ["Sie isst einen Apfel.", "Dia (pr.) makan sebuah apel.", "She is eating an apple.", []], ["Ein Glas Wasser bitte.", "Tolong segelas air.", "A glass of water please.", []], ["Ich trinke Kaffee ohne Zucker.", "Saya minum kopi tanpa gula.", "I drink coffee without sugar.", []], ["Was möchten Sie trinken?", "Anda mau minum apa?", "What would you like to drink?", []], ["Das Brot ist frisch.", "Rotinya segar.", "The bread is fresh.", []], ["Wir essen im Restaurant.", "Kami makan di restoran.", "We are eating at the restaurant.", ["Im Restaurant essen wir"]], ["Ich nehme den Salat.", "Saya pesan saladnya.", "I will have the salad.", []], ["Kann ich bitte bezahlen?", "Bolehkah saya membayar?", "Can I pay please?", []], ["Der Fisch schmeckt gut.", "Ikannya enak.", "The fish tastes good.", []], ["Ich esse kein Fleisch.", "Saya tidak makan daging.", "I do not eat meat.", []], ["Zum Frühstück esse ich Eier.", "Untuk sarapan saya makan telur.", "For breakfast I eat eggs.", ["Ich esse zum Frühstück Eier"]]]}, {"title": {"id": "Belanja", "en": "Shopping"}, "items": [["Ich kaufe heute Brot.", "Saya membeli roti hari ini.", "I am buying bread today.", ["Heute kaufe ich Brot"]], ["Wie viel kostet das?", "Berapa harganya?", "How much does that cost?", []], ["Das ist zu teuer.", "Itu terlalu mahal.", "That is too expensive.", []], ["Ich brauche einen Schlüssel.", "Saya butuh sebuah kunci.", "I need a key.", []], ["Er kauft im Supermarkt ein.", "Dia berbelanja di supermarket.", "He shops at the supermarket.", ["Im Supermarkt kauft er ein"]], ["Wir brauchen Obst und Gemüse.", "Kami butuh buah dan sayur.", "We need fruit and vegetables.", ["Wir brauchen Gemüse und Obst"]], ["Haben Sie frische Äpfel?", "Apakah Anda punya apel segar?", "Do you have fresh apples?", []], ["Die Jacke ist sehr schön.", "Jaket itu sangat bagus.", "The jacket is very nice.", []], ["Ich nehme die Jacke.", "Saya ambil jaketnya.", "I will take the jacket.", []], ["Wo ist die Kasse?", "Di mana kasirnya?", "Where is the checkout?", []], ["Ich möchte mit Karte bezahlen.", "Saya ingin membayar dengan kartu.", "I would like to pay by card.", []], ["Sie sucht ein neues Kleid.", "Dia (pr.) mencari gaun baru.", "She is looking for a new dress.", []], ["Der Laden öffnet um neun Uhr.", "Toko itu buka jam sembilan.", "The shop opens at nine.", ["Um neun Uhr öffnet der Laden"]], ["Am Samstag gehen wir einkaufen.", "Hari Sabtu kami pergi berbelanja.", "On Saturday we go shopping.", ["Wir gehen am Samstag einkaufen"]], ["Ich habe kein Geld.", "Saya tidak punya uang.", "I have no money.", []], ["Kaufst du heute Milch?", "Apakah kamu membeli susu hari ini?", "Are you buying milk today?", []], ["Die Schuhe sind billig.", "Sepatunya murah.", "The shoes are cheap.", []], ["Ich suche den Ausgang.", "Saya mencari pintu keluar.", "I am looking for the exit.", []], ["Kann ich Ihnen helfen?", "Bisa saya bantu?", "Can I help you?", []], ["Das kostet zehn Euro.", "Harganya sepuluh euro.", "That costs ten euros.", []]]}, {"title": {"id": "Transportasi & Tempat", "en": "Transport & Places"}, "items": [["Wo ist der Bahnhof?", "Di mana stasiunnya?", "Where is the train station?", []], ["Wir fahren mit dem Zug.", "Kami naik kereta.", "We are going by train.", ["Mit dem Zug fahren wir"]], ["Ich fahre mit dem Bus.", "Saya naik bus.", "I go by bus.", ["Mit dem Bus fahre ich"]], ["Der Zug kommt um acht Uhr an.", "Kereta tiba jam delapan.", "The train arrives at eight.", ["Um acht Uhr kommt der Zug an"]], ["Wann fährt der Bus ab?", "Kapan busnya berangkat?", "When does the bus leave?", []], ["Ich brauche eine Fahrkarte.", "Saya butuh tiket.", "I need a ticket.", []], ["Die Straße ist sehr lang.", "Jalan itu sangat panjang.", "The street is very long.", []], ["Er hat ein neues Auto.", "Dia punya mobil baru.", "He has a new car.", []], ["Darf ich hier parken?", "Bolehkah saya parkir di sini?", "May I park here?", []], ["Du darfst hier nicht rauchen.", "Kamu tidak boleh merokok di sini.", "You may not smoke here.", ["Hier darfst du nicht rauchen"]], ["Das Hotel ist am Bahnhof.", "Hotel itu ada di dekat stasiun.", "The hotel is at the station.", []], ["Wir treffen uns am Flughafen.", "Kita bertemu di bandara.", "We are meeting at the airport.", []], ["Ich möchte nach Berlin fahren.", "Saya ingin pergi ke Berlin.", "I would like to go to Berlin.", []], ["Gehst du zu Fuß?", "Apakah kamu jalan kaki?", "Are you walking?", []], ["Die Apotheke ist dort links.", "Apoteknya di sana sebelah kiri.", "The pharmacy is over there on the left.", []], ["Fahren Sie bitte geradeaus.", "Silakan jalan lurus.", "Please drive straight ahead.", []], ["Mein Büro ist nicht weit.", "Kantor saya tidak jauh.", "My office is not far.", []], ["Heidelberg ist eine alte Stadt.", "Heidelberg adalah kota tua.", "Heidelberg is an old city.", []], ["Wir besuchen morgen das Museum.", "Kami mengunjungi museum besok.", "We are visiting the museum tomorrow.", ["Morgen besuchen wir das Museum"]], ["Wie komme ich zum Flughafen?", "Bagaimana cara ke bandara?", "How do I get to the airport?", []]]}, {"title": {"id": "Kerja, Belajar & Waktu Luang", "en": "Work, Study & Free Time"}, "items": [["Ich muss heute arbeiten.", "Saya harus bekerja hari ini.", "I have to work today.", ["Heute muss ich arbeiten"]], ["Wo arbeitest du?", "Kamu bekerja di mana?", "Where do you work?", []], ["Er arbeitet in einem Büro.", "Dia bekerja di sebuah kantor.", "He works in an office.", []], ["Ich will Deutsch lernen.", "Saya mau belajar bahasa Jerman.", "I want to learn German.", []], ["Der Kurs fängt um neun Uhr an.", "Kursus mulai jam sembilan.", "The course starts at nine.", ["Um neun Uhr fängt der Kurs an"]], ["Die Prüfung ist am Montag.", "Ujiannya hari Senin.", "The exam is on Monday.", ["Am Montag ist die Prüfung"]], ["Unsere Lehrerin spricht sehr langsam.", "Guru kami berbicara sangat pelan.", "Our teacher speaks very slowly.", []], ["Wir haben am Freitag einen Termin.", "Kami punya janji hari Jumat.", "We have an appointment on Friday.", ["Am Freitag haben wir einen Termin"]], ["Ich lese gern Bücher.", "Saya suka membaca buku.", "I like reading books.", []], ["Sie spielt am Wochenende Tennis.", "Dia (pr.) bermain tenis di akhir pekan.", "She plays tennis at the weekend.", ["Am Wochenende spielt sie Tennis"]], ["Kannst du schwimmen?", "Apakah kamu bisa berenang?", "Can you swim?", []], ["Ich laufe jeden Morgen.", "Saya lari setiap pagi.", "I run every morning.", ["Jeden Morgen laufe ich"]], ["Kommst du heute mit?", "Apakah kamu ikut hari ini?", "Are you coming along today?", []], ["Wir gehen heute ins Kino.", "Kami pergi ke bioskop hari ini.", "We are going to the cinema today.", ["Heute gehen wir ins Kino"]], ["Er hört gern Musik.", "Dia suka mendengarkan musik.", "He likes listening to music.", []], ["Ich kann gut kochen.", "Saya pandai memasak.", "I can cook well.", []], ["Was machst du am Sonntag?", "Apa yang kamu lakukan hari Minggu?", "What are you doing on Sunday?", []], ["Am Abend lerne ich Deutsch.", "Malam hari saya belajar bahasa Jerman.", "In the evening I study German.", ["Ich lerne am Abend Deutsch"]], ["Wir wollen im Sommer reisen.", "Kami mau bepergian di musim panas.", "We want to travel in summer.", ["Im Sommer wollen wir reisen"]], ["Meine Arbeit ist interessant.", "Pekerjaan saya menarik.", "My work is interesting.", []]]}],
+
       vocabulary: [
         // Keluarga & Orang / Family & People
         { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "der", word: "Mann", plural: "die Männer", meaning: { id: "pria / suami", en: "man / husband" }, example: "Mein Mann arbeitet bei der Polizei.", exTr: { id: "Suami saya bekerja di kepolisian.", en: "My husband works for the police." } },
@@ -2394,7 +2434,7 @@
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
           if (saved && Array.isArray(saved.completedStages)) {
             return {
-              completedStages: saved.completedStages.filter((n) => n >= 1 && n <= 8),
+              completedStages: saved.completedStages.filter((n) => n >= 1 && n <= 9),
               lang: saved.lang === "en" ? "en" : "id",
               theme: saved.theme === "dark" ? "dark" : "light"
             };
@@ -2533,7 +2573,7 @@
         document.getElementById("speed-normal").textContent = ui.speedNormal;
         document.getElementById("speed-slow").textContent = ui.speedSlow;
 
-        for (let i = 1; i <= 8; i++) {
+        for (let i = 1; i <= 9; i++) {
           document.getElementById(`nav-stage-${i}`).textContent = ui.navStages[i - 1];
         }
 
@@ -2615,6 +2655,7 @@
         renderStage4();
         renderStage5();
         renderGrammarStages();
+        renderQuiz();
       }
 
       function initNavigation() {
@@ -2759,7 +2800,7 @@
         const ui = t();
         const count = state.completedStages.length;
         document.getElementById("overall-progress").innerHTML =
-          `${ui.progressPrefix} <strong>${count}/8 ${ui.stageUnit}</strong>`;
+          `${ui.progressPrefix} <strong>${count}/9 ${ui.stageUnit}</strong>`;
 
         document.querySelectorAll(".stage-tab").forEach((tab) => {
           const s = parseInt(tab.dataset.stage, 10);
@@ -3147,7 +3188,7 @@
         const nextText = currentLang === "id" ? "Lanjut ke Tahap" : "Next to Stage";
         Object.entries(A1_DATA.grammarStages).forEach(([n, st]) => {
           document.getElementById(`g${n}-badge`).textContent =
-            currentLang === "id" ? `Tahap ${n} dari 8 • Grammatik A1` : `Stage ${n} of 8 • A1 Grammar`;
+            currentLang === "id" ? `Tahap ${n} dari 9 • Grammatik A1` : `Stage ${n} of 9 • A1 Grammar`;
           document.getElementById(`g${n}-title`).textContent = st.title[L];
           document.getElementById(`g${n}-desc`).textContent = st.desc[L];
           const grid = document.getElementById(`g${n}-grid`);
@@ -3168,10 +3209,121 @@
             btn.addEventListener("click", () => speakGerman(btn.dataset.speak));
           });
         });
-        [5, 6, 7].forEach((n) => {
+        [5, 6, 7, 8].forEach((n) => {
           document.getElementById(`next-${n}`).textContent =
             `${nextText} ${n + 1}: ${t().navStages[n]} →`;
         });
+      }
+
+      // ==================== TAHAP 9: QUIZ SUSUN KALIMAT ====================
+      const quiz = { topic: null, queue: [], pos: 0, score: 0, picked: [], words: [], checked: null };
+      const qWords = (s) => s.replace(/[.?!]$/, "").split(" ");
+      const qShuffle = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      };
+
+      // topic: indeks topik, atau -1 untuk campuran 20 soal dari semua topik
+      function startQuiz(topic) {
+        const topics = A1_DATA.quizTopics;
+        const pool = topic < 0 ? topics.flatMap((x) => x.items) : topics[topic].items;
+        Object.assign(quiz, { topic, queue: qShuffle([...pool]).slice(0, 20), pos: 0, score: 0 });
+        loadQuestion();
+        renderQuiz();
+      }
+
+      function loadQuestion() {
+        quiz.picked = [];
+        quiz.checked = null;
+        const item = quiz.queue[quiz.pos];
+        if (!item) return;
+        // huruf besar di awal kalimat disembunyikan agar tidak jadi petunjuk
+        const words = qWords(item[0]).map((w, i) => (i === 0 && w !== "Sie" ? w[0].toLowerCase() + w.slice(1) : w));
+        const original = words.join(" ");
+        do { qShuffle(words); } while (words.join(" ") === original);
+        quiz.words = words;
+      }
+
+      function renderQuiz() {
+        const id = currentLang === "id";
+        document.getElementById("q-badge").textContent = id ? "Tahap 9 dari 9 • Latihan" : "Stage 9 of 9 • Practice";
+        document.getElementById("q-heading").textContent = id ? "Quiz Susun Kalimat" : "Sentence Building Quiz";
+        document.getElementById("q-desc").textContent = id
+          ? "Pilih topik, lalu klik kata satu per satu untuk menyusun kalimat bahasa Jerman. Klik kata di jawaban untuk membatalkan."
+          : "Pick a topic, then click the words one by one to build the German sentence. Click a word in your answer to remove it.";
+        document.getElementById("next-8").textContent =
+          `${id ? "Lanjut ke Tahap" : "Next to Stage"} 9: ${t().navStages[8]} →`;
+
+        const names = A1_DATA.quizTopics.map((x) => x.title[currentLang]).concat(id ? "Campuran" : "Mixed");
+        const bar = document.getElementById("q-topics");
+        bar.innerHTML = names
+          .map((name, i) => {
+            const value = i === A1_DATA.quizTopics.length ? -1 : i;
+            return `<button type="button" class="filter-btn ${quiz.topic === value ? "active" : ""}" data-topic="${value}">${name}</button>`;
+          })
+          .join("");
+        bar.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => startQuiz(Number(b.dataset.topic))));
+
+        const box = document.getElementById("q-box");
+        if (quiz.topic === null) {
+          box.innerHTML = `<p class="id-text">${id ? "Pilih salah satu topik di atas untuk mulai (20 soal)." : "Choose a topic above to start (20 questions)."}</p>`;
+          return;
+        }
+        const total = quiz.queue.length;
+        if (quiz.pos >= total) {
+          box.innerHTML = `
+            <h3>${id ? "Selesai!" : "Finished!"}</h3>
+            <p class="q-prompt">${id ? "Skor" : "Score"}: ${quiz.score} / ${total}</p>
+            <button type="button" class="btn-primary" id="q-again">${id ? "🔁 Ulangi topik ini" : "🔁 Retry this topic"}</button>`;
+          document.getElementById("q-again").addEventListener("click", () => startQuiz(quiz.topic));
+          return;
+        }
+
+        const item = quiz.queue[quiz.pos];
+        const end = item[0].slice(-1);
+        const done = quiz.checked !== null;
+        const shown = quiz.picked.map((w, i) => {
+          const word = quiz.words[w];
+          return i === 0 ? word[0].toUpperCase() + word.slice(1) : word;
+        });
+        box.innerHTML = `
+          <div class="q-status"><span>${id ? "Soal" : "Question"} ${quiz.pos + 1}/${total}</span><span>${id ? "Skor" : "Score"}: ${quiz.score}</span></div>
+          <div class="q-prompt">${id ? item[1] : item[2]}</div>
+          <div class="q-answer">
+            ${shown.map((word, i) => `<button type="button" class="q-word" data-remove="${i}" ${done ? "disabled" : ""}>${word}</button>`).join("")}
+            <strong style="align-self:flex-end;">${end}</strong>
+          </div>
+          <div class="q-bank">
+            ${quiz.words.map((word, i) => `<button type="button" class="q-word ${quiz.picked.includes(i) ? "used" : ""}" data-pick="${i}" ${done ? "disabled" : ""}>${word}</button>`).join("")}
+          </div>
+          ${done ? `
+            <div class="q-feedback ${quiz.checked ? "ok" : "no"}">
+              ${quiz.checked ? (id ? "✅ Benar!" : "✅ Correct!") : (id ? "❌ Belum tepat. Jawaban:" : "❌ Not quite. Answer:")}
+              <div>${item[0]}</div>
+            </div>` : ""}
+          <div class="q-actions">
+            ${done
+              ? `<button type="button" class="btn-secondary" id="q-speak">${t().listenBtn}</button>
+                 <button type="button" class="btn-primary" id="q-next">${id ? "Berikutnya →" : "Next →"}</button>`
+              : `<button type="button" class="btn-primary" id="q-check" ${quiz.picked.length === quiz.words.length ? "" : "disabled style=\"opacity:.5\""}>${id ? "Periksa" : "Check"}</button>
+                 <button type="button" class="btn-secondary" id="q-reset">${id ? "Hapus" : "Clear"}</button>`}
+          </div>`;
+
+        const on = (selector, fn) => box.querySelectorAll(selector).forEach((el) => el.addEventListener("click", () => fn(el)));
+        on("[data-pick]", (el) => { quiz.picked.push(Number(el.dataset.pick)); renderQuiz(); });
+        on("[data-remove]", (el) => { quiz.picked.splice(Number(el.dataset.remove), 1); renderQuiz(); });
+        on("#q-reset", () => { quiz.picked = []; renderQuiz(); });
+        on("#q-check", () => {
+          const answer = quiz.picked.map((i) => quiz.words[i]).join(" ").toLowerCase();
+          quiz.checked = [item[0], ...item[3]].some((s) => qWords(s).join(" ").toLowerCase() === answer);
+          if (quiz.checked) quiz.score++;
+          renderQuiz();
+        });
+        on("#q-speak", () => speakGerman(item[0]));
+        on("#q-next", () => { quiz.pos++; loadQuestion(); renderQuiz(); });
       }
 
       // Inisialisasi Awal
