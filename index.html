@@ -1121,7 +1121,7 @@
         </div>
         <div>
           <h1 id="header-title">Alfabet - Tata Bahasa</h1>
-          <p class="subtitle" id="header-subtitle">Tahap 1 – 5</p>
+          <p class="subtitle" id="header-subtitle">Tahap 1 – 8</p>
         </div>
       </div>
 
@@ -1154,7 +1154,7 @@
 
         <!-- Progres -->
         <div class="progress-pill" id="overall-progress">
-          Progres: <strong>0/5 Tahap</strong>
+          Progres: <strong>0/8 Tahap</strong>
         </div>
       </div>
     </div>
@@ -1180,7 +1180,19 @@
       </button>
       <button class="stage-tab" data-stage="5">
         <span class="step-num">5</span>
-        <span class="step-label" id="nav-stage-5">Kata Ganti Milik</span>
+        <span class="step-label" id="nav-stage-5">Kata Ganti & Kerja</span>
+      </button>
+      <button class="stage-tab" data-stage="6">
+        <span class="step-num">6</span>
+        <span class="step-label" id="nav-stage-6">Kata Ganti Milik</span>
+      </button>
+      <button class="stage-tab" data-stage="7">
+        <span class="step-num">7</span>
+        <span class="step-label" id="nav-stage-7">Artikel & Negasi</span>
+      </button>
+      <button class="stage-tab" data-stage="8">
+        <span class="step-num">8</span>
+        <span class="step-label" id="nav-stage-8">Modal & Verba Pisah</span>
       </button>
     </div>
   </nav>
@@ -1190,7 +1202,7 @@
     <section id="stage-1" class="stage-panel active">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s1-badge">Tahap 1 dari 5 • Fondasi Pelafalan</span>
+          <span class="badge" id="s1-badge">Tahap 1 dari 8 • Fondasi Pelafalan</span>
           <h2 id="s1-title">Das Alphabet &amp; Aussprache (Abjad &amp; Cara Baca)</h2>
           <p id="s1-desc">
             Bahasa Jerman memiliki 26 huruf standar ditambah 3 huruf Umlaut (<strong>Ä, Ö, Ü</strong>) dan Eszett (<strong>ß</strong>). Klik nama huruf atau contoh kata untuk mendengarkan bunyi panjang vs. pendeknya.
@@ -1239,7 +1251,7 @@
     <section id="stage-2" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s2-badge">Tahap 2 dari 5 • Wortgruppen Dasar A1</span>
+          <span class="badge" id="s2-badge">Tahap 2 dari 8 • Wortgruppen Dasar A1</span>
           <h2 id="s2-title">Zahlen, Zeit &amp; Farben (Angka, Waktu &amp; Warna)</h2>
           <p id="s2-desc">
             Disusun dari kelompok kata dasar A1: angka, hari, bulan, cara membaca jam, dan warna.
@@ -1316,7 +1328,7 @@
     <section id="stage-3" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s3-badge">Tahap 3 dari 5 • Komunikasi Pertama</span>
+          <span class="badge" id="s3-badge">Tahap 3 dari 8 • Komunikasi Pertama</span>
           <h2 id="s3-title">Begrüßung &amp; Sich Vorstellen (Sapaan &amp; Perkenalan)</h2>
           <p id="s3-desc">
             Kuasai sapaan, ungkapan sopan santun, dan cara memperkenalkan diri dalam situasi formal (<strong>Sie</strong>) maupun santai (<strong>du</strong>).
@@ -1349,7 +1361,7 @@
     <section id="stage-4" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s4-badge">Tahap 4 dari 5 • Wortschatz &amp; Satzbau A1</span>
+          <span class="badge" id="s4-badge">Tahap 4 dari 8 • Wortschatz &amp; Satzbau A1</span>
           <h2 id="s4-title">Kosakata Inti &amp; Struktur Kalimat Dasar A1</h2>
           <p id="s4-desc">
             Setiap kata benda bahasa Jerman memiliki gender (artikel). Hafalkan kata benda bersama warna artikelnya sejak hari pertama!
@@ -1389,7 +1401,7 @@
       <div class="vocab-grid" id="vocab-grid"></div>
 
       <div class="next-stage-bar" style="margin-top:20px;">
-        <button type="button" class="btn-primary go-stage-btn" data-goto="5" id="s4-next">Lanjut ke Tahap 5: Kata Ganti Milik →</button>
+        <button type="button" class="btn-primary go-stage-btn" data-goto="5" id="s4-next">Lanjut ke Tahap 5: Kata Ganti & Kata Kerja →</button>
       </div>
     </section>
 
@@ -1397,16 +1409,61 @@
     <section id="stage-5" class="stage-panel">
       <div class="stage-intro">
         <div>
-          <span class="badge" id="s5-badge">Tahap 5 dari 5 • Grammatik A1</span>
+          <span class="badge" id="g5-badge"></span>
+          <h2 id="g5-title"></h2>
+          <p id="g5-desc"></p>
+        </div>
+        <button type="button" class="btn-complete" data-complete="5"></button>
+      </div>
+      <div class="poss-grid" id="g5-grid"></div>
+      <div class="next-stage-bar">
+        <button type="button" class="btn-primary go-stage-btn" data-goto="6" id="next-5"></button>
+      </div>
+    </section>
+
+    <section id="stage-6" class="stage-panel">
+      <div class="stage-intro">
+        <div>
+          <span class="badge" id="s5-badge">Tahap 6 dari 8 • Grammatik A1</span>
           <h2 id="s5-title">Possessivartikel im Nominativ (Kata Ganti Milik)</h2>
           <p id="s5-desc"></p>
         </div>
-        <button type="button" class="btn-complete" data-complete="5">✓ Tandai Tahap 5 Selesai</button>
+        <button type="button" class="btn-complete" data-complete="6">✓ Tandai Tahap 6 Selesai</button>
       </div>
 
       <div class="info-banner" id="s5-rule"></div>
       <div class="poss-grid" id="poss-grid"></div>
       <div class="card-block highlight-box" id="s5-tip"></div>
+      <div class="next-stage-bar">
+        <button type="button" class="btn-primary go-stage-btn" data-goto="7" id="next-6"></button>
+      </div>
+    </section>
+
+    <section id="stage-7" class="stage-panel">
+      <div class="stage-intro">
+        <div>
+          <span class="badge" id="g7-badge"></span>
+          <h2 id="g7-title"></h2>
+          <p id="g7-desc"></p>
+        </div>
+        <button type="button" class="btn-complete" data-complete="7"></button>
+      </div>
+      <div class="poss-grid" id="g7-grid"></div>
+      <div class="next-stage-bar">
+        <button type="button" class="btn-primary go-stage-btn" data-goto="8" id="next-7"></button>
+      </div>
+    </section>
+
+    <section id="stage-8" class="stage-panel">
+      <div class="stage-intro">
+        <div>
+          <span class="badge" id="g8-badge"></span>
+          <h2 id="g8-title"></h2>
+          <p id="g8-desc"></p>
+        </div>
+        <button type="button" class="btn-complete" data-complete="8"></button>
+      </div>
+      <div class="poss-grid" id="g8-grid"></div>
     </section>
   </main>
 
@@ -1433,7 +1490,7 @@
         backToPortal: "← Halaman Awal",
         docTitle: "Alfabet - Tata Bahasa",
         headerTitle: "Alfabet - Tata Bahasa",
-        headerSubtitle: "Tahap 1 – 5",
+        headerSubtitle: "Tahap 1 – 8",
         themeLabel: "Tema:",
         themeLight: "☀️ Terang",
         themeDark: "🌙 Gelap",
@@ -1448,13 +1505,16 @@
           "Angka & Waktu",
           "Sapaan & Kenalan",
           "Kosakata & Kalimat",
-          "Kata Ganti Milik"
+          "Kata Ganti & Kerja",
+          "Kata Ganti Milik",
+          "Artikel & Negasi",
+          "Modal & Verba Pisah"
         ],
         markDone: (n) => `✓ Tandai Tahap ${n} Selesai`,
         markedDone: "✓ Tahap Selesai",
 
         // Stage 1
-        s1Badge: "Tahap 1 dari 5 • Fondasi Pelafalan",
+        s1Badge: "Tahap 1 dari 8 • Fondasi Pelafalan",
         s1Title: "Das Alphabet & Aussprache (Abjad & Cara Baca)",
         s1Desc: "Bahasa Jerman memiliki 26 huruf standar ditambah 3 huruf Umlaut (Ä, Ö, Ü) dan Eszett (ß). Klik nama huruf atau contoh kata untuk mendengarkan bunyi panjang vs. pendeknya.",
         s1Card1Title: "1. Ke-30 Huruf Bahasa Jerman (A – Z, Ä, Ö, Ü, ß) & Contoh Kata",
@@ -1471,7 +1531,7 @@
         s1Next: "Lanjut ke Tahap 2: Angka & Waktu →",
 
         // Stage 2
-        s2Badge: "Tahap 2 dari 5 • Wortgruppen Dasar A1",
+        s2Badge: "Tahap 2 dari 8 • Wortgruppen Dasar A1",
         s2Title: "Zahlen, Zeit & Farben (Angka, Waktu & Warna)",
         s2Desc: "Disusun dari kelompok kata dasar A1: angka, hari, bulan, cara membaca jam, dan warna.",
         s2SubNum: "Angka (Zahlen)",
@@ -1492,7 +1552,7 @@
         s2Next: "Lanjut ke Tahap 3: Sapaan & Kenalan →",
 
         // Stage 3
-        s3Badge: "Tahap 3 dari 5 • Komunikasi Pertama",
+        s3Badge: "Tahap 3 dari 8 • Komunikasi Pertama",
         s3Title: "Begrüßung & Sich Vorstellen (Sapaan & Perkenalan)",
         s3Desc: "Kuasai sapaan, ungkapan sopan santun, dan cara memperkenalkan diri dalam situasi formal (<strong>Sie</strong>) maupun santai (<strong>du</strong>).",
         s3Culture: "<strong>💡 Tips Budaya Jerman (Sie vs. du):</strong> Gunakan <strong>Sie</strong> (Anda) untuk orang yang baru dikenal, guru/dosen, atau situasi resmi. Gunakan <strong>du</strong> (kamu) untuk teman sebaya, anak-anak, atau keluarga.",
@@ -1502,7 +1562,7 @@
         s3Next: "Lanjut ke Tahap 4: Kosakata & Kalimat →",
 
         // Stage 4
-        s4Badge: "Tahap 4 dari 5 • Wortschatz & Satzbau A1",
+        s4Badge: "Tahap 4 dari 8 • Wortschatz & Satzbau A1",
         s4Title: "Kosakata Inti & Struktur Kalimat Dasar A1",
         s4Desc: "Setiap kata benda bahasa Jerman memiliki gender (artikel). Hafalkan kata benda bersama warna artikelnya sejak hari pertama!",
         s4LegDer: "🔵 <strong>der</strong> = Maskulin",
@@ -1511,8 +1571,8 @@
         s4Grammar1: "<strong>📐 Rumus Kalimat Pernyataan (Verb Posisi 2):</strong><br />Kata kerja utama selalu menempati <strong>posisi ke-2</strong>:<br />• <em>Ich <strong>lerne</strong> heute Deutsch.</em> (Saya belajar bahasa Jerman hari ini.)<br />• <em>Heute <strong>lerne</strong> ich Deutsch.</em> (Hari ini saya belajar bahasa Jerman.)",
         s4Grammar2: "<strong>❓ Rumus Kalimat Tanya (W-Fragen & Ja/Nein):</strong><br />• <em><strong>Woher</strong> kommen Sie?</em> (Kata tanya di posisi 1, kata kerja posisi 2)<br />• <em><strong>Kommen</strong> Sie aus Indonesien?</em> (Tanpa kata tanya: kata kerja di posisi 1)",
         allCat: "Semua",
-        s4Next: "Lanjut ke Tahap 5: Kata Ganti Milik →",
-        s5Badge: "Tahap 5 dari 5 • Grammatik A1",
+        s4Next: "Lanjut ke Tahap 5: Kata Ganti & Kata Kerja →",
+        s5Badge: "Tahap 6 dari 8 • Grammatik A1",
         s5Title: "Possessivartikel im Nominativ (Kata Ganti Milik)",
         s5Desc: "Cara mengatakan \"milik saya, kamu, dia\" dan seterusnya pada subjek kalimat (Nominativ). Klik baris untuk mendengarkan.",
         s5Rule: "<strong>📐 Rumus akhiran:</strong> <strong>der</strong> → tanpa akhiran (mein Bruder) • <strong>die</strong> → <strong>-e</strong> (meine Schwester) • <strong>das</strong> → tanpa akhiran (mein Buch)",
@@ -1537,7 +1597,7 @@
         backToPortal: "← Home Portal",
         docTitle: "Alphabet - Grammar",
         headerTitle: "Alphabet - Grammar",
-        headerSubtitle: "Stages 1 – 5",
+        headerSubtitle: "Stages 1 – 8",
         themeLabel: "Theme:",
         themeLight: "☀️ Light",
         themeDark: "🌙 Dark",
@@ -1552,13 +1612,16 @@
           "Numbers & Time",
           "Greetings & Intro",
           "Vocabulary & Sentences",
-          "Possessives"
+          "Pronouns & Verbs",
+          "Possessives",
+          "Articles & Negation",
+          "Modal & Separable"
         ],
         markDone: (n) => `✓ Mark Stage ${n} Complete`,
         markedDone: "✓ Stage Completed",
 
         // Stage 1
-        s1Badge: "Stage 1 of 5 • Pronunciation Foundation",
+        s1Badge: "Stage 1 of 8 • Pronunciation Foundation",
         s1Title: "Das Alphabet & Aussprache (Alphabet & Pronunciation)",
         s1Desc: "German has 26 standard letters plus 3 Umlauts (Ä, Ö, Ü) and Eszett (ß). Click any letter header or example word to hear long vs. short vowel sounds.",
         s1Card1Title: "1. All 30 German Letters (A – Z, Ä, Ö, Ü, ß) & Example Words",
@@ -1575,7 +1638,7 @@
         s1Next: "Next to Stage 2: Numbers & Time →",
 
         // Stage 2
-        s2Badge: "Stage 2 of 5 • Basic A1 Word Groups",
+        s2Badge: "Stage 2 of 8 • Basic A1 Word Groups",
         s2Title: "Zahlen, Zeit & Farben (Numbers, Time & Colors)",
         s2Desc: "Curated from basic A1 word groups: numbers, days, months, telling time, and colors.",
         s2SubNum: "Numbers (Zahlen)",
@@ -1596,7 +1659,7 @@
         s2Next: "Next to Stage 3: Greetings & Intro →",
 
         // Stage 3
-        s3Badge: "Stage 3 of 5 • First Communication",
+        s3Badge: "Stage 3 of 8 • First Communication",
         s3Title: "Begrüßung & Sich Vorstellen (Greetings & Introduction)",
         s3Desc: "Master greetings, polite expressions, and introducing yourself in both formal (<strong>Sie</strong>) and casual (<strong>du</strong>) situations.",
         s3Culture: "<strong>💡 German Cultural Tip (Sie vs. du):</strong> Use <strong>Sie</strong> (formal 'you') for strangers, teachers, or official settings. Use <strong>du</strong> (informal 'you') for friends, peers, children, or family.",
@@ -1606,7 +1669,7 @@
         s3Next: "Next to Stage 4: Vocabulary & Sentences →",
 
         // Stage 4
-        s4Badge: "Stage 4 of 5 • A1 Vocabulary & Sentence Structure",
+        s4Badge: "Stage 4 of 8 • A1 Vocabulary & Sentence Structure",
         s4Title: "Core Vocabulary & Basic Sentence Structure (A1)",
         s4Desc: "Every German noun has a grammatical gender (article). Memorize nouns together with their color-coded articles from day one!",
         s4LegDer: "🔵 <strong>der</strong> = Masculine",
@@ -1615,8 +1678,8 @@
         s4Grammar1: "<strong>📐 Statement Sentence Rule (Verb in Position 2):</strong><br />The main conjugated verb always takes the <strong>2nd position</strong>:<br />• <em>Ich <strong>lerne</strong> heute Deutsch.</em> (I am learning German today.)<br />• <em>Heute <strong>lerne</strong> ich Deutsch.</em> (Today I am learning German.)",
         s4Grammar2: "<strong>❓ Question Sentence Rule (W-Fragen & Yes/No):</strong><br />• <em><strong>Woher</strong> kommen Sie?</em> (Question word in pos. 1, verb in pos. 2)<br />• <em><strong>Kommen</strong> Sie aus Indonesien?</em> (Yes/No question: verb in pos. 1)",
         allCat: "All",
-        s4Next: "Next to Stage 5: Possessives →",
-        s5Badge: "Stage 5 of 5 • A1 Grammar",
+        s4Next: "Next to Stage 5: Pronouns & Verbs →",
+        s5Badge: "Stage 6 of 8 • A1 Grammar",
         s5Title: "Possessivartikel im Nominativ (Possessive Articles)",
         s5Desc: "How to say my, your, his, her and so on for the subject of a sentence (nominative case). Click a row to listen.",
         s5Rule: "<strong>📐 Ending rule:</strong> <strong>der</strong> → no ending (mein Bruder) • <strong>die</strong> → <strong>-e</strong> (meine Schwester) • <strong>das</strong> → no ending (mein Buch)",
@@ -2245,6 +2308,8 @@
         { pron: "Sie", label: { id: "Anda (formal)", en: "you (formal)" }, base: "Ihr", fem: "Ihre", own: { id: "Anda", en: "your" } }
       ],
 
+      grammarStages: {"5": {"nav": ["Kata Ganti & Kerja", "Pronouns & Verbs"], "title": ["Pronomen & Verben (Kata Ganti Orang & Kata Kerja)", "Pronomen & Verben (Pronouns & Verbs)"], "desc": ["Kata ganti orang, sein, haben, dan konjugasi kata kerja bentuk sekarang (Präsens). Klik baris untuk mendengarkan.", "Personal pronouns, sein, haben and present tense conjugation. Click a row to listen."], "blocks": [{"title": {"id": "Kata Ganti Orang (Personalpronomen)", "en": "Personal Pronouns"}, "note": {"id": "Sie dengan huruf besar berarti Anda (formal).", "en": "Capitalised Sie is the formal you."}, "rows": [["ich", "saya", "I", ""], ["du", "kamu", "you (informal)", ""], ["er", "dia (laki-laki)", "he", ""], ["sie", "dia (perempuan)", "she", ""], ["es", "ia (netral)", "it", ""], ["wir", "kami / kita", "we", ""], ["ihr", "kalian", "you (plural)", ""], ["sie", "mereka", "they", ""], ["Sie", "Anda (formal)", "you (formal)", ""]]}, {"title": {"id": "sein (adalah / berada)", "en": "sein (to be)"}, "note": {"id": "Bentuknya tidak beraturan, hafalkan.", "en": "Irregular, learn it by heart."}, "rows": [["Ich bin müde.", "Saya lelah.", "I am tired.", "ich"], ["Du bist nett.", "Kamu ramah.", "You are nice.", "du"], ["Er ist Arzt.", "Dia dokter.", "He is a doctor.", "er/sie/es"], ["Wir sind hier.", "Kami di sini.", "We are here.", "wir"], ["Ihr seid Studenten.", "Kalian mahasiswa.", "You are students.", "ihr"], ["Sie sind aus Indonesien.", "Mereka dari Indonesia.", "They are from Indonesia.", "sie/Sie"]]}, {"title": {"id": "haben (punya)", "en": "haben (to have)"}, "note": {"id": "du hast, er hat: huruf b hilang.", "en": "du hast, er hat: the b drops."}, "rows": [["Ich habe Zeit.", "Saya punya waktu.", "I have time.", "ich"], ["Du hast Hunger.", "Kamu lapar.", "You are hungry.", "du"], ["Er hat Durst.", "Dia haus.", "He is thirsty.", "er/sie/es"], ["Wir haben ein Auto.", "Kami punya mobil.", "We have a car.", "wir"], ["Ihr habt Glück.", "Kalian beruntung.", "You are lucky.", "ihr"], ["Sie haben zwei Kinder.", "Mereka punya dua anak.", "They have two children.", "sie/Sie"]]}, {"title": {"id": "lernen (belajar): pola beraturan", "en": "lernen (to learn): regular pattern"}, "note": {"id": "Akhiran: -e, -st, -t, -en, -t, -en.", "en": "Endings: -e, -st, -t, -en, -t, -en."}, "rows": [["Ich lerne Deutsch.", "Saya belajar bahasa Jerman.", "I learn German.", "ich"], ["Du lernst Deutsch.", "Kamu belajar bahasa Jerman.", "You learn German.", "du"], ["Er lernt Deutsch.", "Dia belajar bahasa Jerman.", "He learns German.", "er/sie/es"], ["Wir lernen Deutsch.", "Kami belajar bahasa Jerman.", "We learn German.", "wir"], ["Ihr lernt Deutsch.", "Kalian belajar bahasa Jerman.", "You learn German.", "ihr"], ["Sie lernen Deutsch.", "Mereka belajar bahasa Jerman.", "They learn German.", "sie/Sie"]]}, {"title": {"id": "arbeiten (bekerja): sisipan e", "en": "arbeiten (to work): extra e"}, "note": {"id": "Kata dasar berakhiran t atau d mendapat e sebelum -st dan -t.", "en": "Stems ending in t or d add an e before -st and -t."}, "rows": [["Ich arbeite heute.", "Saya bekerja hari ini.", "I work today.", "ich"], ["Du arbeitest heute.", "Kamu bekerja hari ini.", "You work today.", "du"], ["Er arbeitet heute.", "Dia bekerja hari ini.", "He works today.", "er/sie/es"], ["Wir arbeiten heute.", "Kami bekerja hari ini.", "We work today.", "wir"], ["Ihr arbeitet heute.", "Kalian bekerja hari ini.", "You work today.", "ihr"], ["Sie arbeiten heute.", "Mereka bekerja hari ini.", "They work today.", "sie/Sie"]]}, {"title": {"id": "sprechen (berbicara): vokal berubah", "en": "sprechen (to speak): vowel change"}, "note": {"id": "e berubah jadi i pada du dan er/sie/es.", "en": "e changes to i for du and er/sie/es."}, "rows": [["Ich spreche Deutsch.", "Saya berbicara bahasa Jerman.", "I speak German.", "ich"], ["Du sprichst Deutsch.", "Kamu berbicara bahasa Jerman.", "You speak German.", "du"], ["Er spricht Deutsch.", "Dia berbicara bahasa Jerman.", "He speaks German.", "er/sie/es"], ["Wir sprechen Deutsch.", "Kami berbicara bahasa Jerman.", "We speak German.", "wir"], ["Ihr sprecht Deutsch.", "Kalian berbicara bahasa Jerman.", "You speak German.", "ihr"], ["Sie sprechen Deutsch.", "Mereka berbicara bahasa Jerman.", "They speak German.", "sie/Sie"]]}]}, "7": {"nav": ["Artikel & Negasi", "Articles & Negation"], "title": ["Artikel, Negation & Akkusativ", "Articles, Negation & Accusative"], "desc": ["ein/eine, kein, nicht, dan perubahan artikel pada objek langsung. Klik baris untuk mendengarkan.", "ein/eine, kein, nicht, and how articles change for direct objects. Click a row to listen."], "blocks": [{"title": {"id": "Artikel tak tentu: ein / eine", "en": "Indefinite articles: ein / eine"}, "note": {"id": "der → ein, die → eine, das → ein. Jamak tanpa artikel.", "en": "der → ein, die → eine, das → ein. No article in the plural."}, "rows": [["Das ist ein Tisch.", "Itu sebuah meja.", "That is a table.", "der"], ["Das ist eine Lampe.", "Itu sebuah lampu.", "That is a lamp.", "die"], ["Das ist ein Buch.", "Itu sebuah buku.", "That is a book.", "das"], ["Das sind Bücher.", "Itu buku-buku.", "Those are books.", "Pl."]]}, {"title": {"id": "Menyangkal kata benda: kein", "en": "Negating nouns: kein"}, "note": {"id": "Dipakai untuk kata benda dengan ein atau tanpa artikel.", "en": "Used for nouns with ein or without an article."}, "rows": [["Das ist kein Tisch.", "Itu bukan meja.", "That is not a table.", "der"], ["Das ist keine Lampe.", "Itu bukan lampu.", "That is not a lamp.", "die"], ["Das ist kein Buch.", "Itu bukan buku.", "That is not a book.", "das"], ["Das sind keine Bücher.", "Itu bukan buku.", "Those are not books.", "Pl."], ["Ich habe keine Zeit.", "Saya tidak punya waktu.", "I have no time.", "die"]]}, {"title": {"id": "Menyangkal dengan nicht", "en": "Negating with nicht"}, "note": {"id": "Untuk kata kerja, kata sifat, tempat, serta kata benda dengan der/die/das atau kata ganti milik.", "en": "For verbs, adjectives, places, and nouns with der/die/das or a possessive."}, "rows": [["Ich komme nicht.", "Saya tidak datang.", "I am not coming.", ""], ["Das ist nicht gut.", "Itu tidak bagus.", "That is not good.", ""], ["Ich wohne nicht in Berlin.", "Saya tidak tinggal di Berlin.", "I do not live in Berlin.", ""], ["Das ist nicht mein Bruder.", "Itu bukan saudara laki-laki saya.", "That is not my brother.", ""]]}, {"title": {"id": "Akkusativ (objek langsung)", "en": "Accusative (direct object)"}, "note": {"id": "Hanya maskulin yang berubah: der → den, ein → einen, kein → keinen, mein → meinen.", "en": "Only masculine changes: der → den, ein → einen, kein → keinen, mein → meinen."}, "rows": [["Ich habe einen Bruder.", "Saya punya seorang saudara laki-laki.", "I have a brother.", "der"], ["Ich habe eine Schwester.", "Saya punya seorang saudara perempuan.", "I have a sister.", "die"], ["Ich habe ein Buch.", "Saya punya sebuah buku.", "I have a book.", "das"], ["Ich kaufe den Apfel.", "Saya membeli apel itu.", "I am buying the apple.", "der"], ["Er hat keinen Hund.", "Dia tidak punya anjing.", "He has no dog.", "der"], ["Ich suche meinen Schlüssel.", "Saya mencari kunci saya.", "I am looking for my key.", "der"]]}]}, "8": {"nav": ["Modal & Verba Pisah", "Modal & Separable"], "title": ["Modalverben & Trennbare Verben", "Modal & Separable Verbs"], "desc": ["Kata kerja modal ada di posisi ke-2, kata kerja utama di akhir kalimat. Klik baris untuk mendengarkan.", "The modal verb takes position 2 and the main verb goes to the end. Click a row to listen."], "blocks": [{"title": {"id": "können (bisa)", "en": "können (can)"}, "note": {"id": "ich kann, du kannst, er kann, wir können, ihr könnt, sie können", "en": "ich kann, du kannst, er kann, wir können, ihr könnt, sie können"}, "rows": [["Ich kann Deutsch sprechen.", "Saya bisa berbicara bahasa Jerman.", "I can speak German.", ""], ["Kannst du schwimmen?", "Apakah kamu bisa berenang?", "Can you swim?", ""]]}, {"title": {"id": "müssen (harus)", "en": "müssen (must)"}, "note": {"id": "ich muss, du musst, er muss, wir müssen, ihr müsst, sie müssen", "en": "ich muss, du musst, er muss, wir müssen, ihr müsst, sie müssen"}, "rows": [["Ich muss heute arbeiten.", "Saya harus bekerja hari ini.", "I have to work today.", ""], ["Wir müssen jetzt gehen.", "Kita harus pergi sekarang.", "We have to go now.", ""]]}, {"title": {"id": "wollen (mau)", "en": "wollen (to want)"}, "note": {"id": "ich will, du willst, er will, wir wollen, ihr wollt, sie wollen", "en": "ich will, du willst, er will, wir wollen, ihr wollt, sie wollen"}, "rows": [["Ich will Deutsch lernen.", "Saya mau belajar bahasa Jerman.", "I want to learn German.", ""], ["Er will ein Auto kaufen.", "Dia mau membeli mobil.", "He wants to buy a car.", ""]]}, {"title": {"id": "dürfen (boleh)", "en": "dürfen (may)"}, "note": {"id": "ich darf, du darfst, er darf, wir dürfen, ihr dürft, sie dürfen", "en": "ich darf, du darfst, er darf, wir dürfen, ihr dürft, sie dürfen"}, "rows": [["Darf ich hier parken?", "Bolehkah saya parkir di sini?", "May I park here?", ""], ["Du darfst hier nicht rauchen.", "Kamu tidak boleh merokok di sini.", "You may not smoke here.", ""]]}, {"title": {"id": "sollen (sebaiknya / disuruh)", "en": "sollen (should)"}, "note": {"id": "ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen", "en": "ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen"}, "rows": [["Ich soll viel Wasser trinken.", "Saya disarankan minum banyak air.", "I am supposed to drink lots of water.", ""], ["Soll ich das Fenster öffnen?", "Perlu saya buka jendelanya?", "Should I open the window?", ""]]}, {"title": {"id": "möchten (ingin (sopan))", "en": "möchten (would like)"}, "note": {"id": "ich möchte, du möchtest, er möchte, wir möchten, ihr möchtet, sie möchten", "en": "ich möchte, du möchtest, er möchte, wir möchten, ihr möchtet, sie möchten"}, "rows": [["Ich möchte einen Kaffee.", "Saya ingin segelas kopi.", "I would like a coffee.", ""], ["Wir möchten nach Berlin fahren.", "Kami ingin pergi ke Berlin.", "We would like to go to Berlin.", ""]]}, {"title": {"id": "Trennbare Verben (kata kerja terpisah)", "en": "Separable verbs"}, "note": {"id": "Awalan pindah ke akhir kalimat. Dengan modal verb, kata kerjanya tetap utuh.", "en": "The prefix moves to the end. With a modal verb, the verb stays whole."}, "rows": [["Ich stehe um sechs Uhr auf.", "Saya bangun jam enam.", "I get up at six.", "aufstehen"], ["Er kauft im Supermarkt ein.", "Dia berbelanja di supermarket.", "He shops at the supermarket.", "einkaufen"], ["Ich rufe dich morgen an.", "Saya akan meneleponmu besok.", "I will call you tomorrow.", "anrufen"], ["Der Kurs fängt um neun Uhr an.", "Kursusnya mulai jam sembilan.", "The course starts at nine.", "anfangen"], ["Wir sehen am Abend fern.", "Kami menonton TV di malam hari.", "We watch TV in the evening.", "fernsehen"], ["Kommst du mit?", "Apakah kamu ikut?", "Are you coming along?", "mitkommen"], ["Ich muss früh aufstehen.", "Saya harus bangun pagi.", "I have to get up early.", "aufstehen"]]}]}},
+
       vocabulary: [
         // Keluarga & Orang / Family & People
         { cat: { id: "Keluarga & Orang", en: "Family & People" }, article: "der", word: "Mann", plural: "die Männer", meaning: { id: "pria / suami", en: "man / husband" }, example: "Mein Mann arbeitet bei der Polizei.", exTr: { id: "Suami saya bekerja di kepolisian.", en: "My husband works for the police." } },
@@ -2308,6 +2373,13 @@
     (function () {
       const STORAGE_KEY = "deutsch_a1_single_index_v3";
       let state = loadState();
+      try {
+        if (!localStorage.getItem(STORAGE_KEY + "_stages8")) {
+          state.completedStages = state.completedStages.map((n) => (n === 5 ? 6 : n));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(STORAGE_KEY + "_stages8", "1");
+        }
+      } catch (e) {}
       let currentLang = state.lang || "id";
       let currentTheme = state.theme || "light";
       let speechRate = 0.95;
@@ -2322,7 +2394,7 @@
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
           if (saved && Array.isArray(saved.completedStages)) {
             return {
-              completedStages: saved.completedStages.filter((n) => n >= 1 && n <= 5),
+              completedStages: saved.completedStages.filter((n) => n >= 1 && n <= 8),
               lang: saved.lang === "en" ? "en" : "id",
               theme: saved.theme === "dark" ? "dark" : "light"
             };
@@ -2461,7 +2533,7 @@
         document.getElementById("speed-normal").textContent = ui.speedNormal;
         document.getElementById("speed-slow").textContent = ui.speedSlow;
 
-        for (let i = 1; i <= 5; i++) {
+        for (let i = 1; i <= 8; i++) {
           document.getElementById(`nav-stage-${i}`).textContent = ui.navStages[i - 1];
         }
 
@@ -2542,6 +2614,7 @@
         renderStage3();
         renderStage4();
         renderStage5();
+        renderGrammarStages();
       }
 
       function initNavigation() {
@@ -2686,7 +2759,7 @@
         const ui = t();
         const count = state.completedStages.length;
         document.getElementById("overall-progress").innerHTML =
-          `${ui.progressPrefix} <strong>${count}/5 ${ui.stageUnit}</strong>`;
+          `${ui.progressPrefix} <strong>${count}/8 ${ui.stageUnit}</strong>`;
 
         document.querySelectorAll(".stage-tab").forEach((tab) => {
           const s = parseInt(tab.dataset.stage, 10);
@@ -3065,6 +3138,39 @@
 
         grid.querySelectorAll(".poss-row").forEach((btn) => {
           btn.addEventListener("click", () => speakGerman(btn.dataset.speak));
+        });
+      }
+
+      // ==================== TAHAP 5, 7, 8 ====================
+      function renderGrammarStages() {
+        const L = currentLang === "id" ? 0 : 1;
+        const nextText = currentLang === "id" ? "Lanjut ke Tahap" : "Next to Stage";
+        Object.entries(A1_DATA.grammarStages).forEach(([n, st]) => {
+          document.getElementById(`g${n}-badge`).textContent =
+            currentLang === "id" ? `Tahap ${n} dari 8 • Grammatik A1` : `Stage ${n} of 8 • A1 Grammar`;
+          document.getElementById(`g${n}-title`).textContent = st.title[L];
+          document.getElementById(`g${n}-desc`).textContent = st.desc[L];
+          const grid = document.getElementById(`g${n}-grid`);
+          grid.innerHTML = st.blocks
+            .map((b) => `
+              <div class="card-block poss-card">
+                <h3>${b.title[currentLang]}</h3>
+                <p class="id-text">${b.note[currentLang]}</p>
+                ${b.rows.map(([de, id, en, tag]) => `
+                  <button type="button" class="poss-row" data-speak="${de}">
+                    ${tag ? `<span class="poss-art ${["der", "die", "das"].includes(tag) ? tag : ""}">${tag}</span>` : ""}
+                    <span class="poss-phrase"><strong>${de}</strong><span class="id-text">${currentLang === "id" ? id : en}</span></span>
+                    <span>🔊</span>
+                  </button>`).join("")}
+              </div>`)
+            .join("");
+          grid.querySelectorAll(".poss-row").forEach((btn) => {
+            btn.addEventListener("click", () => speakGerman(btn.dataset.speak));
+          });
+        });
+        [5, 6, 7].forEach((n) => {
+          document.getElementById(`next-${n}`).textContent =
+            `${nextText} ${n + 1}: ${t().navStages[n]} →`;
         });
       }
 
