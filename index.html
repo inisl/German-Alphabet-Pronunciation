@@ -3292,7 +3292,7 @@
       }
 
       // ==================== TAHAP 12: QUIZ SUSUN KALIMAT ====================
-      const quiz = { topic: null, queue: [], pos: 0, score: 0, picked: [], words: [], checked: null };
+      const quiz = { topic: null, queue: [], pos: 0, score: 0, picked: [], words: [], checked: null, wrong: [], retried: false, reveal: false };
       const qWords = (s) => s.replace(/[.?!]$/, "").split(" ");
       const qShuffle = (arr) => {
         for (let i = arr.length - 1; i > 0; i--) {
@@ -3306,7 +3306,7 @@
       function startQuiz(topic) {
         const topics = A1_DATA.quizTopics;
         const pool = topic < 0 ? topics.flatMap((x) => x.items) : topics[topic].items;
-        Object.assign(quiz, { topic, queue: qShuffle([...pool]).slice(0, 20), pos: 0, score: 0 });
+        Object.assign(quiz, { topic, queue: qShuffle([...pool]).slice(0, 20), pos: 0, score: 0, wrong: [] });
         loadQuestion();
         renderQuiz();
       }
@@ -3314,6 +3314,8 @@
       function loadQuestion() {
         quiz.picked = [];
         quiz.checked = null;
+        quiz.retried = false;
+        quiz.reveal = false;
         const item = quiz.queue[quiz.pos];
         if (!item) return;
         // huruf besar di awal kalimat disembunyikan agar tidak jadi petunjuk
@@ -3351,8 +3353,14 @@
           box.innerHTML = `
             <h3>${id ? "Selesai!" : "Finished!"}</h3>
             <p class="q-prompt">${id ? "Skor" : "Score"}: ${quiz.score} / ${total}</p>
-            <button type="button" class="btn-primary" id="q-again">${id ? "🔁 Ulangi topik ini" : "🔁 Retry this topic"}</button>`;
+            <button type="button" class="btn-primary" id="q-again">${id ? "🔁 Ulangi topik ini" : "🔁 Retry this topic"}</button>
+            ${quiz.wrong.length ? `<button type="button" class="btn-secondary" id="q-wrong">${id ? "✏️ Ulangi soal yang salah" : "✏️ Retry missed questions"} (${quiz.wrong.length})</button>` : ""}`;
           document.getElementById("q-again").addEventListener("click", () => startQuiz(quiz.topic));
+          box.querySelectorAll("#q-wrong").forEach((b) => b.addEventListener("click", () => {
+            Object.assign(quiz, { queue: qShuffle([...quiz.wrong]), pos: 0, score: 0, wrong: [] });
+            loadQuestion();
+            renderQuiz();
+          }));
           return;
         }
 
@@ -3375,12 +3383,14 @@
           </div>
           ${done ? `
             <div class="q-feedback ${quiz.checked ? "ok" : "no"}">
-              ${quiz.checked ? (id ? "✅ Benar!" : "✅ Correct!") : (id ? "❌ Belum tepat. Jawaban:" : "❌ Not quite. Answer:")}
-              <div>${item[0]}</div>
+              ${quiz.checked ? (id ? "✅ Benar!" : "✅ Correct!") : (id ? "❌ Belum tepat." : "❌ Not quite.")}
+              ${quiz.checked || quiz.reveal ? `<div>${item[0]}</div>` : ""}
             </div>` : ""}
           <div class="q-actions">
             ${done
-              ? `<button type="button" class="btn-secondary" id="q-speak">${t().listenBtn}</button>
+              ? `${quiz.checked ? "" : `<button type="button" class="btn-primary" id="q-retry">${id ? "🔁 Coba lagi" : "🔁 Try again"}</button>
+                 ${quiz.reveal ? "" : `<button type="button" class="btn-secondary" id="q-reveal">${id ? "Lihat jawaban" : "Show answer"}</button>`}`}
+                 <button type="button" class="btn-secondary" id="q-speak" ${quiz.checked || quiz.reveal ? "" : "hidden"}>${t().listenBtn}</button>
                  <button type="button" class="btn-primary" id="q-next">${id ? "Berikutnya →" : "Next →"}</button>`
               : `<button type="button" class="btn-primary" id="q-check" ${quiz.picked.length === quiz.words.length ? "" : "disabled style=\"opacity:.5\""}>${id ? "Periksa" : "Check"}</button>
                  <button type="button" class="btn-secondary" id="q-reset">${id ? "Hapus" : "Clear"}</button>`}
@@ -3393,9 +3403,13 @@
         on("#q-check", () => {
           const answer = quiz.picked.map((i) => quiz.words[i]).join(" ").toLowerCase();
           quiz.checked = [item[0], ...item[3]].some((s) => qWords(s).join(" ").toLowerCase() === answer);
-          if (quiz.checked) quiz.score++;
+          // skor hanya dihitung jika benar pada percobaan pertama
+          if (quiz.checked && !quiz.retried) quiz.score++;
+          if (!quiz.checked && !quiz.retried) quiz.wrong.push(item);
           renderQuiz();
         });
+        on("#q-retry", () => { Object.assign(quiz, { picked: [], checked: null, retried: true }); renderQuiz(); });
+        on("#q-reveal", () => { quiz.reveal = true; renderQuiz(); });
         on("#q-speak", () => speakGerman(item[0]));
         on("#q-next", () => { quiz.pos++; loadQuestion(); renderQuiz(); });
       }
